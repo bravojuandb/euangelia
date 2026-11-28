@@ -1,10 +1,12 @@
 <!doctype html>
 <!--
-  Cloudflare Pages serves this page, with the status 404, for any address
-  that is not a file of the site. Without it, Pages would answer every such
-  address with index.html and the status 200, and a stylesheet or script
-  missing for a moment during a deployment would be stored, under its name,
-  as that HTML page. The site's own addresses all live after the "#".
+  GitHub Pages (and Cloudflare Pages, for the previews) serves this page,
+  with the status 404, for any address that is not a file of the site.
+  Without it, Cloudflare Pages would answer every such address with
+  index.html and the status 200, and a stylesheet or script missing for a
+  moment during a deployment would be stored, under its name, as that HTML
+  page. The site's own addresses all live after the "#". The build adds the
+  Content-Security-Policy after the charset (see vite.config.js).
 -->
 <html lang="en">
   <head>

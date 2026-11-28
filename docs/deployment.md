@@ -1,24 +1,74 @@
 # Deployment
 
-The site is static: `npm run build` writes everything to `dist/`, and [Cloudflare Pages](https://developers.cloudflare.com/pages/) serves it at [euangelia.org](https://euangelia.org). The Pages project is connected to this repository:
+The site is static: `npm run build` writes everything to `dist/`. [GitHub Pages](https://docs.github.com/en/pages) serves it at [euangelia.org](https://euangelia.org), and a GitHub Actions workflow builds and publishes it. Cloudflare keeps the domain, its DNS and Email Routing, and Cloudflare Pages still builds every other branch as a preview.
 
-| Setting | Value |
-| ------- | ----- |
-| Production branch | `main` |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node.js | from [.node-version](../.node-version) |
+The site left Cloudflare Pages because, during LaLiga matches, Spanish internet providers block the Cloudflare addresses it was served from, and the site did not open in Spain. The DNS records for the site are therefore "DNS only" (grey cloud): visitors reach GitHub's servers directly, never Cloudflare's.
 
-Every push to `main` is published; every other branch and pull request gets its own preview address, which search engines do not index.
+## Publishing
+
+[.github/workflows/deploy.yml](../.github/workflows/deploy.yml) runs on every push to `main`, and can also be started by hand from the Actions tab (Run workflow):
+
+1. It installs Node.js at the version in [.node-version](../.node-version), and the dependencies with `npm ci`.
+2. It runs `npm run lint` and `npm test`. If either fails, the workflow stops and nothing is published: the site stays as it was.
+3. It runs `npm run build`, uploads `dist/` with `actions/upload-pages-artifact`, and publishes it with `actions/deploy-pages` to the `github-pages` environment.
+
+One deployment runs at a time: a push that arrives during a deployment waits for it to finish.
+
+In the repository's settings, Pages › Build and deployment › Source is set to "GitHub Actions", and Pages › Custom domain to `euangelia.org`, with "Enforce HTTPS" on. The domain is verified in the account's settings (Settings › Pages), with a `_github-pages-challenge-bravojuandb` TXT record that has to stay in the DNS.
+
+## DNS
+
+At Cloudflare, every record for the site is DNS only (grey cloud). A proxied record (orange cloud) would put Cloudflare's addresses back in front of the site, and GitHub could not issue its certificate.
+
+| Type | Name | Content |
+| ---- | ---- | ------- |
+| A | `euangelia.org` | `185.199.108.153` |
+| A | `euangelia.org` | `185.199.109.153` |
+| A | `euangelia.org` | `185.199.110.153` |
+| A | `euangelia.org` | `185.199.111.153` |
+| AAAA | `euangelia.org` | `2606:50c0:8000::153` |
+| AAAA | `euangelia.org` | `2606:50c0:8001::153` |
+| AAAA | `euangelia.org` | `2606:50c0:8002::153` |
+| AAAA | `euangelia.org` | `2606:50c0:8003::153` |
+| CNAME | `www` | `bravojuandb.github.io` |
+| TXT | `_github-pages-challenge-bravojuandb` | the value GitHub gave when the domain was verified |
+
+GitHub redirects `www.euangelia.org` to `euangelia.org`. The MX and TXT records of Email Routing are Cloudflare's and stay as they are.
+
+## Previews
+
+The Cloudflare Pages project stays connected to this repository, with the same build (`npm run build`, output `dist`, Node.js from `.node-version`). Every branch and pull request other than `main` gets its own `pages.dev` address, which search engines do not index. These previews are the only use left for [public/_headers](../public/_headers).
 
 ## The files that shape the site
 
 - [.env](../.env) holds `VITE_SITE_URL`, the public address, which [index.html](../index.html) uses for the absolute URLs that link previews need (`og:url`, `og:image`, the canonical link). It holds no secret.
 - [vite.config.js](../vite.config.js) sets the date of the last revision, shown at the foot of the page, to the day of the last commit (`git log -1 --format=%cs`) when the site is built, or to the day of the build where git is not available. The page makes no request for it.
   It also adds to `index.html` a `preload` link for each face of EB Garamond that every page shows (Latin in roman, medium and italic; Greek), so the browser fetches them with the page and the text does not reflow when they arrive. A face missing from the list still loads, only later.
-- [public/_headers](../public/_headers) sets the response headers: a Content-Security-Policy that lets only the site's own files load (and Cloudflare Web Analytics), a day's cache for the built files in `assets/` (their names change with their content, but a wrong answer, kept for a year, would break the site for a year), an hour for the texts in `data/` (their names do not), and `noindex` on the `pages.dev` address.
-- [public/404.html](../public/404.html) is served, with the status 404, for any address that is not a file of the site. Without it, Pages answers such addresses with `index.html` and the status 200. During a deployment, a page of the new version could ask for its stylesheet before that file had reached every server; Cloudflare then answered with `index.html` under the stylesheet's name, with what was then a year's cache, and the site showed without styles until the cache was purged (Caching › Configuration › Purge Cache › Custom Purge, by URL). A file still missing for a moment now gets a 404, which Pages sends with `no-store`, so no cache keeps it. The site's own addresses all live after the `#`, so they never reach this page.
+  And it writes the Content-Security-Policy into `index.html` and `404.html`, as a `<meta http-equiv>` tag right after the charset, because GitHub Pages cannot send headers of our own. The policy lets only the site's own files load. It is added only to the build: in development, Vite's scripts and styles are inline, and the policy would block them. A `<meta>` policy cannot carry `frame-ancestors`, so other sites can show the page in a frame.
+- [public/CNAME](../public/CNAME) names the domain, `euangelia.org`. GitHub ignores the file when a workflow publishes the site; what counts is the custom domain in the repository's settings. The file records the domain next to the code.
+- [public/_headers](../public/_headers) is read only by Cloudflare Pages, for the previews: it keeps the project's own `pages.dev` address out of search engines. Production does not read it.
+- [public/404.html](../public/404.html) is served, with the status 404, for any address that is not a file of the site. The site's own addresses all live after the `#`, so they never reach this page. On Cloudflare Pages, without this file, such addresses got `index.html` with the status 200. Once a stylesheet missing for a moment during a deployment was stored under its name as that HTML page, and the site showed without styles.
 - `public/og.png` (1200×630, the ichthys on red) is the image shown when a link is shared, and `public/apple-touch-icon.png` (180×180) the icon on a phone's home screen.
+
+## What GitHub Pages sends
+
+GitHub Pages sets the headers itself, and they cannot be changed:
+
+- `Cache-Control: max-age=600` on every file: browsers keep the built files and the texts for ten minutes, then ask again and get "not modified" back if nothing changed.
+- `Strict-Transport-Security`, once "Enforce HTTPS" is on, and a redirect from `http://` to `https://`.
+- No `X-Content-Type-Options`, `Referrer-Policy` or `Permissions-Policy`. Browsers already default to `strict-origin-when-cross-origin` for the referrer, and the site uses no camera, microphone, location or payments.
+
+Cloudflare Web Analytics is gone with Cloudflare Pages.
+
+## Going back to Cloudflare Pages
+
+If GitHub Pages fails, the site can go back to Cloudflare Pages in a few minutes:
+
+1. At Cloudflare, delete the A and AAAA records of `euangelia.org` (leave the MX, TXT and `www` records).
+2. In the Pages project, Custom domains › Set up a custom domain › `euangelia.org`. Cloudflare creates the proxied CNAME record to the project's `pages.dev` address.
+3. In the GitHub repository, Settings › Pages › Custom domain › Remove, so that GitHub stops trying to serve the domain.
+
+Cloudflare Pages has kept building `main` only if its production deployments are still on. Without the headers that `_headers` used to send, the site works all the same; reverting the move restores them. The site goes dark again in Spain during LaLiga matches.
 
 ## Releasing a version
 
