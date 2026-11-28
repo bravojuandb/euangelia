@@ -1,4 +1,6 @@
 import { execSync } from 'node:child_process'
+import { readFile, writeFile } from 'node:fs/promises'
+import path from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -49,9 +51,58 @@ function preloadFonts() {
   }
 }
 
+// The Content-Security-Policy: only the site's own files load. GitHub Pages
+// cannot send response headers, so the built pages carry it in a <meta> tag
+// instead, right after the charset and before anything it governs. A <meta>
+// policy cannot hold frame-ancestors, so it is left out. Scripts and requests
+// fall back to default-src. It is added only to the build: in development,
+// Vite's own scripts and styles are inline and would be blocked.
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "img-src 'self' data:",
+  "font-src 'self' data:",
+  "style-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ')
+
+const CHARSET = '<meta charset="UTF-8" />'
+
+function addContentSecurityPolicy(html, page) {
+  if (!html.includes(CHARSET)) {
+    throw new Error(`${page} has no ${CHARSET} to put the Content-Security-Policy after`)
+  }
+  return html.replace(
+    CHARSET,
+    `${CHARSET}\n    <meta http-equiv="Content-Security-Policy" content="${CONTENT_SECURITY_POLICY}" />`,
+  )
+}
+
+// index.html passes through Vite; 404.html is copied from public/ as it is,
+// before the bundle is written, so it is changed in dist/ afterwards.
+function contentSecurityPolicy() {
+  let outDir = 'dist'
+  return {
+    name: 'euangelia-content-security-policy',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir)
+    },
+    transformIndexHtml(html) {
+      return addContentSecurityPolicy(html, 'index.html')
+    },
+    async writeBundle() {
+      const file = path.join(outDir, '404.html')
+      const html = await readFile(file, 'utf8')
+      await writeFile(file, addContentSecurityPolicy(html, '404.html'))
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), preloadFonts()],
+  plugins: [react(), preloadFonts(), contentSecurityPolicy()],
   define: {
     __LAST_REVISION__: JSON.stringify(lastRevision()),
   },

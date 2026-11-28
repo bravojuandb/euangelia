@@ -1,29 +1,9 @@
-# Cloudflare Pages reads this file from the build output and adds these
-# headers to the responses whose path matches. Several rules can match one
-# path; their headers add up.
+# Production no longer reads this file. euangelia.org is served by GitHub
+# Pages, which ignores it and sends its own headers; the Content-Security-
+# Policy now travels in a <meta> tag that the build adds to each page (see
+# vite.config.js). Cloudflare Pages still builds every branch as a preview,
+# and reads this file from the build output for those deployments only.
 # https://developers.cloudflare.com/pages/configuration/headers/
-
-# Every page. The Content-Security-Policy lets only this site's own files
-# load; Cloudflare Web Analytics, if it is turned on, adds a script from
-# static.cloudflareinsights.com that reports to cloudflareinsights.com.
-/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; font-src 'self' data:; style-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
-
-# Built files carry a hash of their contents in the name (index-B0f4zzPB.js):
-# a new version gets a new name, so a copy never goes out of date. They are
-# kept for a day all the same, not a year: an answer that is wrong, such as a
-# file missing for a moment during a deployment, is then stored for a day at
-# most. After that the browser asks again, and gets "not modified" back.
-/assets/*
-  Cache-Control: public, max-age=86400
-
-# The texts keep their names from one version to the next: an hour, after
-# which the browser checks for a newer copy.
-/data/*
-  Cache-Control: public, max-age=3600
 
 # The project's own pages.dev address stays out of search engines, so only
 # the real domain is indexed (preview deployments are already left out).

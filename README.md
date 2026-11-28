@@ -44,7 +44,7 @@ The site needs Node.js 20.19 or later; it is built with the version in [.node-ve
 - [docs/data.md](docs/data.md): the data files, how to rebuild them from their sources, and the corrections and renumbering made to each text.
 - [docs/gospel-of-the-day.md](docs/gospel-of-the-day.md): the liturgical calendar, the Lectionary table, and how both were checked.
 - [docs/catena.md](docs/catena.md): where the Catena Aurea comes from and how its excerpts are tied to the verses.
-- [docs/deployment.md](docs/deployment.md): Cloudflare Pages, the response headers, and how to release a version.
+- [docs/deployment.md](docs/deployment.md): GitHub Pages, the DNS at Cloudflare, the previews on Cloudflare Pages, and how to release a version.
 
 ## Text sources
 
