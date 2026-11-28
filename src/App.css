@@ -1108,12 +1108,14 @@
   color: var(--ink);
 }
 
-.credits .contact {
+.credits .contact,
+.credits .social {
   margin: 2px 0 0;
   font-size: 0.88rem;
 }
 
-.credits .contact a {
+.credits .contact a,
+.credits .social a {
   color: var(--ink);
 }
 

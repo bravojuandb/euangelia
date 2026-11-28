@@ -959,6 +959,9 @@ function App() {
             {CONTACT_EMAIL}
           </a>
         </p>
+        <p className="social">
+          <ExternalLink href="https://www.instagram.com/euangelia_org/">Instagram · @euangelia_org</ExternalLink>
+        </p>
         <p className="version">
           <ExternalLink href="https://github.com/bravojuandb/euangelia">Euangelia {version}</ExternalLink>
         </p>
