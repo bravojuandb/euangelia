@@ -63,7 +63,8 @@ The Cloudflare Pages project stays connected to this repository, with the same b
 GitHub Pages sets the headers itself, and they cannot be changed:
 
 - `Cache-Control: max-age=600` on every file: browsers keep the built files and the texts for ten minutes, then ask again and get "not modified" back if nothing changed.
-- `Strict-Transport-Security`, once "Enforce HTTPS" is on, and a redirect from `http://` to `https://`.
+- With "Enforce HTTPS" on, a redirect (301) from `http://` to `https://`.
+- No `Strict-Transport-Security`. GitHub sends it for `github.io` addresses, not for a custom domain, so a browser does not learn to ask for `euangelia.org` over HTTPS only: an address typed or linked as `http://` goes out over HTTP before it is redirected.
 - No `X-Content-Type-Options`, `Referrer-Policy` or `Permissions-Policy`. Browsers already default to `strict-origin-when-cross-origin` for the referrer, and the site uses no camera, microphone, location or payments.
 
 ## Analytics
