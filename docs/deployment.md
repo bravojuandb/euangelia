@@ -16,6 +16,10 @@ One deployment runs at a time: a push that arrives during a deployment waits for
 
 In the repository's settings, Pages › Build and deployment › Source is set to "GitHub Actions", and Pages › Custom domain to `euangelia.org`, with "Enforce HTTPS" on. The domain is verified in the account's settings (Settings › Pages), with a `_github-pages-challenge-bravojuandb` TXT record that has to stay in the DNS.
 
+## Checks on pull requests
+
+[.github/workflows/ci.yml](../.github/workflows/ci.yml) runs the same checks on every pull request and on every push to a branch other than `main`: `npm ci`, `npm run lint`, `npm test` and `npm run build`, with Node.js at the version in `.node-version`. It publishes nothing. A failure shows on the pull request before it is merged, instead of stopping the deployment afterwards. A new push to the same branch cancels the run still going. A branch with an open pull request is checked twice for each push, once as a branch and once as the pull request merged into `main`.
+
 ## DNS
 
 At Cloudflare, every record for the site is DNS only (grey cloud). A proxied record (orange cloud) would put Cloudflare's addresses back in front of the site, and GitHub could not issue its certificate.
@@ -32,6 +36,7 @@ At Cloudflare, every record for the site is DNS only (grey cloud). A proxied rec
 | AAAA | `euangelia.org` | `2606:50c0:8003::153` |
 | CNAME | `www` | `bravojuandb.github.io` |
 | TXT | `_github-pages-challenge-bravojuandb` | the value GitHub gave when the domain was verified |
+| TXT | `euangelia.org` | `google-site-verification=…`, once the domain is verified in [Google Search Console](#google-search-console) |
 
 GitHub redirects `www.euangelia.org` to `euangelia.org`. The MX and TXT records of Email Routing are Cloudflare's and stay as they are.
 
@@ -41,15 +46,16 @@ The Cloudflare Pages project stays connected to this repository, with the same b
 
 ## The files that shape the site
 
-- [.env](../.env) holds `VITE_SITE_URL`, the public address, which [index.html](../index.html) uses for the absolute URLs that link previews need (`og:url`, `og:image`, the canonical link). It holds no secret.
+- [.env](../.env) holds `VITE_SITE_URL`, the public address, which [index.html](../index.html) uses for the absolute URLs that link previews need (`og:url`, `og:image`, the canonical link), and `VITE_GOATCOUNTER_CODE`, the name of the site at GoatCounter, empty until the [analytics](#analytics) are turned on. It holds no secret.
 - [vite.config.js](../vite.config.js) sets the date of the last revision, shown at the foot of the page, to the day of the last commit (`git log -1 --format=%cs`) when the site is built, or to the day of the build where git is not available. The page makes no request for it.
   It also adds to `index.html` a `preload` link for each face of EB Garamond that every page shows (Latin in roman, medium and italic; Greek), so the browser fetches them with the page and the text does not reflow when they arrive. A face missing from the list still loads, only later.
-  And it writes the Content-Security-Policy into `index.html` and `404.html`, as a `<meta http-equiv>` tag right after the charset, because GitHub Pages cannot send headers of our own. The policy lets only the site's own files load. It is added only to the build: in development, Vite's scripts and styles are inline, and the policy would block them. A `<meta>` policy cannot carry `frame-ancestors`, so other sites can show the page in a frame.
+  And it writes the Content-Security-Policy into `index.html` and `404.html`, as a `<meta http-equiv>` tag right after the charset, because GitHub Pages cannot send headers of our own. The policy lets only the site's own files load; with a GoatCounter code, the policy of `index.html` also lets the page send its counts to `https://<code>.goatcounter.com` (see [Analytics](#analytics)). It is added only to the build: in development, Vite's scripts and styles are inline, and the policy would block them. A `<meta>` policy cannot carry `frame-ancestors`, so other sites can show the page in a frame.
 - [public/CNAME](../public/CNAME) names the domain, `euangelia.org`. GitHub ignores the file when a workflow publishes the site; what counts is the custom domain in the repository's settings. The file records the domain next to the code.
 - [public/_headers](../public/_headers) is read only by Cloudflare Pages, for the previews: it keeps the project's own `pages.dev` address out of search engines. Production does not read it.
 - [public/404.html](../public/404.html) is served, with the status 404, for any address that is not a file of the site. The reader's addresses live after the `#`, and the pages of each Gospel and chapter are folders with an `index.html`, so neither reaches this page. On Cloudflare Pages, without this file, such addresses got `index.html` with the status 200. Once a stylesheet missing for a moment during a deployment was stored under its name as that HTML page, and the site showed without styles.
 - [seo/pages.js](../seo/pages.js) writes, at the end of the build, the pages search engines read: see [Search engines](#search-engines). [public/chapter.css](../public/chapter.css) holds the few rules only those pages need; they load the reader's stylesheet first.
 - [public/robots.txt](../public/robots.txt) lets every crawler in and names the sitemap.
+- [public/count.js](../public/count.js) is GoatCounter's script, an unmodified copy served from the site instead of from `gc.zgo.at`. Its version and origin are in [THIRD-PARTY-NOTICES.txt](../public/THIRD-PARTY-NOTICES.txt). It is loaded only when the site has a GoatCounter code.
 - `public/og.png` (1200×630, the ichthys on red) is the image shown when a link is shared, and `public/apple-touch-icon.png` (180×180) the icon on a phone's home screen.
 
 ## What GitHub Pages sends
@@ -60,7 +66,30 @@ GitHub Pages sets the headers itself, and they cannot be changed:
 - `Strict-Transport-Security`, once "Enforce HTTPS" is on, and a redirect from `http://` to `https://`.
 - No `X-Content-Type-Options`, `Referrer-Policy` or `Permissions-Policy`. Browsers already default to `strict-origin-when-cross-origin` for the referrer, and the site uses no camera, microphone, location or payments.
 
-Cloudflare Web Analytics is gone with Cloudflare Pages.
+## Analytics
+
+Cloudflare Web Analytics went with Cloudflare Pages. In its place the site can count its views with [GoatCounter](https://www.goatcounter.com), which sets no cookies. It is ready but off: `VITE_GOATCOUNTER_CODE` in `.env` is empty, so the page loads no counter and its Content-Security-Policy is the one above.
+
+With a code, [src/analytics.js](../src/analytics.js) loads `/count.js` and counts a view when the page opens and each time the reader moves to another chapter, Gospel or day. The path it sends is made from the address, without the verse or the date:
+
+| Address | Path counted |
+| ------- | ------------ |
+| `#john/3/16`, `#john/3` | `/john/3` |
+| `#john` | `/john` |
+| `#today` | `/today` |
+| `#2026-11-25`, any other date | `/date` |
+| none, or one the reader cannot open | `/` |
+
+Choosing a verse in the same chapter, or going from one date to another, is not a new view. The page's title is not sent: the path stands for it. The page that sent the reader is sent with the first view only. `count.js` adds the width of the screen and the address's query string, which is empty unless a link carries one (`?utm_source=…`). GoatCounter also sees, as any server does, the browser and the network address, from which it shows the country. Nothing is counted in development (`npm run dev`), nor on the previews, nor anywhere but the address in `VITE_SITE_URL`. These paths are not addresses of the site: `/john/3` names the reader at John 3, not a page, and the pages for search engines (`/juan/3/`, `/en/john/3/`) run no script and are not counted.
+
+To turn the analytics on:
+
+1. Create an account at [goatcounter.com](https://www.goatcounter.com/signup). The code chosen there names the site: `euangelia` gives `https://euangelia.goatcounter.com`.
+2. Set the code in [.env](../.env): `VITE_GOATCOUNTER_CODE=euangelia`. It may hold only lowercase letters, digits and hyphens; anything else stops the build.
+3. Merge into `main`. The build adds `https://euangelia.goatcounter.com` to `connect-src` and `img-src` in the policy of `index.html`.
+4. Open the site and check that the view shows in the GoatCounter dashboard. In the browser's developer tools, the request to `https://euangelia.goatcounter.com/count` should not be blocked, and the console should show no Content-Security-Policy error.
+
+To leave one's own views out, open `https://euangelia.org/#toggle-goatcounter` once in each browser; the same address counts them again. To turn the analytics off, empty the code and deploy.
 
 ## Search engines
 
@@ -83,8 +112,9 @@ The build also writes `dist/sitemap.xml`, with the reader and every page. The re
 To tell Google about the site and follow how it is indexed:
 
 1. In [Search Console](https://search.google.com/search-console), add a Domain property for `euangelia.org`.
-2. Add the `google-site-verification=…` TXT record it gives to the DNS at Cloudflare, on `euangelia.org`, and verify. The record has to stay in the DNS.
-3. Under Sitemaps, submit `https://euangelia.org/sitemap.xml`. Google also finds it through `robots.txt`, but submitting it shows how many of its pages are indexed.
+2. Google shows a TXT record, `google-site-verification=…`. In the Cloudflare dashboard, open `euangelia.org` › DNS › Records › Add record, and enter: Type `TXT`, Name `@` (the domain itself), Content the whole `google-site-verification=…` value, TTL Auto. A TXT record has no proxy, so there is no cloud to set. Leave the other TXT records as they are: a domain can have several.
+3. Back in Search Console, press Verify. If it fails, the record has not spread yet: try again a few minutes later, or check it with `dig +short TXT euangelia.org`. The record has to stay in the DNS; without it, Google drops the verification.
+4. Under Sitemaps, submit `https://euangelia.org/sitemap.xml`. Google also finds it through `robots.txt`, but submitting it shows how many of its pages are indexed.
 
 ## Going back to Cloudflare Pages
 

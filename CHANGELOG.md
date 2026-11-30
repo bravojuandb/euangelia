@@ -12,6 +12,8 @@ The versions of Euangelia, newest first. The numbers follow [Semantic Versioning
 - The page no longer jumps while it opens. The foot of the page stays out of sight until the texts arrive, instead of showing and then being pushed away; the row of chapters keeps its height before its numbers appear; and the faces of EB Garamond that every page shows are fetched with the page, so the text no longer reflows when the font arrives late.
 - A shared link shows its card in Spanish: "Euangelia · Los cuatro Evangelios", and a description short enough for a phone to show what matters, instead of a longer one in English and Spanish that phones cut off before the Spanish. The ichthys in its picture is larger, still whole where an app crops the picture to a square.
 - The foot of the page links to Euangelia on Instagram, [@euangelia_org](https://www.instagram.com/euangelia_org/), under the contact address.
+- The texts are checked before they are published. The tests now go through every file in `public/data/`: the verses of each Gospel and their order, one text per verse in each of the eight editions, the twelve verses known to be empty and no others, no broken or control characters, and commentary and Lectionary references only to verses that exist. Every pull request and every branch runs the lint, the tests and the build, and `npm test` works again on Node.js 20.19 and 22.
+- The site is ready to count its views with GoatCounter, without cookies, once it has an account: only the Gospel and chapter read, or the Gospel of the day, never the verse or the date. Until then nothing is counted and the page loads nothing more.
 
 ## 1.2.0 — 2026-11-27
 
