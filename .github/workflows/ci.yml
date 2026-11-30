@@ -1,0 +1,33 @@
+# Checks every pull request, and every push to a branch other than main, with
+# the same steps the deployment runs before it publishes: the lint, the tests
+# and the build. It publishes nothing; main is built and published by
+# deploy.yml. See docs/deployment.md.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+# A new push to the same branch or pull request cancels the run still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
