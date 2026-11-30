@@ -47,7 +47,9 @@ The Cloudflare Pages project stays connected to this repository, with the same b
   And it writes the Content-Security-Policy into `index.html` and `404.html`, as a `<meta http-equiv>` tag right after the charset, because GitHub Pages cannot send headers of our own. The policy lets only the site's own files load. It is added only to the build: in development, Vite's scripts and styles are inline, and the policy would block them. A `<meta>` policy cannot carry `frame-ancestors`, so other sites can show the page in a frame.
 - [public/CNAME](../public/CNAME) names the domain, `euangelia.org`. GitHub ignores the file when a workflow publishes the site; what counts is the custom domain in the repository's settings. The file records the domain next to the code.
 - [public/_headers](../public/_headers) is read only by Cloudflare Pages, for the previews: it keeps the project's own `pages.dev` address out of search engines. Production does not read it.
-- [public/404.html](../public/404.html) is served, with the status 404, for any address that is not a file of the site. The site's own addresses all live after the `#`, so they never reach this page. On Cloudflare Pages, without this file, such addresses got `index.html` with the status 200. Once a stylesheet missing for a moment during a deployment was stored under its name as that HTML page, and the site showed without styles.
+- [public/404.html](../public/404.html) is served, with the status 404, for any address that is not a file of the site. The reader's addresses live after the `#`, and the pages of each Gospel and chapter are folders with an `index.html`, so neither reaches this page. On Cloudflare Pages, without this file, such addresses got `index.html` with the status 200. Once a stylesheet missing for a moment during a deployment was stored under its name as that HTML page, and the site showed without styles.
+- [seo/pages.js](../seo/pages.js) writes, at the end of the build, the pages search engines read: see [Search engines](#search-engines). [public/chapter.css](../public/chapter.css) holds the few rules only those pages need; they load the reader's stylesheet first.
+- [public/robots.txt](../public/robots.txt) lets every crawler in and names the sitemap.
 - `public/og.png` (1200×630, the ichthys on red) is the image shown when a link is shared, and `public/apple-touch-icon.png` (180×180) the icon on a phone's home screen.
 
 ## What GitHub Pages sends
@@ -59,6 +61,30 @@ GitHub Pages sets the headers itself, and they cannot be changed:
 - No `X-Content-Type-Options`, `Referrer-Policy` or `Permissions-Policy`. Browsers already default to `strict-origin-when-cross-origin` for the referrer, and the site uses no camera, microphone, location or payments.
 
 Cloudflare Web Analytics is gone with Cloudflare Pages.
+
+## Search engines
+
+The reader names its place after the `#` (`#john/3/16`), which search engines ignore, and its text arrives by script: on its own, the site is a single page to them. So the build also writes static pages that hold the text in their HTML, from [seo/pages.js](../seo/pages.js), called by the `euangelia-search-pages` plugin in [vite.config.js](../vite.config.js):
+
+| Address | What it holds |
+| ------- | ------------- |
+| `/juan/`, `/mateo/`, `/marcos/`, `/lucas/` | A Gospel's chapters, each with the opening of its first verse, in Spanish |
+| `/juan/3/` … | A chapter in three columns: Torres Amat, the SBLGNT Greek and the Clementine Vulgate |
+| `/en/john/`, `/en/john/3/` … | The same in English, with the Douay-Rheims |
+
+Each page has its own title and description, a canonical link, `hreflang` links to the other language (English is the `x-default`), breadcrumbs in JSON-LD and the credits of its three texts. They run no script: a link opens the reader at the same chapter (`/#john/3`). Verses have anchors: `/juan/3/#v16`.
+
+The build also writes `dist/sitemap.xml`, with the reader and every page. The reader's date is the day of the last commit; the pages', the last commit that changed `public/data/`, `public/chapter.css` or `seo/`.
+
+[index.html](../index.html) carries a descriptive `<title>` and a JSON-LD `WebSite` block with the site's name and languages. A JSON-LD block is data, not a script, so the Content-Security-Policy does not stop it.
+
+### Google Search Console
+
+To tell Google about the site and follow how it is indexed:
+
+1. In [Search Console](https://search.google.com/search-console), add a Domain property for `euangelia.org`.
+2. Add the `google-site-verification=…` TXT record it gives to the DNS at Cloudflare, on `euangelia.org`, and verify. The record has to stay in the DNS.
+3. Under Sitemaps, submit `https://euangelia.org/sitemap.xml`. Google also finds it through `robots.txt`, but submitting it shows how many of its pages are indexed.
 
 ## Going back to Cloudflare Pages
 

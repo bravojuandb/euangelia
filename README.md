@@ -21,6 +21,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the release history.
 | [src/](src/) | The web app, in React: the reader, the Gospel of the day, the commentary, the liturgical calendar and the interface in five languages |
 | [public/data/](public/data/) | The texts, the commentary and the Lectionary as JSON, built by the scripts |
 | [scripts/](scripts/) | Python scripts that download the sources, correct and align them verse by verse, and write `public/data/` |
+| [seo/](seo/) | The static page of each Gospel and chapter, in Spanish and English, and the sitemap, written at build time for search engines |
 | [public/](public/) | Files served as they are: the icons, the image for link previews, `robots.txt` and the response headers |
 | [docs/](docs/) | How the texts were prepared, how the Gospel of the day and the commentary work, and how the site is deployed |
 | [design/](design/) | The seal and the L.D.V.M emblem shown at the foot of the page |
@@ -44,7 +45,7 @@ The site needs Node.js 20.19 or later; it is built with the version in [.node-ve
 - [docs/data.md](docs/data.md): the data files, how to rebuild them from their sources, and the corrections and renumbering made to each text.
 - [docs/gospel-of-the-day.md](docs/gospel-of-the-day.md): the liturgical calendar, the Lectionary table, and how both were checked.
 - [docs/catena.md](docs/catena.md): where the Catena Aurea comes from and how its excerpts are tied to the verses.
-- [docs/deployment.md](docs/deployment.md): GitHub Pages, the DNS at Cloudflare, the previews on Cloudflare Pages, and how to release a version.
+- [docs/deployment.md](docs/deployment.md): GitHub Pages, the DNS at Cloudflare, the previews on Cloudflare Pages, the pages for search engines, and how to release a version.
 
 ## Text sources
 
