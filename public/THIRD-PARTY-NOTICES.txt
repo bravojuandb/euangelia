@@ -16,3 +16,11 @@ Copyright 2017 The EB Garamond Project Authors.
 SIL Open Font License 1.1: https://openfontlicense.org/open-font-license-official-text/
 Source: https://github.com/octaviopardo/EBGaramond12
 Distribution: https://fontsource.org/fonts/eb-garamond
+
+GoatCounter count.js
+Copyright Martin Tournoij.
+ISC License: https://opensource.org/licenses/ISC
+Source: https://github.com/arp242/goatcounter/blob/478f026eb9deacb9378a46b96db72e11e9f20557/public/count.js
+Euangelia serves an unmodified copy of the file at https://gc.zgo.at/count.js
+as of 2026-11-30, the version of commit 478f026 (2026-04-07), after release
+v2.7.0. It is loaded only when the site has a GoatCounter code.

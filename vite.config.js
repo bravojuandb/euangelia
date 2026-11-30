@@ -61,25 +61,44 @@ function preloadFonts() {
 // policy cannot hold frame-ancestors, so it is left out. Scripts and requests
 // fall back to default-src. It is added only to the build: in development,
 // Vite's own scripts and styles are inline and would be blocked.
-const CONTENT_SECURITY_POLICY = [
-  "default-src 'self'",
-  "img-src 'self' data:",
-  "font-src 'self' data:",
-  "style-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-].join('; ')
+//
+// With a GoatCounter code (VITE_GOATCOUNTER_CODE in .env), index.html may
+// also send its counts to that site's address, by request or as an image;
+// count.js itself is one of the site's files. Without a code, and on every
+// other page, the policy stays as it is.
+function policy(goatCounterCode = '') {
+  const counter = goatCounterCode ? ` https://${goatCounterCode}.goatcounter.com` : ''
+  return [
+    "default-src 'self'",
+    ...(counter ? [`connect-src 'self'${counter}`] : []),
+    `img-src 'self' data:${counter}`,
+    "font-src 'self' data:",
+    "style-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join('; ')
+}
+
+// A GoatCounter code names a site, as in https://<code>.goatcounter.com; it
+// goes into the policy as it is, so anything else stops the build.
+function goatCounterCode(env) {
+  const code = env.VITE_GOATCOUNTER_CODE ?? ''
+  if (code && !/^[a-z0-9-]+$/.test(code)) {
+    throw new Error(`VITE_GOATCOUNTER_CODE is not a GoatCounter code: ${code}`)
+  }
+  return code
+}
 
 const CHARSET = '<meta charset="UTF-8" />'
 
-function addContentSecurityPolicy(html, page) {
+function addContentSecurityPolicy(html, page, content = policy()) {
   if (!html.includes(CHARSET)) {
     throw new Error(`${page} has no ${CHARSET} to put the Content-Security-Policy after`)
   }
   return html.replace(
     CHARSET,
-    `${CHARSET}\n    <meta http-equiv="Content-Security-Policy" content="${CONTENT_SECURITY_POLICY}" />`,
+    `${CHARSET}\n    <meta http-equiv="Content-Security-Policy" content="${content}" />`,
   )
 }
 
@@ -87,14 +106,16 @@ function addContentSecurityPolicy(html, page) {
 // before the bundle is written, so it is changed in dist/ afterwards.
 function contentSecurityPolicy() {
   let outDir = 'dist'
+  let indexPolicy = policy()
   return {
     name: 'euangelia-content-security-policy',
     apply: 'build',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir)
+      indexPolicy = policy(goatCounterCode(config.env))
     },
     transformIndexHtml(html) {
-      return addContentSecurityPolicy(html, 'index.html')
+      return addContentSecurityPolicy(html, 'index.html', indexPolicy)
     },
     async writeBundle() {
       const file = path.join(outDir, '404.html')
