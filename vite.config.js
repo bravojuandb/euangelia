@@ -1,15 +1,19 @@
 import { execSync } from 'node:child_process'
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFileSync } from 'node:fs'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { sitePages, sitemap } from './seo/pages.js'
 
 // The date of the last revision, shown at the foot of the page: the day of
 // the last commit (YYYY-MM-DD), so that rebuilding the same code does not
-// change it. Without git or a repository, the day of the build.
-function lastRevision() {
+// change it. With `paths`, the last commit that changed one of them. Without
+// git or a repository, the day of the build.
+function lastRevision(...paths) {
+  const only = paths.length ? ` -- ${paths.join(' ')}` : ''
   try {
-    const date = execSync('git log -1 --format=%cs', {
+    const date = execSync(`git log -1 --format=%cs${only}`, {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     }).trim()
@@ -100,9 +104,54 @@ function contentSecurityPolicy() {
   }
 }
 
+// The pages search engines read (see seo/pages.js): one for each Gospel and
+// each chapter, in Spanish and in English, written to dist/ after the bundle
+// so that they can name its stylesheet and fonts, and the sitemap that lists
+// them with the reader. A page's date in the sitemap is the last commit that
+// changed the texts or the pages; the reader's, the last commit.
+function searchPages() {
+  let config
+  return {
+    name: 'euangelia-search-pages',
+    apply: 'build',
+    configResolved(resolved) {
+      config = resolved
+    },
+    async writeBundle(_options, bundle) {
+      const url = config.env.VITE_SITE_URL
+      if (!url) {
+        throw new Error('VITE_SITE_URL is not set: the search pages need the public address')
+      }
+      const files = Object.keys(bundle).sort()
+      const site = {
+        url,
+        stylesheets: files.filter((file) => file.endsWith('.css')).map((file) => `${config.base}${file}`),
+        fonts: files.filter((file) => PRELOADED_FONTS.test(`/${file}`)).map((file) => `${config.base}${file}`),
+      }
+      const readText = (gospel, name) =>
+        JSON.parse(readFileSync(path.join(config.publicDir, 'data', gospel, `${name}.json`), 'utf8'))
+      const outDir = path.resolve(config.root, config.build.outDir)
+
+      const pages = sitePages(site, readText)
+      for (const page of pages) {
+        const dir = path.join(outDir, page.path)
+        await mkdir(dir, { recursive: true })
+        await writeFile(path.join(dir, 'index.html'), addContentSecurityPolicy(page.html, page.path))
+      }
+
+      const textRevision = lastRevision('public/data', 'public/chapter.css', 'seo')
+      const entries = [
+        { path: '/', lastmod: lastRevision() },
+        ...pages.map((page) => ({ path: page.path, lastmod: textRevision })),
+      ]
+      await writeFile(path.join(outDir, 'sitemap.xml'), sitemap(url, entries))
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), preloadFonts(), contentSecurityPolicy()],
+  plugins: [react(), preloadFonts(), contentSecurityPolicy(), searchPages()],
   define: {
     __LAST_REVISION__: JSON.stringify(lastRevision()),
   },

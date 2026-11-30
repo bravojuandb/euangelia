@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EUANGELIA</title>
+    <!-- The title before the script names the Gospel being read. Search
+         engines read this one; the pages of each chapter are in seo/. -->
+    <title>Euangelia · The four Gospels in Greek, Latin and a modern language</title>
     <meta
       name="description"
       content="The four Gospels in Greek, Latin and a translation in a modern language, verse by verse, with the Gospel of the day and the Catena Aurea. · Los cuatro Evangelios en griego, latín y lengua moderna, versículo a versículo."
@@ -33,6 +35,19 @@
       content="El ichthys: las letras griegas ΙΧΘΥΣ dentro de un pez, en crema sobre rojo."
     />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- The site's name and languages, for search results. A data block,
+         not a script: the Content-Security-Policy does not apply to it. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Euangelia",
+        "url": "%VITE_SITE_URL%/",
+        "inLanguage": ["es", "en", "fr", "it", "pl", "grc", "la"],
+        "description": "The four Gospels in Greek, Latin and a translation in a modern language, verse by verse, with the Gospel of the day and the Catena Aurea."
+      }
+    </script>
   </head>
   <body>
     <noscript>

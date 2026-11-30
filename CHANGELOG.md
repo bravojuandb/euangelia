@@ -6,6 +6,8 @@ The versions of Euangelia, newest first. The numbers follow [Semantic Versioning
 
 ### The site
 
+- Search engines can find each chapter. Every Gospel and chapter has its own page, in Spanish (`/juan/3/`) and in English (`/en/john/3/`), with the translation, the Greek and the Latin already in the page, its own title and description, and a link that opens the reader at the same place. A sitemap lists them, and the home page has a title that says what the site is.
+
 - The site opens in Spain during LaLiga matches. It is now served by GitHub Pages instead of Cloudflare Pages, whose addresses Spanish internet providers block while matches are on; Cloudflare keeps the domain, its DNS and the email. The Content-Security-Policy travels in the pages themselves. Browsers keep the files for ten minutes instead of a day, and Cloudflare Web Analytics is gone.
 - The page no longer jumps while it opens. The foot of the page stays out of sight until the texts arrive, instead of showing and then being pushed away; the row of chapters keeps its height before its numbers appear; and the faces of EB Garamond that every page shows are fetched with the page, so the text no longer reflows when the font arrives late.
 - A shared link shows its card in Spanish: "Euangelia · Los cuatro Evangelios", and a description short enough for a phone to show what matters, instead of a longer one in English and Spanish that phones cut off before the Spanish. The ichthys in its picture is larger, still whole where an app crops the picture to a square.
