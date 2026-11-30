@@ -4,7 +4,7 @@
 
 Euangelia places historical translations alongside a critical edition of the Greek text and the Latin version the Western Church read for centuries. The parallel columns let readers compare the wording and see where translations differ. The site also offers the daily Gospel according to the Roman Rite and the commentary compiled by Thomas Aquinas.
 
-The editions and their terms of use are credited on the page and [below](#text-sources). The site is static, with no accounts or cookies. The reader's settings stay in their browser.
+The editions and their terms of use are credited on the page and [below](#text-sources). The site is static, with no accounts or cookies. Views can be counted with [GoatCounter](https://www.goatcounter.com), which sets no cookies either: only the Gospel and chapter read, or the Gospel of the day, never the verse, the date or anything that identifies the reader. The reader's settings stay in their browser.
 
 ## What it offers
 
@@ -33,19 +33,19 @@ npm install
 npm run dev     # start the dev server
 npm run build   # production build in dist/
 npm run lint
-npm test        # the liturgical calendar against the Lectionary
+npm test        # the texts, the liturgical calendar and the pages for search engines
 ```
 
 The site needs Node.js 20.19 or later; it is built with the version in [.node-version](.node-version).
 
-[.env](.env) is committed on purpose: it holds only `VITE_SITE_URL`, the public address, which is not a secret. Secrets would go in `.env.local`, which git ignores.
+[.env](.env) is committed on purpose: it holds only `VITE_SITE_URL`, the public address, and `VITE_GOATCOUNTER_CODE`, the name of the site at GoatCounter, neither of them a secret. Secrets would go in `.env.local`, which git ignores.
 
 ## Documentation
 
 - [docs/data.md](docs/data.md): the data files, how to rebuild them from their sources, and the corrections and renumbering made to each text.
 - [docs/gospel-of-the-day.md](docs/gospel-of-the-day.md): the liturgical calendar, the Lectionary table, and how both were checked.
 - [docs/catena.md](docs/catena.md): where the Catena Aurea comes from and how its excerpts are tied to the verses.
-- [docs/deployment.md](docs/deployment.md): GitHub Pages, the DNS at Cloudflare, the previews on Cloudflare Pages, the pages for search engines, and how to release a version.
+- [docs/deployment.md](docs/deployment.md): GitHub Pages, the DNS at Cloudflare, the previews on Cloudflare Pages, the checks on pull requests, the pages for search engines, the analytics, and how to release a version.
 
 ## Text sources
 
