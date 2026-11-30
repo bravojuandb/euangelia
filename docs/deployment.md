@@ -36,7 +36,7 @@ At Cloudflare, every record for the site is DNS only (grey cloud). A proxied rec
 | AAAA | `euangelia.org` | `2606:50c0:8003::153` |
 | CNAME | `www` | `bravojuandb.github.io` |
 | TXT | `_github-pages-challenge-bravojuandb` | the value GitHub gave when the domain was verified |
-| TXT | `euangelia.org` | `google-site-verification=…`, once the domain is verified in [Google Search Console](#google-search-console) |
+| TXT | `euangelia.org` | `google-site-verification=…`, the verification of the domain in [Google Search Console](#google-search-console) |
 
 GitHub redirects `www.euangelia.org` to `euangelia.org`. The MX and TXT records of Email Routing are Cloudflare's and stay as they are.
 
@@ -110,12 +110,15 @@ The build also writes `dist/sitemap.xml`, with the reader and every page. The re
 
 ### Google Search Console
 
-To tell Google about the site and follow how it is indexed:
+`euangelia.org` is a Domain property in [Search Console](https://search.google.com/search-console), verified on 2026-11-30 by a `google-site-verification=…` TXT record at Cloudflare. The record has to stay in the DNS: without it, Google drops the verification.
 
-1. In [Search Console](https://search.google.com/search-console), add a Domain property for `euangelia.org`.
-2. Google shows a TXT record, `google-site-verification=…`. In the Cloudflare dashboard, open `euangelia.org` › DNS › Records › Add record, and enter: Type `TXT`, Name `@` (the domain itself), Content the whole `google-site-verification=…` value, TTL Auto. A TXT record has no proxy, so there is no cloud to set. Leave the other TXT records as they are: a domain can have several.
-3. Back in Search Console, press Verify. If it fails, the record has not spread yet: try again a few minutes later, or check it with `dig +short TXT euangelia.org`. The record has to stay in the DNS; without it, Google drops the verification.
-4. Under Sitemaps, submit `https://euangelia.org/sitemap.xml`. Google also finds it through `robots.txt`, but submitting it shows how many of its pages are indexed.
+To verify it again, or in another Google account:
+
+1. In Search Console, add a Domain property for `euangelia.org`.
+2. Google sees that the DNS is at Cloudflare and offers to add the record itself. Either way leaves the same TXT record:
+   - With Cloudflare: press Start verification, sign in to Cloudflare and approve the change it shows, which should be only that TXT record on `euangelia.org`. Keep the Search Console tab open until it says the property is verified. Google can make that one change only, when it is approved.
+   - By hand: under "Instructions for", choose "Any DNS provider" to see the record. In the Cloudflare dashboard, open `euangelia.org` › DNS › Records › Add record, and enter: Type `TXT`, Name `@` (the domain itself), Content the whole `google-site-verification=…` value, TTL Auto. A TXT record has no proxy, so there is no cloud to set. Leave the other TXT records as they are: a domain can have several. Back in Search Console, press Verify. If it fails, the record has not spread yet: try again a few minutes later, or check it with `dig +short TXT euangelia.org`.
+3. Under Sitemaps, submit `https://euangelia.org/sitemap.xml`: in a Domain property the field takes the whole address. Google also finds it through `robots.txt`, but submitting it shows how many of its pages are indexed. Just after a property is verified, the sitemap may show "Couldn't fetch" with no date under "Last read": Google has not read it yet, and the status turns to "Success" once it does. On 2026-11-30 it read 187 pages.
 
 ## Going back to Cloudflare Pages
 
