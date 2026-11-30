@@ -2,18 +2,17 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
-## Unreleased
+## 1.3.0 — 2026-11-30
 
 ### The site
 
 - Search engines can find each chapter. Every Gospel and chapter has its own page, in Spanish (`/juan/3/`) and in English (`/en/john/3/`), with the translation, the Greek and the Latin already in the page, its own title and description, and a link that opens the reader at the same place. A sitemap lists them, and the home page has a title that says what the site is.
-
 - The site opens in Spain during LaLiga matches. It is now served by GitHub Pages instead of Cloudflare Pages, whose addresses Spanish internet providers block while matches are on; Cloudflare keeps the domain, its DNS and the email. The Content-Security-Policy travels in the pages themselves. Browsers keep the files for ten minutes instead of a day, and Cloudflare Web Analytics is gone.
 - The page no longer jumps while it opens. The foot of the page stays out of sight until the texts arrive, instead of showing and then being pushed away; the row of chapters keeps its height before its numbers appear; and the faces of EB Garamond that every page shows are fetched with the page, so the text no longer reflows when the font arrives late.
 - A shared link shows its card in Spanish: "Euangelia · Los cuatro Evangelios", and a description short enough for a phone to show what matters, instead of a longer one in English and Spanish that phones cut off before the Spanish. The ichthys in its picture is larger, still whole where an app crops the picture to a square.
 - The foot of the page links to Euangelia on Instagram, [@euangelia_org](https://www.instagram.com/euangelia_org/), under the contact address.
 - The texts are checked before they are published. The tests now go through every file in `public/data/`: the verses of each Gospel and their order, one text per verse in each of the eight editions, the twelve verses known to be empty and no others, no broken or control characters, and commentary and Lectionary references only to verses that exist. Every pull request and every branch runs the lint, the tests and the build, and `npm test` works again on Node.js 20.19 and 22.
-- The site is ready to count its views with GoatCounter, without cookies, once it has an account: only the Gospel and chapter read, or the Gospel of the day, never the verse or the date. Until then nothing is counted and the page loads nothing more.
+- The site counts its views with GoatCounter, without cookies: only the Gospel and chapter read, or the Gospel of the day, never the verse or the date.
 
 ## 1.2.0 — 2026-11-27
 
