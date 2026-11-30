@@ -88,12 +88,22 @@ export function parseLocation(hash) {
   };
 }
 
+// Sent on the window when the page writes its own address. replaceState,
+// unlike a link or the back button, fires no "hashchange"; analytics.js
+// listens for both.
+export const LOCATION_CHANGE = "euangelia:locationchange";
+
+function replaceLocation(hash) {
+  history.replaceState(null, "", hash);
+  window.dispatchEvent(new Event(LOCATION_CHANGE));
+}
+
 export function writeLocation(gospel, chapter = null, verse = null) {
   const parts = [gospel, chapter, chapter ? verse : null].filter((part) => part != null);
-  history.replaceState(null, "", `#${parts.join("/")}`);
+  replaceLocation(`#${parts.join("/")}`);
 }
 
 // `date` null is today, whichever day that is when the page is opened.
 export function writeDailyLocation(date) {
-  history.replaceState(null, "", `#${date ?? "today"}`);
+  replaceLocation(`#${date ?? "today"}`);
 }

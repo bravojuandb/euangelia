@@ -5,7 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // public/count.js is GoatCounter's script, kept as it was published.
+  globalIgnores(['dist', 'public/count.js']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
