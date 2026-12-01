@@ -108,6 +108,21 @@ The build also writes `dist/sitemap.xml`, with the reader and every page. The re
 
 [index.html](../index.html) carries a descriptive `<title>` and a JSON-LD `WebSite` block with the site's name and languages. A JSON-LD block is data, not a script, so the Content-Security-Policy does not stop it.
 
+### Markdown and llms.txt
+
+For programs and AI agents, each of those pages has a Markdown twin beside its folder, written by the same plugin:
+
+| Page | Markdown |
+| ---- | -------- |
+| `/juan/`, `/en/john/` | `/juan.md`, `/en/john.md`: the whole Gospel, a heading for each chapter and each verse |
+| `/juan/3/`, `/en/john/3/` | `/juan/3.md`, `/en/john/3.md`: the chapter, a heading for each verse |
+
+Each verse is a heading (`## 3:16`), then one line per text, headed by its language code: `- es: …`, `- grc: …`, `- la: …`. A verse a text lacks says so in italics, in the language of the page. The texts are escaped so that their brackets are not read as links. A front matter at the head of each file gives its title, its language, the address of its page (`url`) and of the reader (`reader`), and names each text with its source, its license and what was changed in it: the SBLGNT asks for that credit (CC BY 4.0), and it travels with the text.
+
+The HTML page names its twin with `<link rel="alternate" type="text/markdown">`. [`/llms.txt`](https://llmstxt.org) says what the site is and links to every Markdown file, grouped by language. The sitemap leaves both out: it lists only the pages.
+
+The Markdown adds about 7 MB to `dist/`: 3.3 MB for the eight Gospels and as much again for the chapters.
+
 ### Google Search Console
 
 `euangelia.org` is a Domain property in [Search Console](https://search.google.com/search-console), verified on 2026-11-30 by a `google-site-verification=…` TXT record at Cloudflare. The record has to stay in the DNS: without it, Google drops the verification.
