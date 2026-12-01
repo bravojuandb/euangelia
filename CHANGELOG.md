@@ -2,6 +2,13 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
+## 1.4.0 — 2026-12-01
+
+### The site
+
+- Each Gospel and chapter has its own page in French (`/fr/jean/3/`), Italian (`/it/giovanni/3/`) and Polish (`/pl/jan/3/`), as it already had in Spanish and English, with the Crampon, the Martini and the Biblia Wujka beside the Greek and the Latin. Each page links to the same chapter in the other four languages, and the sitemap lists all 465 pages.
+- Programs and AI agents can read the texts as Markdown: each page has a twin beside it (`/juan/3.md`, `/en/john.md`), verse by verse, with the source and license of each text at its head. `/llms.txt` lists them all.
+
 ## 1.3.0 — 2026-11-30
 
 ### The site
