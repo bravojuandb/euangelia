@@ -101,8 +101,13 @@ The reader names its place after the `#` (`#john/3/16`), which search engines ig
 | `/juan/`, `/mateo/`, `/marcos/`, `/lucas/` | A Gospel's chapters, each with the opening of its first verse, in Spanish |
 | `/juan/3/` … | A chapter in three columns: Torres Amat, the SBLGNT Greek and the Clementine Vulgate |
 | `/en/john/`, `/en/john/3/` … | The same in English, with the Douay-Rheims |
+| `/fr/jean/`, `/fr/jean/3/` … | In French, with the Crampon (`/fr/matthieu/`, `/fr/marc/`, `/fr/luc/`) |
+| `/it/giovanni/`, `/it/giovanni/3/` … | In Italian, with the Martini (`/it/matteo/`, `/it/marco/`, `/it/luca/`) |
+| `/pl/jan/`, `/pl/jan/3/` … | In Polish, with the Biblia Wujka (`/pl/mateusz/`, `/pl/marek/`, `/pl/lukasz/`) |
 
-Each page has its own title and description, a canonical link, `hreflang` links to the other language (English is the `x-default`), breadcrumbs in JSON-LD and the credits of its three texts. They run no script: a link opens the reader at the same chapter (`/#john/3`). Verses have anchors: `/juan/3/#v16`.
+Each language has one translation in these pages; the KJV stays in the reader. The addresses are for good once published: a slug is never changed, and the Polish ones are in ASCII (`lukasz`, not `łukasz`). The languages, their slugs and their words live in `LOCALES` in [seo/pages.js](../seo/pages.js).
+
+Each page has its own title and description, a canonical link, `hreflang` links to the same page in every language (English is the `x-default`), links under the site's name to the other four, breadcrumbs in JSON-LD and the credits of its three texts. The Italian pages also credit the digital edition they quote, Parola Viva's (CC BY 4.0). They run no script: a link opens the reader at the same chapter (`/#john/3`). Verses have anchors: `/juan/3/#v16`.
 
 The build also writes `dist/sitemap.xml`, with the reader and every page. The reader's date is the day of the last commit; the pages', the last commit that changed `public/data/`, `public/chapter.css` or `seo/`.
 
@@ -114,14 +119,16 @@ For programs and AI agents, each of those pages has a Markdown twin beside its f
 
 | Page | Markdown |
 | ---- | -------- |
-| `/juan/`, `/en/john/` | `/juan.md`, `/en/john.md`: the whole Gospel, a heading for each chapter and each verse |
-| `/juan/3/`, `/en/john/3/` | `/juan/3.md`, `/en/john/3.md`: the chapter, a heading for each verse |
+| `/juan/`, `/en/john/`, `/pl/jan/` … | `/juan.md`, `/en/john.md`, `/pl/jan.md` …: the whole Gospel, a heading for each chapter and each verse |
+| `/juan/3/`, `/en/john/3/`, `/pl/jan/3/` … | `/juan/3.md`, `/en/john/3.md`, `/pl/jan/3.md` …: the chapter, a heading for each verse |
 
 Each verse is a heading (`## 3:16`), then one line per text, headed by its language code: `- es: …`, `- grc: …`, `- la: …`. A verse a text lacks says so in italics, in the language of the page. The texts are escaped so that their brackets are not read as links. A front matter at the head of each file gives its title, its language, the address of its page (`url`) and of the reader (`reader`), and names each text with its source, its license and what was changed in it: the SBLGNT asks for that credit (CC BY 4.0), and it travels with the text.
 
 The HTML page names its twin with `<link rel="alternate" type="text/markdown">`. [`/llms.txt`](https://llmstxt.org) says what the site is and links to every Markdown file, grouped by language. The sitemap leaves both out: it lists only the pages.
 
-The Markdown adds about 7 MB to `dist/`: 3.3 MB for the eight Gospels and as much again for the chapters.
+With five languages, `dist/` holds about 54 MB: 23 MB of pages, 18 MB of Markdown (half of it the twenty whole Gospels), 9.4 MB of texts for the reader and the built files. A visitor downloads only the page they open.
+
+GitHub Pages serves the Markdown as `text/markdown; charset=utf-8`.
 
 ### Google Search Console
 

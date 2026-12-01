@@ -21,7 +21,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the release history.
 | [src/](src/) | The web app, in React: the reader, the Gospel of the day, the commentary, the liturgical calendar and the interface in five languages |
 | [public/data/](public/data/) | The texts, the commentary and the Lectionary as JSON, built by the scripts |
 | [scripts/](scripts/) | Python scripts that download the sources, correct and align them verse by verse, and write `public/data/` |
-| [seo/](seo/) | The static page of each Gospel and chapter, in Spanish and English, its Markdown twin, the sitemap and `llms.txt`, written at build time for search engines, programs and AI agents |
+| [seo/](seo/) | The static page of each Gospel and chapter, in Spanish, English, French, Italian and Polish, its Markdown twin, the sitemap and `llms.txt`, written at build time for search engines, programs and AI agents |
 | [public/](public/) | Files served as they are: the icons, the image for link previews, `robots.txt` and the response headers |
 | [docs/](docs/) | How the texts were prepared, how the Gospel of the day and the commentary work, and how the site is deployed |
 | [design/](design/) | The seal and the L.D.V.M emblem shown at the foot of the page |
