@@ -126,7 +126,7 @@ function contentSecurityPolicy() {
 }
 
 // The pages search engines read (see seo/pages.js): one for each Gospel and
-// each chapter, in Spanish and in English, written to dist/ after the bundle
+// each chapter, in each language of seo/pages.js, written to dist/ after the bundle
 // so that they can name its stylesheet and fonts, and the sitemap that lists
 // them with the reader. A page's date in the sitemap is the last commit that
 // changed the texts or the pages; the reader's, the last commit. Beside each
