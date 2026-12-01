@@ -6,6 +6,11 @@
 // that lists them. The pages run no script: they link to the reader, open at
 // the same chapter. They wear the reader's own stylesheet, so they look like
 // it, and public/chapter.css adds what only they have.
+//
+// Each page also has a Markdown twin, for programs and AI agents: the same
+// texts, verse by verse, with a front matter that names each text, its
+// source and its license (/juan/3/ → /juan/3.md, /juan/ → /juan.md). The
+// file /llms.txt lists them all.
 
 import { GOSPELS, LANG, CHAPTER_LABELS, CONTACT_EMAIL, VERNACULARS } from "../src/config.js";
 import { UI } from "../src/i18n.js";
@@ -94,6 +99,12 @@ export function chapterPath(locale, gospel, chapter) {
   return `${gospelPath(locale, gospel)}${chapter}/`;
 }
 
+// The Markdown twin of a page sits beside its folder: /juan/ → /juan.md,
+// /juan/3/ → /juan/3.md.
+export function markdownPath(pagePath) {
+  return `${pagePath.replace(/\/$/, "")}.md`;
+}
+
 // The opening words of a text, at most `room` characters, cut at a word.
 export function opening(text, room) {
   const words = text.trim().replace(/\s+/g, " ");
@@ -158,6 +169,7 @@ function head({ locale, site, title, description, path, alternates, structuredDa
       ([lang, href]) => `<link rel="alternate" hreflang="${lang}" href="${site.url}${href}" />`,
     ),
     `<link rel="alternate" hreflang="x-default" href="${site.url}${alternates[DEFAULT_LOCALE]}" />`,
+    `<link rel="alternate" type="text/markdown" href="${site.url}${markdownPath(path)}" />`,
   ];
   return `<head>
     <meta charset="UTF-8" />
@@ -426,10 +438,146 @@ export function chapterPage(locale, site, gospel, chapters, chapter, texts) {
   return page(locale, headHtml, body);
 }
 
-// Every page, as { path, html }: `path` is its address, which ends in "/"
-// and is written as <path>index.html. `readText(gospel, name)` returns a
-// file of public/data/<gospel>/ ("verses", "greek", "latin" or a
-// translation's id). `site`: { url, stylesheets, fonts }.
+// Markdown
+
+// A text as one line of Markdown: the characters Markdown reads as marks
+// are escaped, and line breaks become spaces.
+export function escapeMarkdown(text) {
+  return String(text)
+    .trim()
+    .replace(/\s+/g, " ")
+    .replace(/[\\`*_[\]<>]/g, "\\$&");
+}
+
+// A front matter value. A JSON string is also a YAML string, quotes and all.
+function yamlValue(value) {
+  return typeof value === "number" ? String(value) : JSON.stringify(value);
+}
+
+function frontMatter(fields, texts) {
+  const lines = Object.entries(fields).map(([key, value]) => `${key}: ${yamlValue(value)}`);
+  lines.push("texts:");
+  for (const text of texts) {
+    Object.entries(text).forEach(([key, value], i) => {
+      lines.push(`${i === 0 ? "  - " : "    "}${key}: ${yamlValue(value)}`);
+    });
+  }
+  return `---\n${lines.join("\n")}\n---`;
+}
+
+// The three texts of a page, in the order of its columns, with what the
+// front matter says of each: the same credits as the foot of the page.
+function markdownTexts(locale, texts) {
+  const credits = UI[locale.lang].credits;
+  const vernacular = VERNACULARS.find(({ id }) => id === locale.vernacular);
+  return [
+    {
+      lang: locale.lang,
+      verses: texts.vernacular,
+      missing: UI[locale.lang].missing,
+      credit: { lang: locale.lang, name: vernacular.note, license: credits.publicDomain, source: locale.source },
+    },
+    {
+      lang: LANG.greekText,
+      verses: texts.greek,
+      missing: UI[locale.lang].missingGreek,
+      credit: {
+        lang: LANG.greekText,
+        name: "SBL Greek New Testament",
+        copyright: `© 2010 Society of Biblical Literature ${credits.and} Logos Bible Software`,
+        license: "CC BY 4.0",
+        licenseUrl: CC_BY,
+        changes: credits.greekNote,
+        source: SBLGNT,
+      },
+    },
+    {
+      lang: LANG.latin,
+      verses: texts.latin,
+      missing: UI[locale.lang].missing,
+      credit: {
+        lang: LANG.latin,
+        name: "Clementine Vulgate",
+        license: credits.publicDomain,
+        changes: credits.latinNote,
+        source: VULGATE,
+      },
+    },
+  ];
+}
+
+// A chapter's verses: a heading for each ("## 3:16"), then one line per
+// text, headed by its language code. A verse a text lacks says so in italics.
+function markdownVerses(rows, chapter, columns, level) {
+  const marks = "#".repeat(level);
+  return rows
+    .map(({ verse, index }) => {
+      const lines = columns.map(({ lang, verses, missing }) => {
+        const text = verses[index]?.trim();
+        return `- ${lang}: ${text ? escapeMarkdown(text) : `*${escapeMarkdown(missing)}*`}`;
+      });
+      return `${marks} ${chapter}:${verse}\n\n${lines.join("\n")}`;
+    })
+    .join("\n\n");
+}
+
+function markdownFile(fields, columns, title, lead, body) {
+  return `${frontMatter(
+    fields,
+    columns.map(({ credit }) => credit),
+  )}\n\n# ${escapeMarkdown(title)}\n\n${escapeMarkdown(lead)}.\n\n${body}\n`;
+}
+
+// A whole Gospel in one file: a heading for each chapter, then its verses.
+export function gospelMarkdown(locale, site, gospel, chapters, texts) {
+  const { full } = UI[locale.lang].gospels[gospel];
+  const columns = markdownTexts(locale, texts);
+  const body = [...chapters]
+    .map(
+      ([chapter, rows]) =>
+        `## ${UI[locale.lang].chapter} ${chapter}\n\n${markdownVerses(rows, chapter, columns, 3)}`,
+    )
+    .join("\n\n");
+  return markdownFile(
+    {
+      title: full,
+      lang: locale.lang,
+      chapters: chapters.size,
+      url: `${site.url}${gospelPath(locale, gospel)}`,
+      reader: `${site.url}/#${gospel}`,
+    },
+    columns,
+    full,
+    locale.words.gospelDescription(full, chapters.size),
+    body,
+  );
+}
+
+export function chapterMarkdown(locale, site, gospel, chapters, chapter, texts) {
+  const { short, full } = UI[locale.lang].gospels[gospel];
+  const columns = markdownTexts(locale, texts);
+  return markdownFile(
+    {
+      title: `${short} ${chapter}`,
+      gospel: full,
+      chapter,
+      lang: locale.lang,
+      url: `${site.url}${chapterPath(locale, gospel, chapter)}`,
+      reader: `${site.url}/#${gospel}/${chapter}`,
+    },
+    columns,
+    `${short} ${chapter}`,
+    locale.words.chapterDescription(short, chapter),
+    markdownVerses(chapters.get(chapter), chapter, columns, 2),
+  );
+}
+
+// Every page, as { path, html, markdownPath, markdown, lang, name, note }:
+// `path` is its address, which ends in "/" and is written as
+// <path>index.html; `markdownPath` its Markdown twin. `lang`, `name` and
+// `note` are for /llms.txt. `readText(gospel, name)` returns a file of
+// public/data/<gospel>/ ("verses", "greek", "latin" or a translation's id).
+// `site`: { url, stylesheets, fonts }.
 export function sitePages(site, readText) {
   const pages = [];
   for (const { id: gospel } of GOSPELS) {
@@ -445,16 +593,54 @@ export function sitePages(site, readText) {
         }
       }
       const texts = { greek, latin, vernacular };
-      pages.push({ path: gospelPath(locale, gospel), html: gospelPage(locale, site, gospel, chapters, texts) });
+      const { short, full } = UI[locale.lang].gospels[gospel];
+      const path = gospelPath(locale, gospel);
+      pages.push({
+        path,
+        html: gospelPage(locale, site, gospel, chapters, texts),
+        markdownPath: markdownPath(path),
+        markdown: gospelMarkdown(locale, site, gospel, chapters, texts),
+        lang: locale.lang,
+        name: full,
+        note: locale.words.gospelDescription(full, chapters.size),
+      });
       for (const chapter of chapters.keys()) {
+        const chapterAddress = chapterPath(locale, gospel, chapter);
         pages.push({
-          path: chapterPath(locale, gospel, chapter),
+          path: chapterAddress,
           html: chapterPage(locale, site, gospel, chapters, chapter, texts),
+          markdownPath: markdownPath(chapterAddress),
+          markdown: chapterMarkdown(locale, site, gospel, chapters, chapter, texts),
+          lang: locale.lang,
+          name: `${short} ${chapter}`,
+          note: null,
         });
       }
     }
   }
   return pages;
+}
+
+// /llms.txt (https://llmstxt.org): what the site is, and a link to the
+// Markdown of every Gospel and chapter, grouped by language.
+export function llmsTxt(siteUrl, pages) {
+  const sections = LOCALES.map((locale) => {
+    const links = pages
+      .filter((page) => page.lang === locale.lang)
+      .map((page) => {
+        const link = `- [${escapeMarkdown(page.name)}](${siteUrl}${page.markdownPath})`;
+        return page.note ? `${link}: ${escapeMarkdown(page.note)}` : link;
+      });
+    return `## ${locale.words.languageName}\n\n${links.join("\n")}`;
+  });
+  return `# Euangelia
+
+> The four Gospels, verse by verse, in the Greek of the SBL Greek New Testament, the Latin of the Clementine Vulgate and a historical translation in a modern language, with the Gospel of the day and the Catena Aurea.
+
+Each link below is a Markdown file with the texts of a Gospel or of one of its chapters side by side: a heading for each verse ("3:16"), under a heading for each chapter in a whole Gospel, then one line per text, headed by its language code (es, en, grc, la). Its front matter gives the address of its web page (\`url\`) and names each text with its source and license. The Greek is © 2010 Society of Biblical Literature and Logos Bible Software, under CC BY 4.0 (${CC_BY}): credit it where you quote it. The other texts are in the public domain. The interactive reader, with more translations, is at ${siteUrl}/.
+
+${sections.join("\n\n")}
+`;
 }
 
 // The sitemap: the reader at "/", then every page. `entries`: { path, lastmod }.

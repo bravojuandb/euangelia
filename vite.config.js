@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { sitePages, sitemap } from './seo/pages.js'
+import { llmsTxt, sitePages, sitemap } from './seo/pages.js'
 
 // The date of the last revision, shown at the foot of the page: the day of
 // the last commit (YYYY-MM-DD), so that rebuilding the same code does not
@@ -129,7 +129,9 @@ function contentSecurityPolicy() {
 // each chapter, in Spanish and in English, written to dist/ after the bundle
 // so that they can name its stylesheet and fonts, and the sitemap that lists
 // them with the reader. A page's date in the sitemap is the last commit that
-// changed the texts or the pages; the reader's, the last commit.
+// changed the texts or the pages; the reader's, the last commit. Beside each
+// page, its Markdown twin, and /llms.txt, which lists those. The sitemap
+// leaves them out: search engines are given the pages.
 function searchPages() {
   let config
   return {
@@ -158,7 +160,9 @@ function searchPages() {
         const dir = path.join(outDir, page.path)
         await mkdir(dir, { recursive: true })
         await writeFile(path.join(dir, 'index.html'), addContentSecurityPolicy(page.html, page.path))
+        await writeFile(path.join(outDir, page.markdownPath), page.markdown)
       }
+      await writeFile(path.join(outDir, 'llms.txt'), llmsTxt(url, pages))
 
       const textRevision = lastRevision('public/data', 'public/chapter.css', 'seo')
       const entries = [
