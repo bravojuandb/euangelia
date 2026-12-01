@@ -8,6 +8,7 @@ import {
   llmsTxt,
   markdownPath,
   opening,
+  polishChapters,
   sitePages,
   sitemap,
 } from "./pages.js";
@@ -18,12 +19,81 @@ const site = { url: "https://euangelia.org", stylesheets: ["/assets/index.css"],
 const pages = sitePages(site, readText);
 const byPath = new Map(pages.map((page) => [page.path, page.html]));
 
-test("a page for each Gospel and each of its 89 chapters, in both languages", () => {
-  assert.equal(pages.length, 2 * (4 + 28 + 16 + 24 + 21));
+test("a page for each Gospel and each of its 89 chapters, in each of five languages", () => {
+  assert.equal(pages.length, 5 * (4 + 28 + 16 + 24 + 21));
   assert.equal(new Set(byPath.keys()).size, pages.length);
-  for (const path of ["/juan/", "/juan/3/", "/mateo/28/", "/en/john/3/", "/en/luke/24/"]) {
+  for (const path of [
+    "/juan/",
+    "/juan/3/",
+    "/mateo/28/",
+    "/en/john/3/",
+    "/en/luke/24/",
+    "/fr/jean/3/",
+    "/fr/matthieu/28/",
+    "/it/giovanni/3/",
+    "/it/marco/16/",
+    "/pl/jan/3/",
+    "/pl/lukasz/24/",
+  ]) {
     assert.ok(byPath.has(path), path);
   }
+});
+
+test("each page names itself in every language, and links to the others", () => {
+  const alternates = {
+    es: "/juan/3/",
+    en: "/en/john/3/",
+    fr: "/fr/jean/3/",
+    it: "/it/giovanni/3/",
+    pl: "/pl/jan/3/",
+  };
+  for (const [lang, path] of Object.entries(alternates)) {
+    const html = byPath.get(path);
+    assert.match(html, new RegExp(`<html lang="${lang}">`));
+    for (const [other, otherPath] of Object.entries(alternates)) {
+      assert.ok(html.includes(`<link rel="alternate" hreflang="${other}" href="https://euangelia.org${otherPath}" />`));
+      if (other !== lang) {
+        assert.ok(html.includes(`<a href="${otherPath}" hreflang="${other}" lang="${other}">`), `${path} → ${otherPath}`);
+      }
+    }
+    assert.ok(html.includes('hreflang="x-default" href="https://euangelia.org/en/john/3/"'));
+  }
+});
+
+test("the French, Italian and Polish pages carry their own translation", () => {
+  const french = byPath.get("/fr/jean/3/");
+  assert.match(french, /<title>Jean 3 en grec, latin et français · Euangelia<\/title>/);
+  assert.match(french, /Nicodème/);
+  assert.match(french, /og:locale" content="fr_FR"/);
+  assert.match(french, /et français \(Crampon\)\u00a0: «\u00a0Or, il y avait /);
+  const italian = byPath.get("/it/giovanni/3/");
+  assert.match(italian, /<title>Giovanni 3 in greco, latino e italiano · Euangelia<\/title>/);
+  assert.match(italian, /Nicodemo/);
+  assert.match(italian, /Parola Viva \(Giovanni Novelli\)<\/a>, <a href="https:\/\/creativecommons.org\/licenses\/by\/4.0\/">CC BY 4.0/);
+  const polish = byPath.get("/pl/jan/3/");
+  assert.match(polish, /<title>Jan 3 po grecku, po łacinie i po polsku · Euangelia<\/title>/);
+  assert.match(polish, /Nikodem/);
+  assert.match(byPath.get("/pl/lukasz/"), /Ewangelia według św. Łukasza: 24 rozdziały, /);
+  assert.match(byPath.get("/pl/jan/"), /Ewangelia według św. Jana: 21 rozdziałów, /);
+});
+
+test("a number of chapters in Polish", () => {
+  assert.deepEqual(
+    [1, 2, 4, 5, 12, 14, 16, 21, 22, 24, 28].map(polishChapters),
+    [
+      "rozdział",
+      "rozdziały",
+      "rozdziały",
+      "rozdziałów",
+      "rozdziałów",
+      "rozdziałów",
+      "rozdziałów",
+      "rozdziałów",
+      "rozdziały",
+      "rozdziały",
+      "rozdziałów",
+    ],
+  );
 });
 
 test("a chapter page carries its text, its address and its other language", () => {
@@ -86,6 +156,15 @@ test("a chapter's Markdown carries its texts, its address and its licenses", () 
   assert.doesNotMatch(markdown, /## 4:1\n/);
 });
 
+test("the Italian Markdown credits the digital edition it quotes", () => {
+  const markdown = markdownByPath.get("/it/giovanni/3.md");
+  assert.match(
+    markdown,
+    /\n {2}- lang: "it"\n {4}name: "Martini, 1769–1781"\n {4}license: "pubblico dominio"\n {4}source: "https:\/\/parolaviva.art\/bibbia"\n {4}digitalText: "Parola Viva \(Giovanni Novelli\)"\n {4}digitalTextLicense: "CC BY 4.0"\n/,
+  );
+  assert.doesNotMatch(markdownByPath.get("/fr/jean/3.md"), /digitalText/);
+});
+
 test("a verse a text lacks says so", () => {
   assert.match(
     markdownByPath.get("/en/matthew/17.md"),
@@ -106,7 +185,7 @@ test("every verse is one line, with Markdown marks escaped", () => {
   for (const markdown of markdownByPath.values()) {
     const body = markdown.slice(markdown.indexOf("\n---\n") + 5);
     for (const line of body.split("\n").filter((line) => line.startsWith("- "))) {
-      assert.match(line, /^- (es|en|grc|la): /, line);
+      assert.match(line, /^- (es|en|fr|it|pl|grc|la): /, line);
       assert.doesNotMatch(line.replace(/\\[[\]]/g, ""), /[[\]]/, line);
     }
   }
@@ -116,7 +195,9 @@ test("llms.txt links to the Markdown of every page", () => {
   const text = llmsTxt("https://euangelia.org", pages);
   assert.match(text, /^# Euangelia\n\n> /);
   assert.match(text, /\n## Español\n\n- \[Evangelio según san Mateo\]\(https:\/\/euangelia.org\/mateo.md\): /);
-  assert.match(text, /\n## English\n/);
+  for (const language of ["English", "Français", "Italiano", "Polski"]) {
+    assert.ok(text.includes(`\n## ${language}\n`), language);
+  }
   for (const page of pages) {
     assert.ok(text.includes(`(https://euangelia.org${page.markdownPath})`), page.markdownPath);
   }

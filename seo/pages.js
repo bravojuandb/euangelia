@@ -1,8 +1,9 @@
 // The pages search engines read. The reader lives at "/" and names its place
 // after the "#", which search engines ignore, so on its own the whole site
 // is one page whose text arrives by script. At build time, these functions
-// write a static page for each Gospel and each of its chapters, in Spanish
-// and in English, with the three texts already in the HTML, and the sitemap
+// write a static page for each Gospel and each of its chapters, in Spanish,
+// English, French, Italian and Polish, with the three texts already in the
+// HTML, and the sitemap
 // that lists them. The pages run no script: they link to the reader, open at
 // the same chapter. They wear the reader's own stylesheet, so they look like
 // it, and public/chapter.css adds what only they have.
@@ -23,7 +24,11 @@ const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
 // One entry per language with pages. `prefix` heads its addresses, `slugs`
 // name each Gospel in them, and `vernacular` is the translation in its
 // first column (an id from config.js). Spanish, the site's first language,
-// keeps the short addresses: /juan/3/; English goes under /en/: /en/john/3/.
+// keeps the short addresses: /juan/3/; the others go under their code:
+// /en/john/3/, /fr/jean/3/, /it/giovanni/3/, /pl/jan/3/. An address, once
+// published, is for good: a slug is never changed. Each language has one
+// translation here: the English pages have the Douay-Rheims, and the KJV
+// stays in the reader.
 export const LOCALES = [
   {
     lang: "es",
@@ -75,7 +80,103 @@ export const LOCALES = [
       imageAlt: "The ichthys: the Greek letters ΙΧΘΥΣ inside a fish, in cream on red.",
     },
   },
+  {
+    lang: "fr",
+    ogLocale: "fr_FR",
+    prefix: "/fr",
+    slugs: { matthew: "matthieu", mark: "marc", luke: "luc", john: "jean" },
+    vernacular: "crampon",
+    source: "https://fr.wikisource.org/wiki/Bible_Crampon_1923",
+    words: {
+      languageName: "Français",
+      gospels: "Évangiles",
+      gospelTitle: (full) => `${full} en grec, latin et français`,
+      chapterTitle: (short, chapter) => `${short} ${chapter} en grec, latin et français`,
+      gospelDescription: (full, count) =>
+        `Les ${count} chapitres de l’${full}, verset par verset, en grec, latin et français`,
+      chapterDescription: (short, chapter) =>
+        `${short} ${chapter}, verset par verset, en grec (SBLGNT), latin (Vulgate) et français (Crampon)`,
+      // A no-break space before the colon and inside the guillemets.
+      quote: (text) => `«\u00a0${text}\u00a0»`,
+      colon: "\u00a0: ",
+      openReader: "Ouvrir dans le lecteur",
+      readerNote: "avec l’Évangile du jour et la Catena Aurea",
+      previous: "Chapitre précédent",
+      next: "Chapitre suivant",
+      chapterIndex: "Chapitres",
+      imageAlt: "L’ichthys : les lettres grecques ΙΧΘΥΣ dans un poisson, en crème sur rouge.",
+    },
+  },
+  {
+    lang: "it",
+    ogLocale: "it_IT",
+    prefix: "/it",
+    slugs: { matthew: "matteo", mark: "marco", luke: "luca", john: "giovanni" },
+    vernacular: "martini",
+    source: "https://parolaviva.art/bibbia",
+    // The text is in the public domain; its digital edition is not.
+    digitalText: {
+      name: "Parola Viva (Giovanni Novelli)",
+      license: "CC BY 4.0",
+      licenseUrl: CC_BY,
+      source: "https://parolaviva.art/opendata",
+    },
+    words: {
+      languageName: "Italiano",
+      gospels: "Vangeli",
+      gospelTitle: (full) => `${full} in greco, latino e italiano`,
+      chapterTitle: (short, chapter) => `${short} ${chapter} in greco, latino e italiano`,
+      gospelDescription: (full, count) =>
+        `I ${count} capitoli del ${full}, versetto per versetto, in greco, latino e italiano`,
+      chapterDescription: (short, chapter) =>
+        `${short} ${chapter}, versetto per versetto, in greco (SBLGNT), latino (Vulgata) e italiano (Martini)`,
+      quote: (text) => `«${text}»`,
+      openReader: "Apri nel lettore",
+      readerNote: "con il Vangelo del giorno e la Catena Aurea",
+      previous: "Capitolo precedente",
+      next: "Capitolo successivo",
+      chapterIndex: "Capitoli",
+      imageAlt: "L’ichthys: le lettere greche ΙΧΘΥΣ dentro un pesce, color crema su rosso.",
+    },
+  },
+  {
+    lang: "pl",
+    ogLocale: "pl_PL",
+    prefix: "/pl",
+    // Addresses in ASCII: /pl/lukasz/, not /pl/łukasz/.
+    slugs: { matthew: "mateusz", mark: "marek", luke: "lukasz", john: "jan" },
+    vernacular: "wujek",
+    source: "https://pl.wikisource.org/wiki/Biblia_Wujka_(1923)",
+    words: {
+      languageName: "Polski",
+      gospels: "Ewangelie",
+      gospelTitle: (full) => `${full} po grecku, po łacinie i po polsku`,
+      chapterTitle: (short, chapter) => `${short} ${chapter} po grecku, po łacinie i po polsku`,
+      gospelDescription: (full, count) =>
+        `${full}: ${count} ${polishChapters(count)}, werset po wersecie, po grecku, po łacinie i po polsku`,
+      chapterDescription: (short, chapter) =>
+        `${short} ${chapter}, werset po wersecie, po grecku (SBLGNT), po łacinie (Wulgata) i po polsku (Biblia Wujka)`,
+      quote: (text) => `„${text}”`,
+      openReader: "Otwórz w czytniku",
+      readerNote: "z Ewangelią dnia i komentarzem Catena Aurea",
+      previous: "Poprzedni rozdział",
+      next: "Następny rozdział",
+      chapterIndex: "Rozdziały",
+      imageAlt: "Ichthys: greckie litery ΙΧΘΥΣ wewnątrz ryby, w kolorze kremowym na czerwonym tle.",
+    },
+  },
 ];
+
+// "rozdział" after a number: 1 rozdział, 2–4 rozdziały (also 22–24, 32–34…,
+// but not 12–14), and rozdziałów otherwise.
+export function polishChapters(count) {
+  if (count === 1) {
+    return "rozdział";
+  }
+  const units = count % 10;
+  const tens = count % 100;
+  return units >= 2 && units <= 4 && (tens < 12 || tens > 14) ? "rozdziały" : "rozdziałów";
+}
 
 // The language a page without a match in the reader's languages is offered in.
 const DEFAULT_LOCALE = "en";
@@ -117,11 +218,12 @@ export function opening(text, room) {
 }
 
 // A description that ends with the opening words of the text, so that the
-// whole fits in a search result: "Juan 3, …: «Habia un hombre…»".
-export function describe(lead, text, quote) {
-  const room = DESCRIPTION_LENGTH - lead.length - 4;
+// whole fits in a search result: "Juan 3, …: «Habia un hombre…»". French
+// puts a space before the colon: "Jean 3, … : « Or il y avait… »".
+export function describe(lead, text, quote, colon = ": ") {
+  const room = DESCRIPTION_LENGTH - lead.length - colon.length - quote("").length;
   const words = room < 20 ? "" : opening(text, room);
-  return words ? `${lead}: ${quote(words)}` : `${lead}.`;
+  return words ? `${lead}${colon}${quote(words)}` : `${lead}.`;
 }
 
 // A Gospel's verses grouped by chapter: chapter → [{ verse, index }], where
@@ -199,11 +301,15 @@ function head({ locale, site, title, description, path, alternates, structuredDa
 }
 
 // The masthead and the nav shared by every page: the four Gospels, then,
-// on a Gospel's pages, its chapters.
-function masthead(locale, otherLanguage) {
+// on a Gospel's pages, its chapters. Under the site's name, the same page
+// in each other language, each named in its own.
+function masthead(otherLanguages) {
+  const links = otherLanguages.map(
+    ({ lang, name, path }) => `<a href="${path}" hreflang="${lang}" lang="${lang}">${name}</a>`,
+  );
   return `<header class="masthead">
         <p class="site-title"><a href="/">Euangelia</a></p>
-        <p class="page-language"><a href="${otherLanguage.path}" hreflang="${otherLanguage.lang}" lang="${otherLanguage.lang}">${otherLanguage.name}</a></p>
+        <p class="page-language">${links.join(" · ")}</p>
       </header>`;
 }
 
@@ -242,6 +348,16 @@ function readerLink(locale, gospel, chapter) {
   return `<p class="open-reader"><a href="/#${place}">${locale.words.openReader}</a>, ${locale.words.readerNote}.</p>`;
 }
 
+// "; texto digital Parola Viva (Giovanni Novelli), CC BY 4.0", where the
+// digital edition of a translation in the public domain has a license.
+function digitalTextCredit(locale) {
+  const digital = locale.digitalText;
+  if (!digital) {
+    return "";
+  }
+  return `; ${UI[locale.lang].credits.digitalText} <a href="${digital.source}">${escapeHtml(digital.name)}</a>, <a href="${digital.licenseUrl}">${digital.license}</a>`;
+}
+
 function footer(locale, vernacular) {
   const credits = UI[locale.lang].credits;
   return `<footer class="credits">
@@ -256,7 +372,7 @@ function footer(locale, vernacular) {
           </div>
           <div>
             <dt>${UI[locale.lang].columns.vernacular.label}</dt>
-            <dd><a href="${locale.source}">${vernacular.note}</a>, ${credits.publicDomain}</dd>
+            <dd><a href="${locale.source}">${vernacular.note}</a>, ${credits.publicDomain}${digitalTextCredit(locale)}</dd>
           </div>
         </dl>
         <p class="notices"><a href="/THIRD-PARTY-NOTICES.txt">${credits.notices}</a></p>
@@ -352,9 +468,12 @@ function pager(locale, gospel, chapters, chapter) {
         </nav>`;
 }
 
-function otherLanguage(locale, pathOf) {
-  const other = LOCALES.find((entry) => entry !== locale);
-  return { lang: other.lang, name: other.words.languageName, path: pathOf(other) };
+function otherLanguages(locale, pathOf) {
+  return LOCALES.filter((entry) => entry !== locale).map((other) => ({
+    lang: other.lang,
+    name: other.words.languageName,
+    path: pathOf(other),
+  }));
 }
 
 function alternatesOf(pathOf) {
@@ -371,6 +490,7 @@ export function gospelPage(locale, site, gospel, chapters, texts) {
     locale.words.gospelDescription(full, chapters.size),
     firstText(chapters.get(1) ?? [], texts.vernacular),
     locale.words.quote,
+    locale.words.colon,
   );
   const items = [...chapters].map(([chapter, rows]) => {
     const incipit = opening(firstText(rows, texts.vernacular), 90);
@@ -388,7 +508,7 @@ export function gospelPage(locale, site, gospel, chapters, texts) {
       [full, path],
     ]),
   });
-  const body = `${masthead(locale, otherLanguage(locale, pathOf))}
+  const body = `${masthead(otherLanguages(locale, pathOf))}
       ${nav(locale, gospel, chapters, null)}
       <main>
         ${gospelHeading(locale, gospel, null)}
@@ -412,6 +532,7 @@ export function chapterPage(locale, site, gospel, chapters, chapter, texts) {
     locale.words.chapterDescription(short, chapter),
     firstText(rows, texts.vernacular),
     locale.words.quote,
+    locale.words.colon,
   );
   const headHtml = head({
     locale,
@@ -426,7 +547,7 @@ export function chapterPage(locale, site, gospel, chapters, chapter, texts) {
       [`${short} ${chapter}`, path],
     ]),
   });
-  const body = `${masthead(locale, otherLanguage(locale, pathOf))}
+  const body = `${masthead(otherLanguages(locale, pathOf))}
       ${nav(locale, gospel, chapters, chapter)}
       <main>
         ${gospelHeading(locale, gospel, chapter)}
@@ -475,7 +596,18 @@ function markdownTexts(locale, texts) {
       lang: locale.lang,
       verses: texts.vernacular,
       missing: UI[locale.lang].missing,
-      credit: { lang: locale.lang, name: vernacular.note, license: credits.publicDomain, source: locale.source },
+      credit: {
+        lang: locale.lang,
+        name: vernacular.note,
+        license: credits.publicDomain,
+        source: locale.source,
+        ...(locale.digitalText && {
+          digitalText: locale.digitalText.name,
+          digitalTextLicense: locale.digitalText.license,
+          digitalTextLicenseUrl: locale.digitalText.licenseUrl,
+          digitalTextSource: locale.digitalText.source,
+        }),
+      },
     },
     {
       lang: LANG.greekText,
@@ -637,7 +769,7 @@ export function llmsTxt(siteUrl, pages) {
 
 > The four Gospels, verse by verse, in the Greek of the SBL Greek New Testament, the Latin of the Clementine Vulgate and a historical translation in a modern language, with the Gospel of the day and the Catena Aurea.
 
-Each link below is a Markdown file with the texts of a Gospel or of one of its chapters side by side: a heading for each verse ("3:16"), under a heading for each chapter in a whole Gospel, then one line per text, headed by its language code (es, en, grc, la). Its front matter gives the address of its web page (\`url\`) and names each text with its source and license. The Greek is © 2010 Society of Biblical Literature and Logos Bible Software, under CC BY 4.0 (${CC_BY}): credit it where you quote it. The other texts are in the public domain. The interactive reader, with more translations, is at ${siteUrl}/.
+Each link below is a Markdown file with the texts of a Gospel or of one of its chapters side by side: a heading for each verse ("3:16"), under a heading for each chapter in a whole Gospel, then one line per text, headed by its language code (${[...LOCALES.map(({ lang }) => lang), LANG.greekText, LANG.latin].join(", ")}). Its front matter gives the address of its web page (\`url\`) and names each text with its source and license. The Greek is © 2010 Society of Biblical Literature and Logos Bible Software, under CC BY 4.0 (${CC_BY}): credit it where you quote it. The other texts are in the public domain; the Italian is quoted from the digital edition of Parola Viva (Giovanni Novelli), also under CC BY 4.0. The interactive reader, with more translations, is at ${siteUrl}/.
 
 ${sections.join("\n\n")}
 `;
