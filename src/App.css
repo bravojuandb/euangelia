@@ -6,6 +6,8 @@
   --faint: #8a7658;
   --rule: rgba(84, 65, 38, 0.28);
   --rubric: #b53520;
+  /* What is chosen, and what the pointer is on: a dark brown, not black. */
+  --ink-chosen: #3b2c1d;
   /* How far the bands of colour fade out at their sides. */
   --edge-fade: 48px;
   --control-text: #5f4b33;
@@ -205,6 +207,7 @@
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
     column-gap: 40px;
+    margin-bottom: 0;
     text-align: left;
   }
 
@@ -217,10 +220,6 @@
     justify-self: end;
     margin: 0;
     text-align: right;
-  }
-
-  .masthead {
-    margin-bottom: 0;
   }
 
   /* The Gospels and the translations become the first row of the panel
@@ -403,12 +402,12 @@
 }
 
 .segment:hover:not(:disabled) {
-  color: var(--ink-strong);
+  color: var(--ink-chosen);
 }
 
 .segment[aria-pressed="true"],
 .segment.is-current {
-  color: var(--ink-strong);
+  color: var(--ink-chosen);
   border-bottom-color: var(--rubric);
 }
 
@@ -417,8 +416,6 @@
 .segment[aria-pressed="true"],
 .segment.is-current,
 .chapter-chip[aria-current="true"] {
-  /* A dark brown, not black. */
-  color: #3b2c1d;
   -webkit-text-stroke: 0.35px currentColor;
 }
 
@@ -429,7 +426,7 @@
 
 /* The last visible column cannot be hidden: shown as on, not as unavailable. */
 .segment[aria-pressed="true"]:disabled {
-  color: #3b2c1d;
+  color: var(--ink-chosen);
   cursor: default;
 }
 
@@ -439,18 +436,6 @@
   font-size: 0.82rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-.column-toggles .segment {
-  flex-direction: row;
-  gap: 4px;
-}
-
-/* A name with a smaller line under it, as the commentary and its source. */
-.segment-stack {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
 }
 
 /* The commentary stands apart from the columns by a thin rule. */
@@ -573,8 +558,7 @@
   box-shadow: 0 8px 20px rgba(92, 65, 30, 0.06);
 }
 
-/* Beside the text the panel fades out at its sides, its rules with it.
-   The fade lies over the frame's margin, so no verse shows through it. */
+/* At rest the panel fades out at its sides, its rules with it. */
 @media (min-width: 721px) {
   .reader-nav {
     --fade-rule: linear-gradient(
@@ -598,6 +582,18 @@
 
   .reader-tools {
     border-image: var(--fade-rule) 1;
+  }
+
+  /* Stuck to the top over the text, it is solid again, with its shadow,
+     so the top of the frame never shows through its ends. */
+  .reader-nav[data-stuck] {
+    border-image: none;
+    background: #f4ead0;
+    box-shadow: 0 8px 20px rgba(92, 65, 30, 0.06);
+  }
+
+  .reader-nav[data-stuck] .reader-tools {
+    border-image: none;
   }
 }
 
@@ -666,12 +662,12 @@
 
 .chapter-chip:hover,
 .reference-submit:hover {
-  color: var(--ink-strong);
+  color: var(--ink-chosen);
 }
 
 .chapter-chip[aria-current="true"] {
   border-bottom-color: var(--rubric);
-  color: var(--ink-strong);
+  color: var(--ink-chosen);
 }
 
 .reference-submit {
@@ -859,7 +855,7 @@
   /* Into the frame's margin, as the column headers; the padding keeps its
      columns over the text's. */
   margin: 6px calc(-1 * var(--rule-reach)) 0;
-  padding: 14px calc(12px + var(--rule-reach)) 10px;
+  padding: 14px var(--rule-reach) 10px;
   border-top: 1px solid rgba(84, 65, 38, 0.24);
   border-bottom: 1px solid rgba(84, 65, 38, 0.16);
   background: rgba(233, 218, 186, 0.28);
@@ -880,6 +876,10 @@
     #000 calc(100% - var(--frame-fade)),
     transparent
   );
+}
+
+.chapter-divider span {
+  padding-inline: 12px;
 }
 
 .chapter-divider span:not(:last-child) {
@@ -1081,7 +1081,17 @@
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  /* Its rule as long as the others across the text, and faded as they are. */
+  margin: 0 calc(-1 * var(--rule-reach));
+  padding: 0 var(--rule-reach);
   border-bottom: 1px solid rgba(84, 65, 38, 0.16);
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--frame-fade),
+    #000 calc(100% - var(--frame-fade)),
+    transparent
+  );
 }
 
 .pericope-heading-cell {
@@ -1756,10 +1766,14 @@
     justify-content: center;
     column-gap: 0.5em;
     margin-top: 0;
-    padding: 8px calc(6px + var(--rule-reach)) 6px;
+    padding: 8px 6px 6px;
     font-size: 0.68rem;
     letter-spacing: 0.14em;
     scroll-margin-top: calc(var(--nav-height, 0px) + 8px);
+  }
+
+  .chapter-divider span {
+    padding-inline: 0;
   }
 
   .chapter-divider span:not(:last-child) {

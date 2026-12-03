@@ -59,6 +59,8 @@ export const UI = {
         "La traducción española es la de Félix Torres Amat (1836) y conserva la ortografía de su época: á, Jesus, habia.",
     },
     catena: {
+      // What the Catena Aurea button opens: its tooltip, and what screen readers add.
+      title: "Comentario de los Padres",
       open: (reference) => `Comentario de los Padres a ${reference}`,
       close: "Cerrar el comentario",
       note: "Catena Aurea de santo Tomás de Aquino, en la traducción inglesa de la edición de Oxford (1841–1845), dirigida por John Henry Newman.",
@@ -145,6 +147,7 @@ export const UI = {
         "Przekład polski to Biblia ks. Jakuba Wujka w wydaniu z 1923 r., z ówczesną pisownią (np. jéj, woléj).",
     },
     catena: {
+      title: "Komentarz Ojców",
       open: (reference) => `Komentarz Ojców do ${reference}`,
       close: "Zamknij komentarz",
       note: "Catena Aurea św. Tomasza z Akwinu w angielskim przekładzie wydania oksfordzkiego (1841–1845) pod redakcją Johna Henry’ego Newmana.",
@@ -231,6 +234,7 @@ export const UI = {
         "The English is the Douay-Rheims, the Catholic translation made from the Latin Vulgate (its New Testament first appeared at Rheims in 1582), in Bishop Challoner’s revision of 1749–1752 as printed in 1899. Because it follows the Latin, it reads closely alongside the Vulgate column, and its names and wording come from the Latin: Jonas, pasch, “Hail, full of grace”.",
     },
     catena: {
+      title: "Commentary of the Fathers",
       open: (reference) => `Commentary of the Fathers on ${reference}`,
       close: "Close the commentary",
       note: "The Catena Aurea of Saint Thomas Aquinas, in the English of the Oxford edition (1841–1845), edited by John Henry Newman.",
@@ -314,6 +318,7 @@ export const UI = {
       crampon: "La traduction française est celle du chanoine Augustin Crampon, faite sur les textes originaux, dans l’édition révisée de 1923, qui fut la Bible catholique de référence en France jusqu’à la Bible de Jérusalem. Selon l’usage du temps, on y vouvoie Jésus : « Seigneur, ayez pitié de mon fils ».",
     },
     catena: {
+      title: "Commentaire des Pères",
       open: (reference) => `Commentaire des Pères sur ${reference}`,
       close: "Fermer le commentaire",
       note: "La Catena Aurea de saint Thomas d’Aquin, dans la traduction anglaise de l’édition d’Oxford (1841–1845), dirigée par John Henry Newman.",
@@ -397,6 +402,7 @@ export const UI = {
       martini: "La traduzione italiana è quella di mons. Antonio Martini (1769–1781), fatta sulla Vulgata latina: per questo segue da vicino la colonna latina. Ne conserva la lingua del Settecento (imperocché, de’, veggano). Il testo digitale è quello di Parola Viva.",
     },
     catena: {
+      title: "Commento dei Padri",
       open: (reference) => `Commento dei Padri a ${reference}`,
       close: "Chiudi il commento",
       note: "La Catena Aurea di san Tommaso d’Aquino, nella traduzione inglese dell’edizione di Oxford (1841–1845), curata da John Henry Newman.",
