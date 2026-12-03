@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { version } from "../package.json";
 import "./App.css";
 import ldvm from "./assets/ldvm.webp";
@@ -13,6 +13,7 @@ import {
   LANG,
   VERNACULAR_LANGUAGES,
   VERNACULARS,
+  gospelPagePath,
 } from "./config.js";
 import { CommentaryPanel } from "./Commentary.jsx";
 import { DailyHeading, DailyNav } from "./DailyGospel.jsx";
@@ -327,6 +328,30 @@ function App() {
     .map((id) => ({ id, ...ui.columns[id], ...columnDefs[id] }))
     .filter((column) => column.texts);
 
+  // The Gospel's name at the head of the text, in the languages of the columns
+  // shown: the translation's in red, then the Greek and the Latin under it.
+  // Without the translation's column, its name stays for screen readers.
+  const shownIds = new Set(visibleColumns.map((column) => column.id));
+  const gospelSubtitle = [
+    shownIds.has("greek") && { lang: LANG.greekCaps, text: currentGospel.heading },
+    shownIds.has("latin") && { lang: LANG.latin, text: currentGospel.subheading },
+  ].filter(Boolean);
+  const gospelHeading = (
+    <header className="gospel-heading">
+      <h2 className={shownIds.has("vernacular") ? "gospel-title" : "visually-hidden"}>{gospelName.full}</h2>
+      {gospelSubtitle.length > 0 && (
+        <p className="gospel-subtitle">
+          {gospelSubtitle.map((part, i) => (
+            <Fragment key={part.lang}>
+              {i > 0 && <span aria-hidden="true"> · </span>}
+              <span lang={part.lang}>{part.text}</span>
+            </Fragment>
+          ))}
+        </p>
+      )}
+    </header>
+  );
+
   // The day's reading: its verses, and its announcement in each column's language.
   const dailyRows = useMemo(
     () => (reading ? rows.filter((row) => inSegments(row, reading.segments)) : NO_VERSES),
@@ -532,16 +557,13 @@ function App() {
                 disabled={shown && columns.length === 1}
                 onClick={() => toggleColumn(id)}
               >
-                <span className="check" aria-hidden="true">
-                  {shown ? "✓" : ""}
-                </span>
                 {ui.columns[id].label}
               </button>
             );
           })}
         </div>
 
-        {/* One entry for the commentary, with the work it draws on under it. */}
+        {/* One entry for the commentary, named by the work it draws on. */}
         <div className="segmented column-toggles commentary-toggle">
           <button
             type="button"
@@ -552,13 +574,7 @@ function App() {
               setOpenNote(null);
             }}
           >
-            <span className="check" aria-hidden="true">
-              {showCatena ? "✓" : ""}
-            </span>
-            <span className="segment-stack">
-              {ui.catena.group}
-              <span className="segment-edition">Catena Aurea</span>
-            </span>
+            <span lang={LANG.latin}>Catena Aurea</span>
           </button>
         </div>
       </>
@@ -586,6 +602,10 @@ function App() {
         </figure>
 
         <div className="settings">
+          {/* Named on wide screens, like the rows of chapters and columns under it. */}
+          <span className="nav-label settings-label" aria-hidden="true">
+            {ui.textRow}
+          </span>
           <div className="setting setting-daily">
             <span id="daily-label" className="setting-label">
               {words.title}
@@ -892,16 +912,6 @@ function App() {
       </nav>
 
       <main className={`reader ${visibleColumns.length > 1 ? "is-multi" : "is-single"}`}>
-        {!isDaily && (
-          <header className="gospel-heading">
-            <h2 className="gospel-title">{gospelName.full}</h2>
-            <p className="gospel-subtitle">
-              <span lang={LANG.greekCaps}>{currentGospel.heading}</span>
-              <span aria-hidden="true"> · </span>
-              <span lang={LANG.latin}>{currentGospel.subheading}</span>
-            </p>
-          </header>
-        )}
         {loadError ? (
           <p className="status-message">{ui.loadError}</p>
         ) : isLoading ? (
@@ -938,6 +948,7 @@ function App() {
             target={target}
             onToggleVerse={toggleVerse}
             missing={ui.missing}
+            title={gospelHeading}
             notes={notes}
           />
         )}
@@ -961,6 +972,11 @@ function App() {
         </p>
         <p className="social">
           <ExternalLink href="https://www.instagram.com/euangelia_org/">Instagram · @euangelia_org</ExternalLink>
+        </p>
+        {/* The static page of the Gospel being read, in the language of the
+            interface: its chapters, readable without script. */}
+        <p className="chapter-pages">
+          <a href={gospelPagePath(currentVernacular.lang, currentGospel.id)}>{ui.credits.chapterIndex}</a>
         </p>
         <p className="version">
           <ExternalLink href="https://github.com/bravojuandb/euangelia">Euangelia {version}</ExternalLink>

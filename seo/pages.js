@@ -13,7 +13,7 @@
 // source and its license (/juan/3/ → /juan/3.md, /juan/ → /juan.md). The
 // file /llms.txt lists them all.
 
-import { GOSPELS, LANG, CHAPTER_LABELS, CONTACT_EMAIL, VERNACULARS } from "../src/config.js";
+import { GOSPELS, LANG, CHAPTER_LABELS, CONTACT_EMAIL, PAGE_ADDRESSES, VERNACULARS } from "../src/config.js";
 import { UI } from "../src/i18n.js";
 import { bindPunctuation, toGreekNumeral, toRomanNumeral } from "../src/text.js";
 
@@ -21,8 +21,9 @@ const SBLGNT = "https://github.com/Faithlife/SBLGNT";
 const VULGATE = "https://github.com/BibleGet-I-O/Clementine-Vulgate";
 const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
 
-// One entry per language with pages. `prefix` heads its addresses, `slugs`
-// name each Gospel in them, and `vernacular` is the translation in its
+// One entry per language with pages. `prefix` heads its addresses and
+// `slugs` name each Gospel in them (from PAGE_ADDRESSES in config.js, which
+// the reader also links to), and `vernacular` is the translation in its
 // first column (an id from config.js). Spanish, the site's first language,
 // keeps the short addresses: /juan/3/; the others go under their code:
 // /en/john/3/, /fr/jean/3/, /it/giovanni/3/, /pl/jan/3/. An address, once
@@ -33,8 +34,7 @@ export const LOCALES = [
   {
     lang: "es",
     ogLocale: "es_ES",
-    prefix: "",
-    slugs: { matthew: "mateo", mark: "marcos", luke: "lucas", john: "juan" },
+    ...PAGE_ADDRESSES.es,
     vernacular: "torres-amat",
     source: "https://es.wikisource.org/wiki/La_Sagrada_Biblia_(XIII)",
     words: {
@@ -58,8 +58,7 @@ export const LOCALES = [
   {
     lang: "en",
     ogLocale: "en_US",
-    prefix: "/en",
-    slugs: { matthew: "matthew", mark: "mark", luke: "luke", john: "john" },
+    ...PAGE_ADDRESSES.en,
     vernacular: "douay-rheims",
     source: "https://ebible.org/find/details.php?id=engDRA",
     words: {
@@ -83,8 +82,7 @@ export const LOCALES = [
   {
     lang: "fr",
     ogLocale: "fr_FR",
-    prefix: "/fr",
-    slugs: { matthew: "matthieu", mark: "marc", luke: "luc", john: "jean" },
+    ...PAGE_ADDRESSES.fr,
     vernacular: "crampon",
     source: "https://fr.wikisource.org/wiki/Bible_Crampon_1923",
     words: {
@@ -110,8 +108,7 @@ export const LOCALES = [
   {
     lang: "it",
     ogLocale: "it_IT",
-    prefix: "/it",
-    slugs: { matthew: "matteo", mark: "marco", luke: "luca", john: "giovanni" },
+    ...PAGE_ADDRESSES.it,
     vernacular: "martini",
     source: "https://parolaviva.art/bibbia",
     // The text is in the public domain; its digital edition is not.
@@ -142,9 +139,7 @@ export const LOCALES = [
   {
     lang: "pl",
     ogLocale: "pl_PL",
-    prefix: "/pl",
-    // Addresses in ASCII: /pl/lukasz/, not /pl/łukasz/.
-    slugs: { matthew: "mateusz", mark: "marek", luke: "lukasz", john: "jan" },
+    ...PAGE_ADDRESSES.pl,
     vernacular: "wujek",
     source: "https://pl.wikisource.org/wiki/Biblia_Wujka_(1923)",
     words: {

@@ -52,6 +52,25 @@ export const FORMER_VERNACULAR_IDS = {
   polski: "wujek",
 };
 
+// The addresses of the static pages of each Gospel (seo/pages.js), in each
+// language of the interface: /juan/, /en/john/, /fr/jean/ … `prefix` heads
+// them, `slugs` name the Gospels in them. Published addresses are for good:
+// a slug is never changed.
+export const PAGE_ADDRESSES = {
+  es: { prefix: "", slugs: { matthew: "mateo", mark: "marcos", luke: "lucas", john: "juan" } },
+  en: { prefix: "/en", slugs: { matthew: "matthew", mark: "mark", luke: "luke", john: "john" } },
+  fr: { prefix: "/fr", slugs: { matthew: "matthieu", mark: "marc", luke: "luc", john: "jean" } },
+  it: { prefix: "/it", slugs: { matthew: "matteo", mark: "marco", luke: "luca", john: "giovanni" } },
+  // In ASCII: /pl/lukasz/, not /pl/łukasz/.
+  pl: { prefix: "/pl", slugs: { matthew: "mateusz", mark: "marek", luke: "lukasz", john: "jan" } },
+};
+
+// The static page of a Gospel, with the list of its chapters: "/juan/".
+export function gospelPagePath(lang, gospel) {
+  const { prefix, slugs } = PAGE_ADDRESSES[lang];
+  return `${prefix}/${slugs[gospel]}/`;
+}
+
 export const COLUMN_IDS = ["vernacular", "greek", "latin"];
 
 export const CHAPTER_LABELS = {
