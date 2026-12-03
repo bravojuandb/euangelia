@@ -41,17 +41,20 @@ const gap = (
 // has its own.
 // `heading` (optional): one { lang, title, reference } per column, to head
 // the text as a reading is announced.
+// `title` (optional): what heads the text inside the frame, above the
+// columns: the Gospel's name.
 // `notes` (optional): a commentary on some verses. `notes.label(row)` names
 // the commentary on a row (its marker's label), or is null for a row
 // without one; `notes.open` is the index of the row whose commentary is
 // shown, under it, by `notes.render(row)`; `notes.onToggle(row)` opens or
 // closes it.
-function ParallelReader({ rows, columns, target, onToggleVerse, missing, heading, notes }) {
+function ParallelReader({ rows, columns, target, onToggleVerse, missing, heading, title, notes }) {
   const groups = useMemo(() => groupByChapter(rows), [rows]);
   const gaps = useMemo(() => rowsAfterGaps(rows), [rows]);
 
   return (
     <div className="parallel-reader" style={{ "--columns": columns.length }}>
+      {title}
       <div className="folio-rule" aria-hidden="true" />
       {columns.map((column) => (
         <div key={column.id} className="parallel-header">

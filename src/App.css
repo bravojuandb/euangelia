@@ -6,6 +6,8 @@
   --faint: #8a7658;
   --rule: rgba(84, 65, 38, 0.28);
   --rubric: #b53520;
+  /* How far the bands of colour fade out at their sides. */
+  --edge-fade: 48px;
   --control-text: #5f4b33;
   --control-hover: rgba(239, 224, 190, 0.6);
   --control-border: rgba(137, 111, 73, 0.32);
@@ -129,6 +131,18 @@
   align-items: center;
   gap: 12px var(--group-gap);
   margin-top: 20px;
+  /* A red rule under the title divides it from the choices. */
+  padding-top: 14px;
+  border-top: 2px solid var(--rubric);
+  /* It fades out at its sides, as the bands of colour below it do. */
+  border-image: linear-gradient(
+      90deg,
+      transparent,
+      var(--rubric) var(--edge-fade),
+      var(--rubric) calc(100% - var(--edge-fade)),
+      transparent
+    )
+    1;
 }
 
 .setting {
@@ -180,6 +194,75 @@
   .settings {
     --group-gap: 48px;
   }
+}
+
+/* Desktop: a compact masthead, the title on the left and the sentence of
+   the Imitation on the right, on one band over the choices, so that the
+   text starts higher on the screen. */
+@media (min-width: 1024px) {
+  .masthead {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 40px;
+    text-align: left;
+  }
+
+  .masthead h1 {
+    padding-left: 0;
+    font-size: clamp(2.6rem, 4vw, 3.6rem);
+  }
+
+  .motto {
+    justify-self: end;
+    margin: 0;
+    text-align: right;
+  }
+
+  .masthead {
+    margin-bottom: 0;
+  }
+
+  /* The Gospels and the translations become the first row of the panel
+     of choices, named on the left like the rows of chapters and columns. */
+  .settings {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    margin-top: 14px;
+    padding: 8px 14px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #f4ead0 var(--edge-fade),
+      #f4ead0 calc(100% - var(--edge-fade)),
+      transparent
+    );
+  }
+
+  .settings .settings-label {
+    display: block;
+    /* The gap after it as after the other rows' names, not a group's. */
+    margin-right: calc(12px - var(--group-gap));
+  }
+
+  /* The names of the rows share one width, so that the rows start together. */
+  .nav-label {
+    min-width: 104px;
+    text-align: left;
+  }
+}
+
+/* Narrower desktops: the buttons of the first row close up a little, so
+   the Gospels' capitals still leave it one line wide. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .settings .segment {
+    padding-inline: 7px;
+  }
+}
+
+/* The name of the row of choices shows on desktop only. */
+.settings-label {
+  display: none;
 }
 
 /* The buttons name themselves; the labels of the groups stay for screen
@@ -329,6 +412,16 @@
   border-bottom-color: var(--rubric);
 }
 
+/* The chosen ones read darker: a finer stroke round the letters, not a
+   heavier weight, so they keep their width and nothing beside them moves. */
+.segment[aria-pressed="true"],
+.segment.is-current,
+.chapter-chip[aria-current="true"] {
+  /* A dark brown, not black. */
+  color: #3b2c1d;
+  -webkit-text-stroke: 0.35px currentColor;
+}
+
 .segment:disabled {
   color: #a3917a;
   cursor: not-allowed;
@@ -336,8 +429,16 @@
 
 /* The last visible column cannot be hidden: shown as on, not as unavailable. */
 .segment[aria-pressed="true"]:disabled {
-  color: var(--ink-strong);
+  color: #3b2c1d;
   cursor: default;
+}
+
+/* The four Gospels in spaced capitals, as the titles of books, apart from
+   the languages and the tools beside them. */
+.setting-gospels .segment {
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .column-toggles .segment {
@@ -357,12 +458,6 @@
   margin-left: 4px;
   padding-left: 12px;
   border-left: 1px solid var(--rule);
-}
-
-.check {
-  display: inline-block;
-  width: 0.9em;
-  color: var(--rubric);
 }
 
 .text-button {
@@ -476,6 +571,34 @@
   border-bottom: 1px solid var(--rule);
   background: #f4ead0;
   box-shadow: 0 8px 20px rgba(92, 65, 30, 0.06);
+}
+
+/* Beside the text the panel fades out at its sides, its rules with it.
+   The fade lies over the frame's margin, so no verse shows through it. */
+@media (min-width: 721px) {
+  .reader-nav {
+    --fade-rule: linear-gradient(
+      90deg,
+      transparent,
+      var(--rule) var(--edge-fade),
+      var(--rule) calc(100% - var(--edge-fade)),
+      transparent
+    );
+
+    border-image: var(--fade-rule) 1;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #f4ead0 var(--edge-fade),
+      #f4ead0 calc(100% - var(--edge-fade)),
+      transparent
+    );
+    box-shadow: none;
+  }
+
+  .reader-tools {
+    border-image: var(--fade-rule) 1;
+  }
 }
 
 .reader-nav-row {
@@ -629,7 +752,14 @@
   max-width: calc(var(--columns, 3) * 640px);
   margin: 0 auto;
   text-align: left;
-  padding: 30px 32px 28px;
+  /* The frame's margin at the sides. The rules across the text reach into
+     it, short of the inner red rule, and fade out there, so they all run
+     the same length. */
+  --frame-pad: 32px;
+  --rule-reach: 18px;
+  --frame-fade: 24px;
+
+  padding: 30px var(--frame-pad) 28px;
   border: 3px solid var(--rubric);
   outline: 2px solid rgba(181, 53, 32, 0.75);
   outline-offset: -10px;
@@ -653,13 +783,13 @@
 .folio-rule {
   grid-column: 1 / -1;
   height: 1px;
-  margin: 0 18px 8px;
+  margin: 0 calc(-1 * var(--rule-reach)) 8px;
   background: linear-gradient(
     90deg,
-    transparent 0%,
-    rgba(80, 66, 45, 0.38) 12%,
-    rgba(80, 66, 45, 0.38) 88%,
-    transparent 100%
+    transparent,
+    rgba(80, 66, 45, 0.38) var(--frame-fade),
+    rgba(80, 66, 45, 0.38) calc(100% - var(--frame-fade)),
+    transparent
   );
 }
 
@@ -670,14 +800,41 @@
   position: sticky;
   top: var(--nav-height, 0px);
   z-index: 10;
-  padding: 12px 24px 14px;
-  text-align: center;
+  /* Left, over the verse numbers, as a column of a book is headed. */
+  align-items: flex-start;
+  padding: 12px 14px 14px;
+  text-align: left;
   font-size: 0.8rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #473c2e;
   border-bottom: 1px solid rgba(84, 65, 38, 0.35);
   background: #f6edd6;
+}
+
+/* The outer headers reach into the frame's margin and fade out there, so
+   the verses that scroll under them stay hidden. */
+.folio-rule + .parallel-header {
+  margin-left: calc(-1 * var(--rule-reach));
+  padding-left: calc(14px + var(--rule-reach));
+  mask-image: linear-gradient(90deg, transparent, #000 var(--frame-fade));
+}
+
+.parallel-header:last-of-type {
+  margin-right: calc(-1 * var(--rule-reach));
+  padding-right: calc(14px + var(--rule-reach));
+  mask-image: linear-gradient(270deg, transparent, #000 var(--frame-fade));
+}
+
+/* The only column fades out at both sides. */
+.folio-rule + .parallel-header:last-of-type {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--frame-fade),
+    #000 calc(100% - var(--frame-fade)),
+    transparent
+  );
 }
 
 .parallel-header-note {
@@ -699,8 +856,10 @@
 }
 
 .chapter-divider {
-  margin: 6px 0 0;
-  padding: 14px 12px 10px;
+  /* Into the frame's margin, as the column headers; the padding keeps its
+     columns over the text's. */
+  margin: 6px calc(-1 * var(--rule-reach)) 0;
+  padding: 14px calc(12px + var(--rule-reach)) 10px;
   border-top: 1px solid rgba(84, 65, 38, 0.24);
   border-bottom: 1px solid rgba(84, 65, 38, 0.16);
   background: rgba(233, 218, 186, 0.28);
@@ -713,6 +872,14 @@
   text-align: center;
   /* Clears the sticky column headers (two lines: language and edition). */
   scroll-margin-top: calc(var(--nav-height, 0px) + 80px);
+  /* The band fades out at its sides; its words lie well within. */
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--frame-fade),
+    #000 calc(100% - var(--frame-fade)),
+    transparent
+  );
 }
 
 .chapter-divider span:not(:last-child) {
@@ -735,7 +902,7 @@
   grid-template-columns: 26px 1fr;
   gap: 10px;
   align-items: start;
-  padding: 8px 14px;
+  padding: 5px 14px;
   box-sizing: border-box;
 }
 
@@ -750,6 +917,11 @@
   color: #775d3c;
   font-size: 0.75rem;
   line-height: 1;
+}
+
+/* The verse numbers a size above the language codes. */
+.verse-number {
+  font-size: 0.85rem;
 }
 
 .cell-lang {
@@ -811,10 +983,11 @@
   cursor: default;
 }
 
-/* The Gospel being read, above its text */
+/* The Gospel being read, inside the frame, over the columns */
 
 .gospel-heading {
-  margin: 6px auto 20px;
+  grid-column: 1 / -1;
+  margin: 4px 0 18px;
   text-align: center;
 }
 
@@ -824,7 +997,7 @@
 .gospel-title {
   margin: 0;
   padding-left: 0.14em;
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
   font-weight: 400;
   line-height: 1.3;
   letter-spacing: 0.14em;
@@ -834,11 +1007,11 @@
 }
 
 .gospel-subtitle {
-  margin: 4px 0 0;
-  font-size: 0.85rem;
+  margin: 6px 0 0;
+  font-size: 0.9rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: #473c2e;
 }
 
 .daily-heading {
@@ -953,7 +1126,7 @@
 
 .note-marker {
   position: absolute;
-  top: 30px;
+  top: 27px;
   left: 10px;
   width: 30px;
   height: 30px;
@@ -1109,13 +1282,15 @@
 }
 
 .credits .contact,
-.credits .social {
+.credits .social,
+.credits .chapter-pages {
   margin: 2px 0 0;
   font-size: 0.88rem;
 }
 
 .credits .contact a,
-.credits .social a {
+.credits .social a,
+.credits .chapter-pages a {
   color: var(--ink);
 }
 
@@ -1402,7 +1577,8 @@
 
   .settings {
     gap: 2px 0;
-    margin-top: 2px;
+    margin-top: 6px;
+    padding-top: 4px;
   }
 
   /* Each group spans the width; the underline stays the width of its word. */
@@ -1487,6 +1663,11 @@
     min-width: 0;
   }
 
+  .setting-gospels .segment {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+  }
+
   .mobile-bar {
     display: flex;
     flex-basis: 100%;
@@ -1550,7 +1731,10 @@
 
   /* The double rule of the frame, a little finer. */
   .parallel-reader {
-    padding: 10px 6px 12px;
+    --frame-pad: 6px;
+    --rule-reach: 0px;
+
+    padding: 10px var(--frame-pad) 12px;
     border-width: 2px;
     outline-width: 1px;
     outline-offset: -5px;
@@ -1572,7 +1756,7 @@
     justify-content: center;
     column-gap: 0.5em;
     margin-top: 0;
-    padding: 8px 6px 6px;
+    padding: 8px calc(6px + var(--rule-reach)) 6px;
     font-size: 0.68rem;
     letter-spacing: 0.14em;
     scroll-margin-top: calc(var(--nav-height, 0px) + 8px);
@@ -1673,7 +1857,7 @@
     content: attr(data-verse);
     padding: 6px 8px 0;
     color: #775d3c;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     font-weight: 500;
   }
 

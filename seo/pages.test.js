@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { GOSPEL_IDS, gospelPagePath, VERNACULARS } from "../src/config.js";
 import {
   describe,
   escapeHtml,
@@ -58,6 +59,17 @@ test("each page names itself in every language, and links to the others", () => 
     }
     assert.ok(html.includes('hreflang="x-default" href="https://euangelia.org/en/john/3/"'));
   }
+});
+
+test("the reader's link to a Gospel's page leads to a page, in every language of the interface", () => {
+  for (const lang of new Set(VERNACULARS.map((vernacular) => vernacular.lang))) {
+    for (const gospel of GOSPEL_IDS) {
+      const path = gospelPagePath(lang, gospel);
+      assert.match(byPath.get(path) ?? "", new RegExp(`<html lang="${lang}">`), path);
+    }
+  }
+  assert.equal(gospelPagePath("es", "john"), "/juan/");
+  assert.equal(gospelPagePath("pl", "luke"), "/pl/lukasz/");
 });
 
 test("the French, Italian and Polish pages carry their own translation", () => {
