@@ -275,6 +275,27 @@ function App() {
     return () => observer.disconnect();
   }, []);
 
+  // The nav is marked with `data-stuck` while it sticks to the top of the
+  // screen: App.css then makes it solid, so what scrolls under its faded
+  // ends (the top of the frame) stays hidden. With the root's top edge a
+  // pixel lower, the stuck nav is no longer wholly inside it.
+  useEffect(() => {
+    const nav = navRef.current;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const stuck = entry.intersectionRatio < 1 && entry.boundingClientRect.top <= 0;
+        if (stuck) {
+          nav.dataset.stuck = "";
+        } else {
+          delete nav.dataset.stuck;
+        }
+      },
+      { rootMargin: "-1px 0px 0px 0px", threshold: 1 },
+    );
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, []);
+
   // Phones: the nav slides away while reading down and returns on the way up.
   useTuckingNav(navRef);
 
@@ -569,6 +590,7 @@ function App() {
             type="button"
             className="segment"
             aria-pressed={showCatena}
+            title={ui.catena.title}
             onClick={() => {
               setShowCatena((shown) => !shown);
               setOpenNote(null);
