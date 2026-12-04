@@ -411,14 +411,6 @@
   border-bottom-color: var(--rubric);
 }
 
-/* The chosen ones read darker: a finer stroke round the letters, not a
-   heavier weight, so they keep their width and nothing beside them moves. */
-.segment[aria-pressed="true"],
-.segment.is-current,
-.chapter-chip[aria-current="true"] {
-  -webkit-text-stroke: 0.35px currentColor;
-}
-
 .segment:disabled {
   color: #a3917a;
   cursor: not-allowed;
@@ -893,7 +885,11 @@
   }
 }
 
-.parallel-verse-row.is-target .parallel-cell {
+/* The verse clicked, and the verse whose commentary is open under it: its
+   dagger is at one side, the commentary in the middle, and the band shows
+   whose it is. */
+.parallel-verse-row.is-target .parallel-cell,
+.parallel-verse-row.has-note-open .parallel-cell {
   background: rgba(179, 143, 76, 0.18);
 }
 
@@ -1151,8 +1147,8 @@
   cursor: pointer;
 }
 
-.note-marker:hover,
-.note-marker[aria-expanded="true"] {
+/* Open, its verse's band says so (has-note-open): no circle over it. */
+.note-marker:hover {
   background: rgba(181, 53, 32, 0.1);
 }
 
@@ -1161,8 +1157,13 @@
 }
 
 .commentary {
+  /* The size of the Fathers' words, which A−/A+ change with the texts'. */
+  --commentary-size: calc(17px * var(--reader-font-scale));
+
   box-sizing: border-box;
-  width: min(100% - 28px, 48rem);
+  /* A measure of some 65 letters for the words, whatever their size: a
+     long commentary reads as a book's page, not across the whole frame. */
+  width: min(100% - 28px, var(--commentary-size) * 26 + 44px);
   margin: 2px auto 16px;
   padding: 14px 22px 16px;
   border-top: 2px solid var(--rubric);
@@ -1201,6 +1202,10 @@
   color: var(--ink-strong);
 }
 
+.commentary-close:focus-visible {
+  outline: var(--focus-ring);
+}
+
 .commentary-reference {
   margin: 10px 0 4px;
   font-size: 0.8rem;
@@ -1232,18 +1237,27 @@
 
 .commentary-excerpt p {
   margin: 0 0 8px;
-  font-size: calc(17px * var(--reader-font-scale));
+  font-size: var(--commentary-size);
   line-height: 1.55;
   color: var(--ink);
   hyphens: auto;
   text-wrap: pretty;
 }
 
+/* Where the words come from, after them. */
 .commentary-note {
   margin: 14px 0 0;
   font-size: 0.8rem;
   font-style: italic;
+  line-height: 1.4;
   color: var(--muted);
+}
+
+.commentary-footer {
+  margin-top: 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+  text-align: center;
 }
 
 /* Credits */

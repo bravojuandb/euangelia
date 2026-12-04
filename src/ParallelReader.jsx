@@ -98,7 +98,7 @@ function ParallelReader({ rows, columns, target, onToggleVerse, missing, heading
                 {i > 0 && gaps.has(row.index) && gap}
                 <div
                   id={`verse-${row.chapter}-${row.verse}`}
-                  className={`parallel-verse-row ${isTarget ? "is-target" : ""}`}
+                  className={`parallel-verse-row${isTarget ? " is-target" : ""}${noteOpen ? " has-note-open" : ""}`}
                   data-verse={row.verse}
                   onClick={() => onToggleVerse(row)}
                 >

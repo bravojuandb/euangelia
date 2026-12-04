@@ -5,7 +5,8 @@
 // `comments`: [{ father, start: [chapter, verse], end: [chapter, verse], cite,
 // paragraphs }], in the order of the Catena. `reference(start, end)` writes
 // a passage's reference in the interface language; `words`: UI[lang].catena.
-// `textLang`: the language of the excerpts.
+// `textLang`: the language of the excerpts. `onClose()`: closes it and goes
+// back to its verse.
 export function CommentaryPanel({ lang, textLang, comments, reference, words, onClose }) {
   // The Catena gives a passage, then the words on it: one heading per passage.
   const passages = [];
@@ -50,6 +51,13 @@ export function CommentaryPanel({ lang, textLang, comments, reference, words, on
         </section>
       ))}
       <p className="commentary-note">{words.note}</p>
+      {/* At its end too, so a long commentary needs no scrolling back up to
+          be closed. */}
+      <footer className="commentary-footer">
+        <button type="button" className="text-button" onClick={onClose}>
+          {words.back}
+        </button>
+      </footer>
     </aside>
   );
 }
