@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { version } from "../package.json";
 import "./App.css";
 import ldvm from "./assets/ldvm.webp";
@@ -430,6 +431,29 @@ function App() {
     return byRow;
   }, [catena, data.verses, shownRows]);
 
+  // Closes a verse's commentary and goes back to the verse: the focus on its
+  // marker, so the keyboard and screen readers go on from there, and the
+  // verse in view if the reader had read on below it (or it lies under the
+  // sticky nav or column headers).
+  function closeNote(row) {
+    flushSync(() => setOpenNote(null));
+    const marker = document.querySelector(`#verse-${row.chapter}-${row.verse} .note-marker`);
+    if (!marker) {
+      return;
+    }
+    const covered = Math.max(
+      0,
+      ...[navRef.current, document.querySelector(".parallel-header")]
+        .filter((element) => element && getComputedStyle(element).display !== "none")
+        .map((element) => element.getBoundingClientRect().bottom),
+    );
+    const { top, bottom } = marker.getBoundingClientRect();
+    if (top < covered || bottom > window.innerHeight) {
+      scrollToPlace(row.chapter, row.verse, "auto");
+    }
+    marker.focus({ preventScroll: true });
+  }
+
   // "Mt 5, 14-16" in the interface language.
   function passageReference(start, end) {
     const [c1, v1] = start;
@@ -458,7 +482,7 @@ function App() {
         comments={notesByRow.get(row.index)}
         reference={passageReference}
         words={ui.catena}
-        onClose={() => setOpenNote(null)}
+        onClose={() => closeNote(row)}
       />
     ),
   };
