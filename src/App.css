@@ -879,8 +879,11 @@
 }
 
 /* A click on a verse highlights it in every column. */
+/* The line of the verse number, when the texts are one under another
+   (::before), takes the band with them. */
 @media (hover: hover) {
-  .parallel-verse-row:hover .parallel-cell {
+  .parallel-verse-row:hover .parallel-cell,
+  .parallel-verse-row:hover::before {
     background: rgba(179, 143, 76, 0.06);
   }
 }
@@ -889,7 +892,9 @@
    dagger is at one side, the commentary in the middle, and the band shows
    whose it is. */
 .parallel-verse-row.is-target .parallel-cell,
-.parallel-verse-row.has-note-open .parallel-cell {
+.parallel-verse-row.is-target::before,
+.parallel-verse-row.has-note-open .parallel-cell,
+.parallel-verse-row.has-note-open::before {
   background: rgba(179, 143, 76, 0.18);
 }
 
@@ -1147,9 +1152,13 @@
   cursor: pointer;
 }
 
-/* Open, its verse's band says so (has-note-open): no circle over it. */
-.note-marker:hover {
-  background: rgba(181, 53, 32, 0.1);
+/* Open, its verse's band says so (has-note-open): no circle over it. Only
+   under a pointer that hovers: a touch screen keeps :hover on what was
+   tapped, and the circle would stay over the band. */
+@media (hover: hover) {
+  .note-marker:hover {
+    background: rgba(181, 53, 32, 0.1);
+  }
 }
 
 .note-marker:focus-visible {
