@@ -37,6 +37,16 @@
   text-underline-offset: 3px;
 }
 
+/* No script measures the reader here, and a chapter always shows its three
+   texts at the first size: they go one under another, verse by verse, as
+   in the reader (App.css), below the width at which three columns of
+   readable text fit (src/layout.js; layout.test.js checks the number). */
+@media (max-width: 1153px) {
+  .chapter-page main {
+    container: stacked / inline-size;
+  }
+}
+
 /* No script measures the nav here, so the column headers stick to the top
    of the window and the nav scrolls away above them. */
 .chapter-page .reader-nav {

@@ -23,8 +23,10 @@ import { useCatena, useGospelData, useLectionary } from "./data.js";
 import ParallelReader from "./ParallelReader.jsx";
 import { ScrollArrows } from "./ScrollArrows.jsx";
 import { useTuckingNav } from "./useTuckingNav.js";
+import { useWidth } from "./useWidth.js";
 import { WelcomeDialog } from "./WelcomeDialog.jsx";
 import { UI } from "./i18n.js";
+import { fitsSideBySide } from "./layout.js";
 import { lectionaryEntry, liturgicalDay, todayISO } from "./liturgy.js";
 import { COLUMN_WORDS, LITURGY, longDate } from "./liturgyText.js";
 import {
@@ -155,6 +157,8 @@ function App() {
   const guideRef = useRef(null);
   const settingsSheetRef = useRef(null);
   const dailyHeadingRef = useRef(null);
+  // The reader's width, which decides whether its texts fit side by side.
+  const [readerRef, readerWidth] = useWidth();
   // A place to scroll to once its Gospel has loaded (from the address).
   const pendingPlaceRef = useRef(initial.view === "reader" ? initial.place : null);
 
@@ -349,6 +353,10 @@ function App() {
   const visibleColumns = columns
     .map((id) => ({ id, ...ui.columns[id], ...columnDefs[id] }))
     .filter((column) => column.texts);
+  // Too narrow for its texts side by side, the reader sets them one under
+  // another, verse by verse (App.css).
+  const stacked =
+    readerWidth !== null && !fitsSideBySide(readerWidth, visibleColumns.length, fontScale);
 
   // The Gospel's name at the head of the text, in the languages of the columns
   // shown: the translation's in red, then the Greek and the Latin under it.
@@ -936,7 +944,10 @@ function App() {
         </div>
       </nav>
 
-      <main className={`reader ${visibleColumns.length > 1 ? "is-multi" : "is-single"}`}>
+      <main
+        ref={readerRef}
+        className={`reader ${visibleColumns.length > 1 ? "is-multi" : "is-single"}${stacked ? " is-stacked" : ""}`}
+      >
         {loadError ? (
           <p className="status-message">{ui.loadError}</p>
         ) : isLoading ? (
