@@ -4,8 +4,20 @@ The versions of Euangelia, newest first. The numbers follow [Semantic Versioning
 
 ## 1.5.0 — 2026-12-04
 
+### The reader
+
+- On a computer the head of the page takes less room, so the text starts higher: the title on the left, the sentence of the Imitation on the right, and the choices on a band under them. The Gospels and the translations are its first row, named "Text" like the rows "Chapter" and "Columns" under it, and the three rows start together.
+- The name of the Gospel heads the text inside the frame, with its Greek and Latin titles under it only when their columns are shown.
+- The headings of the columns are on the left, over the verse numbers, and name their edition: SBL Greek New Testament, 2010; Vulgata Clementina, 1592. The pages of each chapter name them too.
+- The verses sit a little closer together, and their numbers are a size larger.
+- The four Gospels are named in spaced capitals, like the titles of books.
+- What is chosen is shown by its red underline and a dark brown, no longer by a tick. The pointer turns a choice the same brown.
+- The commentary's button reads only "Catena Aurea"; with the pointer on it, and to screen readers, it says what it opens: the commentary of the Fathers.
+- The red rule under the title, the band of choices, the headings of the columns and the bands of the chapters fade out at their sides. The rules across the text all run the same length and stop short of the red frame, and the rules of the chapter bands stand over those of the columns. Once the band of choices sticks to the top of the screen it turns solid, so the frame never shows through its ends.
+
 ### The site
 
+- The foot of the page links to the list of chapters of the Gospel being read, in the language of the interface ("Índice de capítulos", `/juan/`), so the pages of each chapter can be reached from the site and not only from search engines.
 - With the Spanish translation, the commentary of the Fathers is in Spanish: the *Catena Aurea* on the four Gospels in a Spanish version made from Newman's English, with the Fathers by their Spanish names (Crisóstomo, Agustín, la Glosa) and the pronouns for God in capitals, as the English has them. The other languages still read the English, and the foot of the page says how the Spanish version was made.
 - The tests check the Spanish commentary against the English: every excerpt, on the same verses, from the same work, with as many paragraphs.
 
