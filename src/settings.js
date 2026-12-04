@@ -61,6 +61,41 @@ export function loadSettings() {
   };
 }
 
+// Where the reader left off in a Gospel, kept apart from the settings: it
+// changes as the page scrolls. { gospel, chapter, verse }.
+const PLACE_KEY = "euangelia:place";
+
+// `place` null: the reader was at the head of the Gospel, before its text.
+export function saveReadingPlace(place) {
+  try {
+    if (place) {
+      localStorage.setItem(PLACE_KEY, JSON.stringify(place));
+    } else {
+      localStorage.removeItem(PLACE_KEY);
+    }
+  } catch {
+    // Private browsing or storage disabled: the place is not kept.
+  }
+}
+
+// The place left off in `gospel`, if that is the Gospel last read:
+// { chapter, verse }, or null.
+export function loadReadingPlace(gospel) {
+  try {
+    return readingPlace(JSON.parse(localStorage.getItem(PLACE_KEY)), gospel);
+  } catch {
+    return null;
+  }
+}
+
+// A stored place, checked: an old or hand-edited value is no place at all.
+export function readingPlace(stored, gospel) {
+  const number = (value) => Number.isInteger(value) && value > 0 && value < 1000;
+  return stored?.gospel === gospel && number(stored.chapter) && number(stored.verse)
+    ? { chapter: stored.chapter, verse: stored.verse }
+    : null;
+}
+
 export function isDailyDate(date) {
   return date >= FIRST_DAILY_DATE && date <= LAST_DAILY_DATE && parseISODate(date) !== null;
 }

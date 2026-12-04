@@ -31,8 +31,10 @@ import { fitsSideBySide } from "./layout.js";
 import { lectionaryEntry, liturgicalDay, todayISO } from "./liturgy.js";
 import { COLUMN_WORDS, LITURGY, longDate } from "./liturgyText.js";
 import {
+  loadReadingPlace,
   loadSettings,
   parseLocation,
+  saveReadingPlace,
   saveSettings,
   writeDailyLocation,
   writeLocation,
@@ -66,6 +68,58 @@ function scrollToPlace(chapter, verse, behavior = scrollBehavior()) {
   return true;
 }
 
+// How far down the window the sticky nav and column headers reach, where
+// they show.
+function coveredTop(nav) {
+  return Math.max(
+    0,
+    ...[nav, document.querySelector(".parallel-header")]
+      .filter((element) => element && getComputedStyle(element).display !== "none")
+      .map((element) => element.getBoundingClientRect().bottom),
+  );
+}
+
+// The room left over the verse the reader comes back to.
+const RESUME_GAP = 8;
+
+// Back where the reader left off: the verse at the top of the text, just
+// under the sticky nav and column headers; the chapter's heading over it,
+// when it opens the chapter.
+function resumeAt(place, nav) {
+  const row = document.getElementById(`verse-${place.chapter}-${place.verse}`);
+  if (!row) {
+    return;
+  }
+  const divider = row.previousElementSibling;
+  const target = divider?.matches(".chapter-divider") ? divider : row;
+  window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top, behavior: "auto" });
+  // The nav and headers now stick to the top of the window: clear them.
+  window.scrollBy({ top: -(coveredTop(nav) + RESUME_GAP), behavior: "auto" });
+}
+
+// The verse at the top of the text: the first whose foot lies below the
+// sticky nav and column headers. Null at the head of the page, before the
+// text reaches them.
+function placeAtTop(nav) {
+  const rows = document.querySelectorAll(".reader .parallel-verse-row");
+  const line = coveredTop(nav) + RESUME_GAP + 1;
+  if (!rows.length || rows[0].getBoundingClientRect().top > line) {
+    return null;
+  }
+  let low = 0;
+  let high = rows.length - 1;
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    if (rows[middle].getBoundingClientRect().bottom > line) {
+      high = middle;
+    } else {
+      low = middle + 1;
+    }
+  }
+  const [, chapter, verse] = rows[low].id.split("-");
+  return { chapter: Number(chapter), verse: Number(verse) };
+}
+
 function initialState() {
   const settings = loadSettings();
   const place = parseLocation(window.location.hash);
@@ -77,6 +131,8 @@ function initialState() {
     date: place?.daily ? place.date : null,
     gospel: place?.gospel ?? settings.gospel,
     place: place?.chapter ? { chapter: place.chapter, verse: place.verse } : null,
+    // Without an address, the Gospel opens where the reader left off.
+    resume: !place && !daily ? loadReadingPlace(settings.gospel) : null,
   };
 }
 
@@ -160,8 +216,13 @@ function App() {
   const dailyHeadingRef = useRef(null);
   // The reader's width, which decides whether its texts fit side by side.
   const [readerRef, readerWidth] = useWidth();
-  // A place to scroll to once its Gospel has loaded (from the address).
-  const pendingPlaceRef = useRef(initial.view === "reader" ? initial.place : null);
+  // A place to scroll to once its Gospel has loaded: from the address, or
+  // where the reader left off (`resume`).
+  const pendingPlaceRef = useRef(
+    initial.view !== "reader"
+      ? null
+      : (initial.place ?? (initial.resume && { ...initial.resume, resume: true })),
+  );
 
   const currentVernacular = VERNACULARS.find(
     (vernacular) => vernacular.id === selectedVernacular,
@@ -197,17 +258,54 @@ function App() {
     : VERNACULARS.find((vernacular) => data.text(vernacular.id));
   const allTextsShown = Boolean(data.verses) && textNames.every((name) => data.text(name));
 
-  // Jump to the place named in the address once its text is on the page.
+  // Jump to the place named in the address, or back to where the reader
+  // left off, once its text is on the page.
   useEffect(() => {
     const place = pendingPlaceRef.current;
     if (!allTextsShown || !place) {
       return;
     }
     pendingPlaceRef.current = null;
-    scrollToPlace(place.chapter, place.verse, "auto");
+    if (place.resume) {
+      resumeAt(place, navRef.current);
+    } else {
+      scrollToPlace(place.chapter, place.verse, "auto");
+    }
     // The Gospel and the view are dependencies too: a Gospel already loaded
     // is ready at once.
   }, [allTextsShown, selectedGospel, view]);
+
+  // Where the reader is in the Gospel, kept as they read: a moment after
+  // the page stops scrolling, and when it is left. Only in the reader:
+  // the Gospel of the day is read from its start.
+  useEffect(() => {
+    if (isDaily || !allTextsShown) {
+      return undefined;
+    }
+    let timer = 0;
+    const save = () => {
+      timer = 0;
+      const place = placeAtTop(navRef.current);
+      saveReadingPlace(place && { gospel: selectedGospel, ...place });
+    };
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = setTimeout(save, 500);
+    };
+    const onHide = () => {
+      if (document.visibilityState === "hidden") {
+        clearTimeout(timer);
+        save();
+      }
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", schedule);
+      document.removeEventListener("visibilitychange", onHide);
+    };
+  }, [isDaily, allTextsShown, selectedGospel]);
 
   // An address edited by hand, or back/forward between shared links, or a
   // link on the page ("Read it in context").
@@ -441,14 +539,8 @@ function App() {
     if (!marker) {
       return;
     }
-    const covered = Math.max(
-      0,
-      ...[navRef.current, document.querySelector(".parallel-header")]
-        .filter((element) => element && getComputedStyle(element).display !== "none")
-        .map((element) => element.getBoundingClientRect().bottom),
-    );
     const { top, bottom } = marker.getBoundingClientRect();
-    if (top < covered || bottom > window.innerHeight) {
+    if (top < coveredTop(navRef.current) || bottom > window.innerHeight) {
       scrollToPlace(row.chapter, row.verse, "auto");
     }
     marker.focus({ preventScroll: true });
