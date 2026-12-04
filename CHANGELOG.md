@@ -2,6 +2,13 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
+## 1.5.0 — 2026-12-04
+
+### The site
+
+- With the Spanish translation, the commentary of the Fathers is in Spanish: the *Catena Aurea* on the four Gospels in a Spanish version made from Newman's English, with the Fathers by their Spanish names (Crisóstomo, Agustín, la Glosa) and the pronouns for God in capitals, as the English has them. The other languages still read the English, and the foot of the page says how the Spanish version was made.
+- The tests check the Spanish commentary against the English: every excerpt, on the same verses, from the same work, with as many paragraphs.
+
 ## 1.4.0 — 2026-12-01
 
 ### The site
