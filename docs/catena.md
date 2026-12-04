@@ -6,6 +6,10 @@ The commentary is the *Catena Aurea* of Saint Thomas Aquinas, who arranged excer
 
 The Bibliothèque nationale de France also catalogues a complete historical French translation by J.-M. Péronne (1868–1869). [Bibliothèque nationale de France](https://catalogue.bnf.fr/ark:/12148/cb314619721).
 
+## The Spanish version
+
+With the Spanish translation the reader shows the commentary in a Spanish version from Newman's English: `catena.es.json`. It has every excerpt of the English, in the same order, tied to the same verses and with the same references to the works; the Fathers bear their Spanish names (Crisóstomo, Agustín, la Glosa). Where an excerpt quotes the verses it comments on, it follows Torres Amat's wording in current spelling, unless the Father's argument rests on other words. The file is made outside this repository; `npm test` checks it against `catena.json`. The other languages read the English.
+
 ## The source
 
 [scripts/build_catena.py](../scripts/build_catena.py) reads the Catena from the transcription in HistoricalChristianFaith's [Writings-Database](https://github.com/HistoricalChristianFaith/Writings-Database) (pinned to a commit), one HTML file per chapter. It lacks Matthew 15, which is read from [CCEL](https://ccel.org/ccel/aquinas/catena1)'s plain text of the same edition, fetched as currently published.
