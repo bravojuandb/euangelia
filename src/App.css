@@ -1536,6 +1536,118 @@
   outline-offset: 2px;
 }
 
+/* Several texts one under another, verse by verse: the verse's number
+   once, then each text with its language's code, in one column as wide as
+   a single text's. The reader turns to it when its texts do not fit side
+   by side (is-stacked, set in App.jsx from its width, the number of texts
+   and the text size), and always on a phone; a chapter page, where its
+   three texts do not fit (chapter.css). Each names its main `stacked`, and
+   these rules apply only inside it. */
+.reader.is-stacked {
+  container: stacked / inline-size;
+}
+
+@media (max-width: 720px) {
+  .reader.is-multi {
+    container: stacked / inline-size;
+  }
+}
+
+@container stacked (width >= 0px) {
+  .parallel-reader {
+    max-width: 640px;
+  }
+
+  .parallel-reader,
+  .parallel-verse-row,
+  .pericope-heading {
+    grid-template-columns: 1fr;
+  }
+
+  /* The language codes in the text name the columns. */
+  .folio-rule,
+  .parallel-header {
+    display: none;
+  }
+
+  /* The chapter in its languages, on one line where it fits. */
+  .chapter-divider {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.5em;
+    scroll-margin-top: calc(var(--nav-height, 0px) + 8px);
+  }
+
+  .chapter-divider span {
+    padding-inline: 0;
+  }
+
+  .chapter-divider span:not(:last-child) {
+    border-right: none;
+  }
+
+  .chapter-divider span + span::before {
+    content: "·";
+    margin-right: 0.5em;
+  }
+
+  /* Each announcement of the day's Gospel on a line, its reference after it. */
+  .pericope-heading-cell {
+    padding: 8px 16px;
+  }
+
+  .pericope-heading-cell:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid rgba(84, 65, 38, 0.16);
+  }
+
+  .pericope-incipit,
+  .pericope-reference {
+    display: inline;
+  }
+
+  .pericope-reference {
+    margin-left: 0.4em;
+    white-space: nowrap;
+  }
+
+  .parallel-cell:not(:last-child) {
+    border-right: none;
+  }
+
+  .parallel-verse-row {
+    border-bottom: 1px solid #efe4d3;
+  }
+
+  /* The verse number once, over its texts; the language code per text. */
+  .parallel-verse-row::before {
+    content: attr(data-verse);
+    padding: 6px 14px 0;
+    color: #775d3c;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .verse-number {
+    display: none;
+  }
+
+  .cell-lang {
+    display: block;
+  }
+
+  .parallel-cell {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  /* Under the language code, which takes the verse number's place. */
+  .note-marker {
+    top: 22px;
+  }
+}
+
 @media (max-width: 720px) {
   /* The text should show on opening the page: a short masthead, no
      sentence of the Imitation, and the choices in two rows. */
@@ -1733,12 +1845,6 @@
     color: var(--ink-strong);
   }
 
-  .parallel-reader,
-  .parallel-verse-row,
-  .chapter-divider {
-    grid-template-columns: 1fr;
-  }
-
   /* The double rule of the frame, a little finer. */
   .parallel-reader {
     --frame-pad: 6px;
@@ -1750,43 +1856,19 @@
     outline-offset: -5px;
   }
 
-  .folio-rule {
-    display: none;
-  }
-
-  /* The column buttons in the nav name the languages. */
+  /* With one text as with several, the column buttons in the nav name the
+     languages. */
+  .folio-rule,
   .parallel-header {
     display: none;
   }
 
-  /* The chapter in its three languages, on one line where it fits. */
   .chapter-divider {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    column-gap: 0.5em;
     margin-top: 0;
     padding: 8px 6px 6px;
     font-size: 0.68rem;
     letter-spacing: 0.14em;
     scroll-margin-top: calc(var(--nav-height, 0px) + 8px);
-  }
-
-  .chapter-divider span {
-    padding-inline: 0;
-  }
-
-  .chapter-divider span:not(:last-child) {
-    border-right: none;
-  }
-
-  .chapter-divider span + span::before {
-    content: "·";
-    margin-right: 0.5em;
-  }
-
-  .pericope-heading {
-    grid-template-columns: 1fr;
   }
 
   .pericope-heading-cell {
@@ -1828,18 +1910,9 @@
     margin-top: 0;
   }
 
-  .pericope-heading-cell:not(:last-child) {
-    border-right: none;
-    border-bottom: 1px solid rgba(84, 65, 38, 0.16);
-  }
-
-  /* Under the language code, which takes the verse number's place. */
+  /* Under the verse number or the language code, in their narrow column. */
   .note-marker {
     left: 3px;
-  }
-
-  .is-multi .note-marker {
-    top: 22px;
   }
 
   .commentary {
@@ -1858,34 +1931,13 @@
     margin-top: 6px;
   }
 
-  .parallel-cell:not(:last-child) {
-    border-right: none;
-  }
-
   .parallel-verse-row {
     border-bottom: 1px solid #efe4d3;
   }
 
-  /* Several languages: verse number once per row, language code per cell */
-  .is-multi .parallel-verse-row::before {
-    content: attr(data-verse);
-    padding: 6px 8px 0;
-    color: #775d3c;
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-
-  .is-multi .verse-number {
-    display: none;
-  }
-
-  .is-multi .cell-lang {
-    display: block;
-  }
-
-  .is-multi .parallel-cell {
-    padding-top: 4px;
-    padding-bottom: 4px;
+  /* Over the narrow column of the language codes (several texts). */
+  .parallel-verse-row::before {
+    padding-inline: 8px;
   }
 
   /* The verse number or language code takes a narrow column of its own. */
