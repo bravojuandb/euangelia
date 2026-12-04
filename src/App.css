@@ -174,8 +174,9 @@
 
 /* Too narrow for one line: two rows on purpose, today and the Gospels over
    the translation and the tools, so no rule ever starts a line. The empty
-   ::before, a full row wide, is the break between them. */
-@media (min-width: 721px) and (max-width: 1023px) {
+   ::before, a full row wide, is the break between them. One line needs up
+   to 1128 px, with the French or Italian names of the Gospels. */
+@media (min-width: 721px) and (max-width: 1151px) {
   .settings::before {
     content: "";
     flex-basis: 100%;
@@ -192,7 +193,9 @@
   }
 }
 
-@media (min-width: 1240px) {
+/* Wide enough for more room between the groups on one line: 1290 px
+   with the French names. */
+@media (min-width: 1300px) {
   .settings {
     --group-gap: 48px;
   }
@@ -227,7 +230,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1152px) {
   /* The Gospels and the translations become the first row of the panel
      of choices, named on the left like the rows of chapters and columns. */
   .settings {
@@ -248,8 +251,10 @@
     /* The gap after it as after the other rows' names, not a group's. */
     margin-right: calc(12px - var(--group-gap));
   }
+}
 
-  /* The names of the rows share one width, so that the rows start together. */
+/* The names of the rows share one width, so that the rows start together. */
+@media (min-width: 1024px) {
   .nav-label {
     min-width: 104px;
     text-align: left;
@@ -258,7 +263,7 @@
 
 /* Narrower desktops: the buttons of the first row close up a little, so
    the Gospels' capitals still leave it one line wide. */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1152px) and (max-width: 1299px) {
   .settings .segment {
     padding-inline: 7px;
   }
