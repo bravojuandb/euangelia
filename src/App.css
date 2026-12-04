@@ -198,10 +198,10 @@
   }
 }
 
-/* Desktop: a compact masthead, the title on the left and the sentence of
-   the Imitation on the right, on one band over the choices, so that the
-   text starts higher on the screen. */
-@media (min-width: 1024px) {
+/* Tablets and desktops: a compact masthead, the title on the left and the
+   sentence of the Imitation on the right, on one band over the choices, so
+   that the text starts higher on the screen. */
+@media (min-width: 721px) {
   .masthead {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -222,10 +222,15 @@
     text-align: right;
   }
 
+  .settings {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
   /* The Gospels and the translations become the first row of the panel
      of choices, named on the left like the rows of chapters and columns. */
   .settings {
-    grid-column: 1 / -1;
     justify-content: flex-start;
     margin-top: 14px;
     padding: 8px 14px;
