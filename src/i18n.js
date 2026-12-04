@@ -52,7 +52,7 @@ export const UI = {
       "«Hoy» sigue el calendario romano general vigente, con la Epifanía el 6 de enero y la Ascensión y el Corpus Christi en domingo. Las flechas y la fecha permiten consultar otros días con esas mismas reglas. Las lecturas usan las ediciones de estas columnas y muestran los versículos enteros, incluso cuando la cita indica solo una parte (5a, 12b).",
       "En el griego, los corchetes [ ] marcan palabras de autenticidad dudosa, y los dobles ⟦ ⟧, pasajes añadidos más tarde, como Juan 7:53–8:11.",
       "Algunos versículos no tienen griego: faltan en los manuscritos más antiguos y el texto crítico los omite. Las traducciones antiguas sí los incluyen.",
-      "«Catena Aurea», en la fila de las columnas, señala con una cruz (†) los versículos que comentan los Padres: los pasajes que santo Tomás de Aquino reunió de Crisóstomo, Agustín, Jerónimo y otros, en el orden en que los encadenó. Tócala para leerlos. Están en español, en una versión hecha a partir de la traducción inglesa de Oxford del siglo XIX, dirigida por Newman.",
+      "«Catena Aurea», en la fila de las columnas, señala con un asterisco rojo los versículos que comentan los Padres: los pasajes que santo Tomás de Aquino reunió de Crisóstomo, Agustín, Jerónimo y otros, en el orden en que los encadenó. Tócalo para leerlos. Están en español, en una versión hecha a partir de la traducción inglesa de Oxford del siglo XIX, dirigida por Newman.",
     ],
     about: {
       "torres-amat":
@@ -143,7 +143,7 @@ export const UI = {
       "„Dziś” stosuje obecny ogólny kalendarz rzymski, z Objawieniem Pańskim 6 stycznia oraz Wniebowstąpieniem i Bożym Ciałem w niedzielę. Strzałki i pole daty pozwalają wybrać inne dni według tych samych zasad. Czytania pochodzą z wydań widocznych w kolumnach i obejmują całe wersety, także gdy odnośnik wskazuje tylko część wersetu (5a, 12b).",
       "W tekście greckim nawiasy [ ] oznaczają słowa o wątpliwej autentyczności, a podwójne ⟦ ⟧ – fragmenty dodane później, np. J 7,53–8,11.",
       "Niektóre wersety nie mają tekstu greckiego: brak ich w najstarszych rękopisach, więc wydanie krytyczne je pomija. Dawne przekłady je zawierają.",
-      "„Catena Aurea” obok kolumn oznacza krzyżykiem (†) wersety komentowane przez Ojców: fragmenty, które św. Tomasz z Akwinu zebrał z Chryzostoma, Augustyna, Hieronima i innych, w kolejności, w jakiej je połączył. Dotknij go, aby je przeczytać. Są po angielsku, w oksfordzkim przekładzie z XIX wieku.",
+      "„Catena Aurea” obok kolumn oznacza czerwoną gwiazdką wersety komentowane przez Ojców: fragmenty, które św. Tomasz z Akwinu zebrał z Chryzostoma, Augustyna, Hieronima i innych, w kolejności, w jakiej je połączył. Dotknij jej, aby je przeczytać. Są po angielsku, w oksfordzkim przekładzie z XIX wieku.",
     ],
     about: {
       wujek:
@@ -231,7 +231,7 @@ export const UI = {
       "“Today” follows the current General Roman Calendar, with Epiphany on January 6 and Ascension and Corpus Christi on Sunday. The arrows and date field let you browse other dates using the same rules. Readings use the editions in these columns and show whole verses even where the reference specifies part of a verse (5a, 12b).",
       "In the Greek, brackets [ ] mark words of doubtful authenticity, and double brackets ⟦ ⟧ passages added later, such as John 7:53–8:11.",
       "Some verses have no Greek: they are missing from the oldest manuscripts, so the critical text leaves them out. Older translations keep them.",
-      "“Catena Aurea”, beside the columns, marks with a dagger (†) the verses the Fathers comment on: the passages Saint Thomas Aquinas gathered from Chrysostom, Augustine, Jerome and others, in the order he chained them. Tap it to read them. They are in English, in the Oxford translation of the 1840s.",
+      "“Catena Aurea”, beside the columns, marks with a red asterisk the verses the Fathers comment on: the passages Saint Thomas Aquinas gathered from Chrysostom, Augustine, Jerome and others, in the order he chained them. Tap it to read them. They are in English, in the Oxford translation of the 1840s.",
     ],
     about: {
       kjv: "The English is the King James Version of 1611, in the standard text of 1769, with its original wording (thee, saith). It was translated from the Greek text of its day, so now and then it has words the modern critical text leaves out. Words its translators printed in italics, added for sense, appear here as plain text.",
@@ -319,7 +319,7 @@ export const UI = {
       "« Aujourd’hui » suit le calendrier romain général en vigueur, avec l’Épiphanie le 6 janvier et l’Ascension et le Saint-Sacrement le dimanche. Les flèches et le champ de date permettent de consulter d’autres jours selon les mêmes règles. Les lectures reprennent les éditions des colonnes et donnent les versets en entier, même quand la référence n’en indique qu’une partie (5a, 12b).",
       "Dans le grec, les crochets [ ] signalent des mots d’authenticité douteuse, et les doubles crochets ⟦ ⟧ des passages ajoutés plus tard, comme Jean 7,53–8,11.",
       "Certains versets n’ont pas de grec : ils manquent dans les manuscrits les plus anciens, et le texte critique les omet. Les traductions anciennes les conservent.",
-      "« Catena Aurea », à côté des colonnes, marque d’une croix (†) les versets que commentent les Pères : les passages que saint Thomas d’Aquin a réunis de Chrysostome, Augustin, Jérôme et d’autres, dans l’ordre où il les a enchaînés. Touchez-la pour les lire. Ils sont en anglais, dans la traduction d’Oxford du XIXe siècle.",
+      "« Catena Aurea », à côté des colonnes, marque d’un astérisque rouge les versets que commentent les Pères : les passages que saint Thomas d’Aquin a réunis de Chrysostome, Augustin, Jérôme et d’autres, dans l’ordre où il les a enchaînés. Touchez-le pour les lire. Ils sont en anglais, dans la traduction d’Oxford du XIXe siècle.",
     ],
     about: {
       crampon: "La traduction française est celle du chanoine Augustin Crampon, faite sur les textes originaux, dans l’édition révisée de 1923, qui fut la Bible catholique de référence en France jusqu’à la Bible de Jérusalem. Selon l’usage du temps, on y vouvoie Jésus : « Seigneur, ayez pitié de mon fils ».",
@@ -405,7 +405,7 @@ export const UI = {
       "«Oggi» segue il Calendario romano generale vigente, con l’Epifania il 6 gennaio e l’Ascensione e il Corpus Domini di domenica. Le frecce e il campo della data permettono di consultare altri giorni secondo le stesse regole. Le letture usano le edizioni delle colonne e mostrano i versetti interi anche quando il riferimento ne indica solo una parte (5a, 12b).",
       "Nel greco, le parentesi quadre [ ] segnano parole di autenticità dubbia, e le doppie ⟦ ⟧ passi aggiunti più tardi, come Giovanni 7,53–8,11.",
       "Alcuni versetti non hanno il greco: mancano nei manoscritti più antichi e il testo critico li omette. Le traduzioni antiche li conservano.",
-      "«Catena Aurea», accanto alle colonne, segna con una croce (†) i versetti commentati dai Padri: i passi che san Tommaso d’Aquino raccolse da Crisostomo, Agostino, Girolamo e altri, nell’ordine in cui li concatenò. Toccala per leggerli. Sono in inglese, nella traduzione di Oxford dell’Ottocento.",
+      "«Catena Aurea», accanto alle colonne, segna con un asterisco rosso i versetti commentati dai Padri: i passi che san Tommaso d’Aquino raccolse da Crisostomo, Agostino, Girolamo e altri, nell’ordine in cui li concatenò. Toccalo per leggerli. Sono in inglese, nella traduzione di Oxford dell’Ottocento.",
     ],
     about: {
       martini: "La traduzione italiana è quella di mons. Antonio Martini (1769–1781), fatta sulla Vulgata latina: per questo segue da vicino la colonna latina. Ne conserva la lingua del Settecento (imperocché, de’, veggano). Il testo digitale è quello di Parola Viva.",

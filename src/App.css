@@ -899,7 +899,7 @@
 }
 
 /* The verse clicked, and the verse whose commentary is open under it: its
-   dagger is at one side, the commentary in the middle, and the band shows
+   asterisk is at one side, the commentary in the middle, and the band shows
    whose it is. */
 .parallel-verse-row.is-target .parallel-cell,
 .parallel-verse-row.is-target::before,
@@ -1140,16 +1140,16 @@
 
 /* The commentary of the Fathers (Catena Aurea) */
 
-/* A dagger in the margin, on the line of the verse number, as books mark a
-   note. Under the number, the dagger of a verse of one line would seem to
-   belong to the next. */
+/* An asterisk in the margin, on the line of the verse number, as books mark
+   a note. Under the number, the asterisk of a verse of one line would seem
+   to belong to the next. */
 .parallel-cell {
   position: relative;
 }
 
 .note-marker {
   position: absolute;
-  top: 7px;
+  top: 6px;
   left: -9px;
   width: 24px;
   height: 24px;
@@ -1158,10 +1158,15 @@
   border-radius: 50%;
   background: transparent;
   color: var(--rubric);
-  font: inherit;
-  font-size: 1.05rem;
-  line-height: 1;
   cursor: pointer;
+}
+
+.note-mark {
+  display: block;
+  width: 11px;
+  height: 11px;
+  margin: auto;
+  fill: currentColor;
 }
 
 /* Open, its verse's band says so (has-note-open): no circle over it. Only
@@ -1947,7 +1952,7 @@
     margin-top: 0;
   }
 
-  /* Room in the narrow margin for the dagger beside the number, while the
+  /* Room in the narrow margin for the asterisk beside the number, while the
      commentary is on. */
   .reader:has(.note-marker) .parallel-cell,
   .reader:has(.note-marker) .parallel-verse-row::before {
@@ -1959,7 +1964,7 @@
   }
 
   .reader.is-single .note-marker {
-    top: 6px;
+    top: 5px;
   }
 
   .commentary {
