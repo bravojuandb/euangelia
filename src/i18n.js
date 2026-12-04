@@ -52,7 +52,7 @@ export const UI = {
       "«Hoy» sigue el calendario romano general vigente, con la Epifanía el 6 de enero y la Ascensión y el Corpus Christi en domingo. Las flechas y la fecha permiten consultar otros días con esas mismas reglas. Las lecturas usan las ediciones de estas columnas y muestran los versículos enteros, incluso cuando la cita indica solo una parte (5a, 12b).",
       "En el griego, los corchetes [ ] marcan palabras de autenticidad dudosa, y los dobles ⟦ ⟧, pasajes añadidos más tarde, como Juan 7:53–8:11.",
       "Algunos versículos no tienen griego: faltan en los manuscritos más antiguos y el texto crítico los omite. Las traducciones antiguas sí los incluyen.",
-      "«Catena Aurea», en la fila de las columnas, señala con una cruz (†) los versículos que comentan los Padres: los pasajes que santo Tomás de Aquino reunió de Crisóstomo, Agustín, Jerónimo y otros, en el orden en que los encadenó. Tócala para leerlos. Están en inglés, en la traducción de Oxford del siglo XIX.",
+      "«Catena Aurea», en la fila de las columnas, señala con una cruz (†) los versículos que comentan los Padres: los pasajes que santo Tomás de Aquino reunió de Crisóstomo, Agustín, Jerónimo y otros, en el orden en que los encadenó. Tócala para leerlos. Están en español, en una versión hecha a partir de la traducción inglesa de Oxford del siglo XIX, dirigida por Newman.",
     ],
     about: {
       "torres-amat":
@@ -63,7 +63,7 @@ export const UI = {
       title: "Comentario de los Padres",
       open: (reference) => `Comentario de los Padres a ${reference}`,
       close: "Cerrar el comentario",
-      note: "Catena Aurea de santo Tomás de Aquino, en la traducción inglesa de la edición de Oxford (1841–1845), dirigida por John Henry Newman.",
+      note: "Catena Aurea de santo Tomás de Aquino, en versión española a partir de la traducción inglesa de la edición de Oxford (1841–1845), dirigida por John Henry Newman.",
       unattributed: "Sin atribuir",
     },
     scroll: {
@@ -85,6 +85,8 @@ export const UI = {
       greekNote: "sin los signos de crítica textual",
       latinNote: "sin las marcas de maquetación",
       commentary: "Comentario",
+      // In the colophon only: the one place that says how the Spanish Catena was made.
+      catenaSpanish: "versión española a partir de la inglesa, traducida con la API de Claude (modelo Claude Opus 5.5, de Anthropic), 2026",
       notices: "Licencias de terceros",
       // The static page of the Gospel being read, with its chapters (seo/).
       chapterIndex: "Índice de capítulos",
@@ -172,6 +174,7 @@ export const UI = {
       greekNote: "bez znaków aparatu krytycznego",
       latinNote: "bez znaków układu tekstu",
       commentary: "Komentarz",
+      catenaSpanish: "wersja hiszpańska na podstawie angielskiej, przetłumaczona za pomocą API Claude (model Claude Opus 5.5 firmy Anthropic), 2026",
       notices: "Licencje podmiotów trzecich",
       chapterIndex: "Spis rozdziałów",
       contact: "Kontakt",
@@ -259,6 +262,7 @@ export const UI = {
       greekNote: "text-critical signs removed",
       latinNote: "layout marks removed",
       commentary: "Commentary",
+      catenaSpanish: "Spanish version from the English, translated with the Claude API (Claude Opus 5.5 model, by Anthropic), 2026",
       notices: "Third-party notices",
       chapterIndex: "Chapter index",
       contact: "Contact",
@@ -343,6 +347,7 @@ export const UI = {
       greekNote: "sans les signes de critique textuelle",
       latinNote: "sans les marques de mise en page",
       commentary: "Commentaire",
+      catenaSpanish: "version espagnole d’après l’anglaise, traduite avec l’API Claude (modèle Claude Opus 5.5, d’Anthropic), 2026",
       notices: "Licences tierces",
       chapterIndex: "Index des chapitres",
       contact: "Contact",
@@ -427,6 +432,7 @@ export const UI = {
       greekNote: "senza i segni di critica testuale",
       latinNote: "senza i segni di impaginazione",
       commentary: "Commento",
+      catenaSpanish: "versione spagnola dall’inglese, tradotta con l’API di Claude (modello Claude Opus 5.5, di Anthropic), 2026",
       notices: "Licenze di terze parti",
       chapterIndex: "Indice dei capitoli",
       contact: "Contatti",

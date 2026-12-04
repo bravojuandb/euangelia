@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { GOSPEL_IDS, VERNACULARS } from "./config.js";
+import { CATENA_LANGUAGES, GOSPEL_IDS, VERNACULARS } from "./config.js";
 
 const DATA = new URL("../public/data/", import.meta.url);
 
@@ -90,6 +90,9 @@ const gospels = Object.fromEntries(
       verses: readJSON(`${gospel}/verses.json`),
       editions: Object.fromEntries(EDITIONS.map((edition) => [edition, readJSON(`${gospel}/${edition}.json`)])),
       catena: readJSON(`${gospel}/catena.json`),
+      catenaVersions: Object.fromEntries(
+        CATENA_LANGUAGES.map((lang) => [lang, readJSON(`${gospel}/catena.${lang}.json`)]),
+      ),
     },
   ]),
 );
@@ -172,12 +175,15 @@ test("only the known verses are empty", () => {
 
 test("no text has a replacement or control character", () => {
   for (const gospel of GOSPEL_IDS) {
-    const { verses, editions, catena } = gospels[gospel];
+    const { verses, editions, catena, catenaVersions } = gospels[gospel];
     assertCleanText(verses, `${gospel}/verses.json`);
     for (const edition of EDITIONS) {
       assertCleanText(editions[edition], `${gospel}/${edition}.json`);
     }
     assertCleanText(catena, `${gospel}/catena.json`);
+    for (const [lang, version] of Object.entries(catenaVersions)) {
+      assertCleanText(version, `${gospel}/catena.${lang}.json`);
+    }
   }
   assertCleanText(readJSON("lectionary.json"), "lectionary.json");
 });
@@ -199,6 +205,27 @@ test("the commentary names its Fathers and points only to verses that exist", ()
       assert.ok(before([c1, v1], [c2, v2]), `${where}: ends at ${c2}:${v2} before ${c1}:${v1}`);
       assert.equal(typeof cite, "string", where);
       assert.ok(Array.isArray(paragraphs) && paragraphs.length > 0, `${where}: no text`);
+    }
+  }
+});
+
+test("each version of the commentary has every excerpt of the English, on the same verses", () => {
+  for (const gospel of GOSPEL_IDS) {
+    const { catena, catenaVersions } = gospels[gospel];
+    for (const [lang, version] of Object.entries(catenaVersions)) {
+      const file = `${gospel}/catena.${lang}.json`;
+      assert.equal(version.fathers.length, catena.fathers.length, `${file}: fathers`);
+      assert.ok(version.fathers.every((name) => typeof name === "string" && name.trim()), `${file}: a Father has no name`);
+      assert.equal(version.comments.length, catena.comments.length, `${file}: comments`);
+      for (const [i, comment] of version.comments.entries()) {
+        const english = catena.comments[i];
+        const where = `${file}: comments[${i}]`;
+        // The same author, verses and work as the English excerpt.
+        assert.deepEqual(comment.slice(0, 6), english.slice(0, 6), where);
+        const paragraphs = comment[6];
+        assert.equal(paragraphs.length, english[6].length, `${where}: paragraphs`);
+        assert.ok(paragraphs.every((p) => typeof p === "string" && p.trim()), `${where}: an empty paragraph`);
+      }
     }
   }
 });

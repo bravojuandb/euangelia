@@ -73,6 +73,15 @@ export function gospelPagePath(lang, gospel) {
 
 export const COLUMN_IDS = ["vernacular", "greek", "latin"];
 
+// The languages the Catena Aurea is read in besides the English of Oxford:
+// public/data/<gospel>/catena.<lang>.json, read with a translation in that
+// language. The others read the English.
+export const CATENA_LANGUAGES = ["es"];
+
+export function catenaLanguage(lang) {
+  return CATENA_LANGUAGES.includes(lang) ? lang : "en";
+}
+
 export const CHAPTER_LABELS = {
   greek: "Κεφάλαιον",
   latin: "Caput",

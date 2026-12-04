@@ -13,6 +13,7 @@ import {
   LANG,
   VERNACULAR_LANGUAGES,
   VERNACULARS,
+  catenaLanguage,
   gospelPagePath,
 } from "./config.js";
 import { CommentaryPanel } from "./Commentary.jsx";
@@ -391,7 +392,8 @@ function App() {
 
   // The Catena's words on the shown verses, each under the first verse of its
   // passage that is on the page (a day's reading may begin within a passage).
-  const catena = useCatena(shownGospel, showCatena);
+  const catenaLang = catenaLanguage(currentVernacular.lang);
+  const catena = useCatena(shownGospel, showCatena, catenaLang);
   const shownRows = isDaily ? dailyRows : rows;
   const notesByRow = useMemo(() => {
     if (!catena || !data.verses) {
@@ -444,6 +446,7 @@ function App() {
     render: (row) => (
       <CommentaryPanel
         lang={currentVernacular.lang}
+        textLang={catenaLang}
         comments={notesByRow.get(row.index)}
         reference={passageReference}
         words={ui.catena}
@@ -1079,7 +1082,9 @@ function App() {
                   Catena Aurea, Oxford 1841–1845
                 </ExternalLink>
                 , {ui.credits.publicDomain}; {ui.credits.digitalText} HistoricalChristianFaith {ui.credits.and}{" "}
-                <ExternalLink href="https://ccel.org/ccel/aquinas/catena1">CCEL</ExternalLink>
+                <ExternalLink href="https://ccel.org/ccel/aquinas/catena1">CCEL</ExternalLink>;{" "}
+                {/* The only place that says how the Spanish version was made. */}
+                {ui.credits.catenaSpanish}
               </dd>
             </div>
             <div>

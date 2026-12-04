@@ -1,10 +1,12 @@
 // The Fathers' words on a verse, from the Catena Aurea, shown under it in
-// the reader. They are in English whatever the interface language.
+// the reader: in Spanish with the Spanish translation, in English with the
+// others (catenaLanguage in config.js).
 
 // `comments`: [{ father, start: [chapter, verse], end: [chapter, verse], cite,
 // paragraphs }], in the order of the Catena. `reference(start, end)` writes
 // a passage's reference in the interface language; `words`: UI[lang].catena.
-export function CommentaryPanel({ lang, comments, reference, words, onClose }) {
+// `textLang`: the language of the excerpts.
+export function CommentaryPanel({ lang, textLang, comments, reference, words, onClose }) {
   // The Catena gives a passage, then the words on it: one heading per passage.
   const passages = [];
   for (const comment of comments) {
@@ -35,7 +37,7 @@ export function CommentaryPanel({ lang, comments, reference, words, onClose }) {
         <section key={`${i}-${passage.label}`} className="commentary-passage">
           <h3 className="commentary-reference">{passage.label}</h3>
           {passage.comments.map((comment, i) => (
-            <article key={i} className="commentary-excerpt" lang="en">
+            <article key={i} className="commentary-excerpt" lang={textLang}>
               <h4 className="commentary-father">
                 {comment.father || <span lang={lang}>{words.unattributed}</span>}
                 {comment.cite && <span className="commentary-cite"> · {comment.cite}</span>}

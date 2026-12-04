@@ -108,25 +108,28 @@ export function useLectionary(wanted) {
   return state;
 }
 
-// The Catena Aurea on a Gospel (public/data/<gospel>/catena.json), loaded
-// when the commentary is switched on.
-export function useCatena(gospel, wanted) {
+// The Catena Aurea on a Gospel, loaded when the commentary is switched on:
+// public/data/<gospel>/catena.json in English, catena.<lang>.json in another
+// language (catenaLanguage in config.js).
+export function useCatena(gospel, wanted, lang) {
   const [loaded, setLoaded] = useState({});
+  const name = lang === "en" ? "catena" : `catena.${lang}`;
+  const key = `${gospel}/${name}`;
 
   useEffect(() => {
-    if (!wanted || !gospel || loaded[gospel]) {
+    if (!wanted || !gospel || loaded[key]) {
       return undefined;
     }
     let cancelled = false;
-    request(gospel, "catena").then(
-      (catena) => !cancelled && setLoaded((previous) => ({ ...previous, [gospel]: catena })),
+    request(gospel, name).then(
+      (catena) => !cancelled && setLoaded((previous) => ({ ...previous, [key]: catena })),
       // Without the commentary the text still reads; switching it off and on retries.
       () => {},
     );
     return () => {
       cancelled = true;
     };
-  }, [gospel, wanted, loaded]);
+  }, [gospel, name, key, wanted, loaded]);
 
-  return wanted && gospel ? (loaded[gospel] ?? null) : null;
+  return wanted && gospel ? (loaded[key] ?? null) : null;
 }
