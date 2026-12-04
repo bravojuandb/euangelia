@@ -32,6 +32,20 @@ const gap = (
   </div>
 );
 
+// The mark of a verse the Fathers comment on: an asterisk of six drops, drawn
+// so that it is the same on every system. Its button carries the name.
+const NOTE_MARK = (
+  <svg className="note-mark" viewBox="-10 -10 20 20" aria-hidden="true" focusable="false">
+    {[0, 60, 120, 180, 240, 300].map((angle) => (
+      <path
+        key={angle}
+        d="M0 -0.6 C -1.6 -3, -1.9 -6.5, 0 -9.4 C 1.9 -6.5, 1.6 -3, 0 -0.6 Z"
+        transform={`rotate(${angle})`}
+      />
+    ))}
+  </svg>
+);
+
 // The texts side by side, one row per verse.
 // `rows`: { chapter, verse, index } in reading order, where `index` is the
 // verse's position in the Gospel's texts.
@@ -123,7 +137,7 @@ function ParallelReader({ rows, columns, target, onToggleVerse, missing, heading
                               notes.onToggle(row);
                             }}
                           >
-                            †
+                            {NOTE_MARK}
                           </button>
                         )}
                         {text ? (
