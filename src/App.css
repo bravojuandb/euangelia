@@ -1140,17 +1140,19 @@
 
 /* The commentary of the Fathers (Catena Aurea) */
 
-/* A dagger under the verse number, as books mark a note. */
+/* A dagger in the margin, on the line of the verse number, as books mark a
+   note. Under the number, the dagger of a verse of one line would seem to
+   belong to the next. */
 .parallel-cell {
   position: relative;
 }
 
 .note-marker {
   position: absolute;
-  top: 27px;
-  left: 10px;
-  width: 30px;
-  height: 30px;
+  top: 7px;
+  left: -9px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -1660,6 +1662,7 @@
     color: #775d3c;
     font-size: 0.9rem;
     font-weight: 500;
+    line-height: 1.45;
   }
 
   .verse-number {
@@ -1675,9 +1678,10 @@
     padding-bottom: 4px;
   }
 
-  /* Under the language code, which takes the verse number's place. */
+  /* Up on the line of the verse number, over the first text: that line
+     (0.9rem on a line of 1.45) has its middle 0.6525rem above the text. */
   .note-marker {
-    top: 22px;
+    top: calc(-0.6525rem - 12px);
   }
 }
 
@@ -1943,9 +1947,19 @@
     margin-top: 0;
   }
 
-  /* Under the verse number or the language code, in their narrow column. */
+  /* Room in the narrow margin for the dagger beside the number, while the
+     commentary is on. */
+  .reader:has(.note-marker) .parallel-cell,
+  .reader:has(.note-marker) .parallel-verse-row::before {
+    padding-left: 16px;
+  }
+
   .note-marker {
-    left: 3px;
+    left: -5px;
+  }
+
+  .reader.is-single .note-marker {
+    top: 6px;
   }
 
   .commentary {
