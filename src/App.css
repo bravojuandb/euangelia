@@ -588,16 +588,51 @@
     border-image: var(--fade-rule) 1;
   }
 
-  /* Stuck to the top over the text, it is solid again, with its shadow,
-     so the top of the frame never shows through its ends. */
+  /* Stuck to the top over the text, it fades out as at rest, but beyond
+     the frame: it reaches out over the paper on each side (the padding
+     keeps its contents where they were) and fades there, so the frame and
+     the text scrolling under it stay hidden under its solid middle. Its
+     shadow fades with it. The fade is as long as at rest where the window
+     leaves room beside the page (wider than its 1720 px), and within the
+     page's 26 px of padding where it does not: 18 px, not 26, in the sum,
+     as 100vw counts the scrollbar too. */
   .reader-nav[data-stuck] {
-    border-image: none;
-    background: #f4ead0;
-    box-shadow: 0 8px 20px rgba(92, 65, 30, 0.06);
+    --stuck-fade: clamp(24px, (100vw - 1720px) / 2 + 18px, var(--edge-fade));
+    --fade-rule: linear-gradient(
+      90deg,
+      transparent,
+      var(--rule) var(--stuck-fade),
+      var(--rule) calc(100% - var(--stuck-fade)),
+      transparent
+    );
+
+    margin-inline: calc(-1 * var(--stuck-fade));
+    padding-inline: calc(14px + var(--stuck-fade));
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #f4ead0 var(--stuck-fade),
+      #f4ead0 calc(100% - var(--stuck-fade)),
+      transparent
+    );
   }
 
-  .reader-nav[data-stuck] .reader-tools {
-    border-image: none;
+  .reader-nav[data-stuck]::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 16px;
+    background: linear-gradient(rgba(92, 65, 30, 0.08), transparent);
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 var(--stuck-fade),
+      #000 calc(100% - var(--stuck-fade)),
+      transparent
+    );
+    pointer-events: none;
   }
 }
 
@@ -908,6 +943,26 @@
 .parallel-verse-row.has-note-open .parallel-cell,
 .parallel-verse-row.has-note-open::before {
   background: rgba(179, 143, 76, 0.18);
+}
+
+/* With the commentary on, the band reaches a little into the margin, so
+   the asterisk beside the number lies on it, not across its edge: a shadow
+   of the band's colour, which is painted outside the box only. Side by
+   side, the first column casts it; one under another, every part of the
+   band (below, in the stacked layout). */
+.reader:has(.note-marker) {
+  --band-reach: 8px;
+}
+
+@media (hover: hover) {
+  .parallel-verse-row:hover .parallel-cell:first-child {
+    box-shadow: calc(-1 * var(--band-reach, 0px)) 0 rgba(179, 143, 76, 0.06);
+  }
+}
+
+.parallel-verse-row.is-target .parallel-cell:first-child,
+.parallel-verse-row.has-note-open .parallel-cell:first-child {
+  box-shadow: calc(-1 * var(--band-reach, 0px)) 0 rgba(179, 143, 76, 0.18);
 }
 
 .parallel-cell {
@@ -1665,6 +1720,21 @@
     border-bottom: 1px solid #efe4d3;
   }
 
+  /* The band's reach into the margin (above), from each of its parts. */
+  @media (hover: hover) {
+    .parallel-verse-row:hover .parallel-cell,
+    .parallel-verse-row:hover::before {
+      box-shadow: calc(-1 * var(--band-reach, 0px)) 0 rgba(179, 143, 76, 0.06);
+    }
+  }
+
+  .parallel-verse-row.is-target .parallel-cell,
+  .parallel-verse-row.is-target::before,
+  .parallel-verse-row.has-note-open .parallel-cell,
+  .parallel-verse-row.has-note-open::before {
+    box-shadow: calc(-1 * var(--band-reach, 0px)) 0 rgba(179, 143, 76, 0.18);
+  }
+
   /* The verse number once, over its texts; the language code per text. */
   .parallel-verse-row::before {
     content: attr(data-verse);
@@ -1961,11 +2031,18 @@
      commentary is on. */
   .reader:has(.note-marker) .parallel-cell,
   .reader:has(.note-marker) .parallel-verse-row::before {
-    padding-left: 16px;
+    padding-left: 18px;
   }
 
+  /* There the asterisk lies on the band, inside its edge: the band cannot
+     reach out past it, so near the frame's inner rule. */
+  .reader:has(.note-marker) {
+    --band-reach: 0px;
+  }
+
+  /* As far from the band's edge as from the number. */
   .note-marker {
-    left: -5px;
+    left: -3px;
   }
 
   .reader.is-single .note-marker {
