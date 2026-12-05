@@ -2,6 +2,34 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
+## 1.6.0 — 2026-12-05
+
+### The reader
+
+- The texts go one under another, verse by verse, whenever they do not fit side by side, and no longer only on phones: three texts on a tablet or in a narrow window, or any texts at a larger size. Side by side, each keeps room for a line that reads well. The pages of each chapter follow the same rule.
+- The Gospel opens where the reader left off, unless the address names a place.
+- The reader stays on their verse when the text is laid out anew: at another size (A−/A+), with a text shown or hidden, in a window resized or on a phone turned, even inside an open commentary.
+- The box for a chapter and verse shows the verse marked, whether by a tap or by typing it, and is empty when none is. Entering it selects what it shows, so that typing replaces it, and "Go" brings the reader back to the marked verse.
+- The box's example is a verse of the Gospel being read: Matthew 16:16, Mark 10:45, Luke 1:38, John 6:51. The reading guide gives John 6:51.
+- On a tablet the head of the page takes less room, with the title beside the sentence of the _Imitation_. Between 1024 and 1300 px the row of choices stays whole.
+- Once the band of choices sticks to the top of the screen, it fades out at its sides as it does at rest, past the frame, so that the text under it stays hidden.
+- The headings of the columns hang from the rule above them, with no strip of page between.
+- Chosen buttons no longer have thickened letters, which blurred on some screens.
+- The keyboard's place is shown by a solid dark red outline, clear on every background.
+- In the welcome window, the E of EUANGELIA is red, as in the title.
+
+### The commentary of the Fathers
+
+- A red asterisk of six drops marks the verses the Fathers comment on, in place of the dagger. It stands in the margin on the line of the verse number, and on a touch screen a tap near it opens the commentary too.
+- The commentary is set in lines of some 65 letters and ends with where its words come from. A button at its foot closes it, as Escape does, and brings the reader and the keyboard back to the verse.
+- The verse whose commentary is open is highlighted, and the Fathers' names are in red roman type.
+
+### The site
+
+- The pages of each chapter name the five languages under the title, always in the same order, with the page's own language marked, instead of only the other four.
+- The third-party notices credit React and Vite, whose code is in the page's script.
+- The icon no longer carries the site's former name, Euangelion, in its title.
+
 ## 1.5.0 — 2026-12-04
 
 ### The reader
