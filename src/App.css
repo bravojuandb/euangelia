@@ -1239,6 +1239,19 @@
   outline: var(--focus-ring);
 }
 
+/* Under a finger, the asterisk answers a tap around it too: its button
+   reaches out unseen into the margin and down beside the verse, some
+   34 × 44 px in all. Not up past its own verse (a tap there is the verse
+   above's), and no further over the number and language code beside it
+   (a tap there marks its verse). */
+@media (pointer: coarse) {
+  .note-marker::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0 -16px -10px;
+  }
+}
+
 .commentary {
   /* The size of the Fathers' words, which A−/A+ change with the texts'. */
   --commentary-size: calc(17px * var(--reader-font-scale));
