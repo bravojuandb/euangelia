@@ -815,10 +815,13 @@
   grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
 }
 
+/* The rule over the column headers, which hang from it: no space between
+   them for the page to show through, and the rules between the headers
+   meet it. */
 .folio-rule {
   grid-column: 1 / -1;
   height: 1px;
-  margin: 0 calc(-1 * var(--rule-reach)) 8px;
+  margin: 0 calc(-1 * var(--rule-reach));
   background: linear-gradient(
     90deg,
     transparent,
