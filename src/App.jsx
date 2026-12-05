@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { version } from "../package.json";
 import "./App.css";
@@ -118,6 +118,111 @@ function placeAtTop(nav) {
   }
   const [, chapter, verse] = rows[low].id.split("-");
   return { chapter: Number(chapter), verse: Number(verse) };
+}
+
+// What the reader's place is measured on: the verses, and the lines of a
+// commentary open between them.
+const READING_BLOCKS = ".reader .parallel-verse-row, .reader .commentary-excerpt > *";
+
+// The point of the text at the top of the window, just under the sticky nav
+// and column headers: the block there, and how far into it the line falls
+// (or, in the space between two, how far over the next). The line is kept
+// as it was, in the window, so that a nav that grows or tucks away later
+// does not move the place. Null at the head of the page, before the text
+// reaches the line, and at its foot, past the text.
+function readingAnchor(nav) {
+  const blocks = document.querySelectorAll(READING_BLOCKS);
+  const line = coveredTop(nav) + RESUME_GAP + 1;
+  if (!blocks.length || blocks[0].getBoundingClientRect().top > line) {
+    return null;
+  }
+  let low = 0;
+  let high = blocks.length - 1;
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    if (blocks[middle].getBoundingClientRect().bottom > line) {
+      high = middle;
+    } else {
+      low = middle + 1;
+    }
+  }
+  const block = blocks[low];
+  const { top, bottom, height } = block.getBoundingClientRect();
+  if (bottom <= line) {
+    return null;
+  }
+  return top < line
+    ? { block, line, gap: 0, into: (line - top) / height }
+    : { block, line, gap: top - line, into: 0 };
+}
+
+// The same point of the text back on the same line, once the text has been
+// laid out anew.
+function keepAnchor({ block, line, gap, into }) {
+  const { top, height } = block.getBoundingClientRect();
+  const shift = top - (line + gap - into * height);
+  if (Math.abs(shift) >= 1) {
+    window.scrollBy({ top: shift, behavior: "instant" });
+  }
+}
+
+// How long after the page last moved it is taken to be still moving: in a
+// smooth scroll to a chapter, or carried on by a finger.
+const STILL_AFTER = 150;
+
+// Keeps the reader's place when the text is laid out anew: at another size
+// (A−/A+), with texts shown or hidden, with its columns side by side or
+// stacked, in a window resized or a phone turned. The place is taken as the
+// reader scrolls, and put back once the new layout is in, before it is
+// painted. `layout` names the layout; `text`, what is being read: a place
+// taken in one text is not put back in another. A page on its way somewhere
+// is let be: a new layout then (another Gospel's texts arriving as the page
+// glides up to its head) must not stop it.
+function useKeepPlace(navRef, layout, text) {
+  const anchorRef = useRef(null);
+  const movedAtRef = useRef(-Infinity);
+  // Where putting the place back left the page. That scroll is not the
+  // reader's: the place stays as the reader left it, on its line, until the
+  // reader moves on. Taken anew, it would slip to the line of the new
+  // layout (stacked, the column headers are gone and the line is higher).
+  const keptAtRef = useRef(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const take = () => {
+      frame = 0;
+      if (window.scrollY === keptAtRef.current) {
+        return;
+      }
+      keptAtRef.current = null;
+      const anchor = readingAnchor(navRef.current);
+      anchorRef.current = anchor && { ...anchor, text };
+    };
+    const schedule = () => {
+      if (window.scrollY !== keptAtRef.current) {
+        movedAtRef.current = performance.now();
+      }
+      if (!frame) {
+        frame = requestAnimationFrame(take);
+      }
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [navRef, text]);
+
+  useLayoutEffect(() => {
+    const anchor = anchorRef.current;
+    const still = performance.now() - movedAtRef.current > STILL_AFTER;
+    if (still && anchor?.text === text && anchor.block.isConnected) {
+      keepAnchor(anchor);
+      keptAtRef.current = window.scrollY;
+    }
+    // Only a new layout moves the text; `text` is read, not watched.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [layout]);
 }
 
 function initialState() {
@@ -456,6 +561,13 @@ function App() {
   // another, verse by verse (App.css).
   const stacked =
     readerWidth !== null && !fitsSideBySide(readerWidth, visibleColumns.length, fontScale);
+  // A new size, other texts or another width lay the text out anew: the
+  // reader stays on the verse they were reading.
+  useKeepPlace(
+    navRef,
+    `${readerWidth} ${fontScale} ${visibleColumns.map((column) => column.id).join()}`,
+    isDaily ? `daily ${dailyDate} ${chosenOption}` : `reader ${selectedGospel}`,
+  );
 
   // The Gospel's name at the head of the text, in the languages of the columns
   // shown: the translation's in red, then the Greek and the Latin under it.
