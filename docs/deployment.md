@@ -46,7 +46,7 @@ The Cloudflare Pages project stays connected to this repository, with the same b
 
 ## The files that shape the site
 
-- [.env](../.env) holds `VITE_SITE_URL`, the public address, which [index.html](../index.html) uses for the absolute URLs that link previews need (`og:url`, `og:image`, the canonical link), and `VITE_GOATCOUNTER_CODE`, the name of the site at GoatCounter, empty until the [analytics](#analytics) are turned on. It holds no secret.
+- [.env](../.env) holds `VITE_SITE_URL`, the public address, which [index.html](../index.html) uses for the absolute URLs that link previews need (`og:url`, `og:image`, the canonical link), and `VITE_GOATCOUNTER_CODE`, the name of the site at GoatCounter, `euangelia`, which turns the [analytics](#analytics) on. It holds no secret.
 - [vite.config.js](../vite.config.js) sets the date of the last revision, shown at the foot of the page, to the day of the last commit (`git log -1 --format=%cs`) when the site is built, or to the day of the build where git is not available. The page makes no request for it.
   It also adds to `index.html` a `preload` link for each face of EB Garamond that every page shows (Latin in roman, medium and italic; Greek), so the browser fetches them with the page and the text does not reflow when they arrive. A face missing from the list still loads, only later.
   And it writes the Content-Security-Policy into `index.html` and `404.html`, as a `<meta http-equiv>` tag right after the charset, because GitHub Pages cannot send headers of our own. The policy lets only the site's own files load; with a GoatCounter code, the policy of `index.html` also lets the page send its counts to `https://<code>.goatcounter.com` (see [Analytics](#analytics)). It is added only to the build: in development, Vite's scripts and styles are inline, and the policy would block them. A `<meta>` policy cannot carry `frame-ancestors`, so other sites can show the page in a frame.
@@ -69,7 +69,7 @@ GitHub Pages sets the headers itself, and they cannot be changed:
 
 ## Analytics
 
-Cloudflare Web Analytics went with Cloudflare Pages. In its place the site can count its views with [GoatCounter](https://www.goatcounter.com), which sets no cookies. It is ready but off: `VITE_GOATCOUNTER_CODE` in `.env` is empty, so the page loads no counter and its Content-Security-Policy is the one above.
+Cloudflare Web Analytics went with Cloudflare Pages. In its place the site counts its views with [GoatCounter](https://www.goatcounter.com), which sets no cookies, at `https://euangelia.goatcounter.com` since 2026-11-30: `VITE_GOATCOUNTER_CODE` in `.env` is `euangelia`. With the code empty, the page loads no counter and its Content-Security-Policy is the one above.
 
 With a code, [src/analytics.js](../src/analytics.js) loads `/count.js` and counts a view when the page opens and each time the reader moves to another chapter, Gospel or day. The path it sends is made from the address, without the verse or the date:
 
@@ -83,7 +83,7 @@ With a code, [src/analytics.js](../src/analytics.js) loads `/count.js` and count
 
 Choosing a verse in the same chapter, or going from one date to another, is not a new view. The page's title is not sent: the path stands for it. The page that sent the reader is sent with the first view only. `count.js` adds the width of the screen and the address's query string, which is empty unless a link carries one (`?utm_source=…`). GoatCounter also sees, as any server does, the browser and the network address, from which it shows the country. Nothing is counted in development (`npm run dev`), nor on the previews, nor anywhere but the address in `VITE_SITE_URL`. These paths are not addresses of the site: `/john/3` names the reader at John 3, not a page, and the pages for search engines (`/juan/3/`, `/en/john/3/`) run no script and are not counted.
 
-To turn the analytics on:
+To turn the analytics on, as was done on 2026-11-30:
 
 1. Create an account at [goatcounter.com](https://www.goatcounter.com/signup). The code chosen there names the site: `euangelia` gives `https://euangelia.goatcounter.com`.
 2. Set the code in [.env](../.env): `VITE_GOATCOUNTER_CODE=euangelia`. It may hold only lowercase letters, digits and hyphens; anything else stops the build.
@@ -107,7 +107,7 @@ The reader names its place after the `#` (`#john/3/16`), which search engines ig
 
 Each language has one translation in these pages; the KJV stays in the reader. The addresses are for good once published: a slug is never changed, and the Polish ones are in ASCII (`lukasz`, not `łukasz`). The addresses of each language (its prefix and its slugs) live in `PAGE_ADDRESSES` in [src/config.js](../src/config.js), shared with the reader; the rest of each language, its translation and its words, in `LOCALES` in [seo/pages.js](../seo/pages.js).
 
-Each page has its own title and description, a canonical link, `hreflang` links to the same page in every language (English is the `x-default`), links under the site's name to the other four, breadcrumbs in JSON-LD and the credits of its three texts. The Italian pages also credit the digital edition they quote, Parola Viva's (CC BY 4.0). They run no script: a link opens the reader at the same chapter (`/#john/3`). The other way, the foot of the reader links to the page of the Gospel being read, in the language of the interface ("Índice de capítulos" → `/juan/`), so the pages are reached from the site itself and not only from the sitemap. Verses have anchors: `/juan/3/#v16`.
+Each page has its own title and description, a canonical link, `hreflang` links to the same page in every language (English is the `x-default`), links under the site's name to the same page in all five languages, always in the same order, its own marked, breadcrumbs in JSON-LD and the credits of its three texts. The Italian pages also credit the digital edition they quote, Parola Viva's (CC BY 4.0). They run no script: a link opens the reader at the same chapter (`/#john/3`). The other way, the foot of the reader links to the page of the Gospel being read, in the language of the interface ("Índice de capítulos" → `/juan/`), so the pages are reached from the site itself and not only from the sitemap. Verses have anchors: `/juan/3/#v16`.
 
 The build also writes `dist/sitemap.xml`, with the reader and every page. The reader's date is the day of the last commit; the pages', the last commit that changed `public/data/`, `public/chapter.css` or `seo/`.
 

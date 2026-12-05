@@ -4,7 +4,7 @@
 
 Euangelia places historical translations alongside a critical edition of the Greek text and the Latin version the Western Church read for centuries. The parallel columns let readers compare the wording and see where translations differ. The site also offers the daily Gospel according to the Roman Rite and the commentary compiled by Thomas Aquinas.
 
-The editions and their terms of use are credited on the page and [below](#text-sources). The site is static, with no accounts or cookies. Views can be counted with [GoatCounter](https://www.goatcounter.com), which sets no cookies either: only the Gospel and chapter read, or the Gospel of the day, never the verse, the date or anything that identifies the reader. The reader's settings stay in their browser.
+The editions and their terms of use are credited on the page and [below](#text-sources). The site is static, with no accounts or cookies. Views are counted with [GoatCounter](https://www.goatcounter.com), which sets no cookies either: only the Gospel and chapter read, or the Gospel of the day, never the verse, the date or anything that identifies the reader. The reader's settings stay in their browser.
 
 ## What it offers
 
@@ -22,7 +22,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the release history.
 | [public/data/](public/data/) | The texts, the commentary and the Lectionary as JSON, built by the scripts |
 | [scripts/](scripts/) | Python scripts that download the sources, correct and align them verse by verse, and write `public/data/` |
 | [seo/](seo/) | The static page of each Gospel and chapter, in Spanish, English, French, Italian and Polish, its Markdown twin, the sitemap and `llms.txt`, written at build time for search engines, programs and AI agents |
-| [public/](public/) | Files served as they are: the icons, the image for link previews, `robots.txt` and the response headers |
+| [public/](public/) | Files served as they are: the icons, the image for link previews, `robots.txt`, the 404 page, the stylesheet of the static pages, GoatCounter's script, and the headers that Cloudflare Pages reads for the previews |
 | [docs/](docs/) | How the texts were prepared, how the Gospel of the day and the commentary work, and how the site is deployed |
 | [design/](design/) | The seal and the L.D.V.M emblem shown at the foot of the page |
 

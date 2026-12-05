@@ -396,7 +396,7 @@
 
   .segment-menu option::checkmark,
   .mobile-select option::checkmark {
-    color: var(--accent);
+    color: var(--rubric-dark);
   }
 }
 
