@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { CATENA_LANGUAGES, GOSPEL_IDS, VERNACULARS } from "./config.js";
+import { CATENA_LANGUAGES, GOSPEL_IDS, GOSPELS, VERNACULARS } from "./config.js";
 
 const DATA = new URL("../public/data/", import.meta.url);
 
@@ -110,6 +110,12 @@ test("every translation the reader offers has its file", () => {
     assert.ok(EDITIONS.includes(id), id);
   }
   assert.deepEqual(Object.keys(SIZES), GOSPEL_IDS);
+});
+
+test("each Gospel's example in the reference field is one of its verses", () => {
+  for (const { id, example } of GOSPELS) {
+    assert.ok(exists(id, ...example), `${id} ${example.join(":")}`);
+  }
 });
 
 test("each Gospel has its verses and chapters", () => {
