@@ -1,21 +1,11 @@
 :root {
   --text: #5d503f;
   --text-h: #241b13;
-  --bg: #efe3be;
-  --border: rgba(119, 90, 51, 0.22);
-  --code-bg: #f0e3c2;
-  --accent: #9d2d1e;
-  --accent-bg: rgba(157, 45, 30, 0.08);
-  --accent-border: rgba(157, 45, 30, 0.35);
-  --social-bg: rgba(244, 232, 201, 0.5);
-  --shadow:
-    rgba(88, 64, 32, 0.12) 0 10px 15px -3px, rgba(88, 64, 32, 0.08) 0 4px 6px -2px;
 
   /* EB Garamond is bundled (with polytonic Greek) so every platform renders the same. */
   --serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --sans: var(--serif);
   --heading: var(--serif);
-  --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/1.45 var(--sans);
   letter-spacing: 0.18px;
@@ -86,19 +76,4 @@ p {
 .noscript {
   padding: 2rem;
   text-align: center;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

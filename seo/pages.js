@@ -275,7 +275,7 @@ function head({ locale, site, title, description, path, alternates, structuredDa
     <meta name="description" content="${escapeHtml(description)}" />
     <meta name="theme-color" content="#f4ead0" />
     ${links.join("\n    ")}
-    <link rel="icon" type="image/svg+xml" href="/euangelia-ichtys-2.svg" />
+    <link rel="icon" type="image/svg+xml" href="/euangelia-ichthys.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     ${site.fonts.map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin />`).join("\n    ")}
     ${site.stylesheets.map((href) => `<link rel="stylesheet" href="${href}" />`).join("\n    ")}
