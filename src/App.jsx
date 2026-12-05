@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { version } from "../package.json";
 import "./App.css";
@@ -545,6 +545,27 @@ function App() {
     }
     marker.focus({ preventScroll: true });
   }
+
+  // Escape closes the commentary open, as its buttons do; but not from a
+  // window opened over the page (the guide), which Escape closes first.
+  const onEscape = useEffectEvent((event) => {
+    if (event.key !== "Escape" || event.defaultPrevented || event.target.closest?.("dialog")) {
+      return;
+    }
+    const row = shownRows.find((shown) => shown.index === openNote.index);
+    if (row) {
+      closeNote(row);
+    }
+  });
+  const noteIsOpen = openNote?.gospel === shownGospel;
+  useEffect(() => {
+    if (!noteIsOpen) {
+      return;
+    }
+    const listener = (event) => onEscape(event);
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, [noteIsOpen]);
 
   // "Mt 5, 14-16" in the interface language.
   function passageReference(start, end) {
