@@ -297,10 +297,12 @@ function head({ locale, site, title, description, path, alternates, structuredDa
 
 // The masthead and the nav shared by every page: the four Gospels, then,
 // on a Gospel's pages, its chapters. Under the site's name, the same page
-// in each other language, each named in its own.
-function masthead(otherLanguages) {
-  const links = otherLanguages.map(
-    ({ lang, name, path }) => `<a href="${path}" hreflang="${lang}" lang="${lang}">${name}</a>`,
+// in every language, each named in its own, always in the same order; the
+// page's own marked, as the chapter being read is in the nav.
+function masthead(languages) {
+  const links = languages.map(
+    ({ lang, name, path, current }) =>
+      `<a href="${path}" hreflang="${lang}" lang="${lang}"${current ? ' aria-current="page"' : ""}>${name}</a>`,
   );
   return `<header class="masthead">
         <p class="site-title"><a href="/">Euangelia</a></p>
@@ -463,11 +465,12 @@ function pager(locale, gospel, chapters, chapter) {
         </nav>`;
 }
 
-function otherLanguages(locale, pathOf) {
-  return LOCALES.filter((entry) => entry !== locale).map((other) => ({
-    lang: other.lang,
-    name: other.words.languageName,
-    path: pathOf(other),
+function languages(locale, pathOf) {
+  return LOCALES.map((entry) => ({
+    lang: entry.lang,
+    name: entry.words.languageName,
+    path: pathOf(entry),
+    current: entry === locale,
   }));
 }
 
@@ -503,7 +506,7 @@ export function gospelPage(locale, site, gospel, chapters, texts) {
       [full, path],
     ]),
   });
-  const body = `${masthead(otherLanguages(locale, pathOf))}
+  const body = `${masthead(languages(locale, pathOf))}
       ${nav(locale, gospel, chapters, null)}
       <main>
         ${gospelHeading(locale, gospel, null)}
@@ -542,7 +545,7 @@ export function chapterPage(locale, site, gospel, chapters, chapter, texts) {
       [`${short} ${chapter}`, path],
     ]),
   });
-  const body = `${masthead(otherLanguages(locale, pathOf))}
+  const body = `${masthead(languages(locale, pathOf))}
       ${nav(locale, gospel, chapters, chapter)}
       <main>
         ${gospelHeading(locale, gospel, chapter)}
