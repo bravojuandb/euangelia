@@ -1,10 +1,11 @@
 // Interface names of the Gospels live in i18n.js; these are the Greek and
-// Latin titles shown in the masthead.
+// Latin titles shown in the masthead. `example`: the verse the reference
+// field gives as an example in each Gospel, as [chapter, verse].
 export const GOSPELS = [
-  { id: "matthew", heading: "Κατὰ Ματθαῖον", subheading: "Secundum Matthaeum" },
-  { id: "mark", heading: "Κατὰ Μᾶρκον", subheading: "Secundum Marcum" },
-  { id: "luke", heading: "Κατὰ Λουκᾶν", subheading: "Secundum Lucam" },
-  { id: "john", heading: "Κατὰ Ἰωάννην", subheading: "Secundum Ioannem" },
+  { id: "matthew", heading: "Κατὰ Ματθαῖον", subheading: "Secundum Matthaeum", example: [16, 16] },
+  { id: "mark", heading: "Κατὰ Μᾶρκον", subheading: "Secundum Marcum", example: [10, 45] },
+  { id: "luke", heading: "Κατὰ Λουκᾶν", subheading: "Secundum Lucam", example: [1, 38] },
+  { id: "john", heading: "Κατὰ Ἰωάννην", subheading: "Secundum Ioannem", example: [6, 51] },
 ];
 
 export const GOSPEL_IDS = GOSPELS.map((gospel) => gospel.id);

@@ -302,7 +302,12 @@ function App() {
   const [fontScale, setFontScale] = useState(initial.fontScale);
   const [welcomed, setWelcomed] = useState(initial.welcomed);
   const [target, setTarget] = useState(initial.place?.verse ? initial.place : null);
-  const [reference, setReference] = useState("");
+  // What the reader is typing in the reference field; null when not typing,
+  // and the field shows the verse marked.
+  const [referenceDraft, setReferenceDraft] = useState(null);
+  // A click into the reference field: its mouseup must not undo the
+  // selection made on focus.
+  const keepSelectionRef = useRef(false);
   const [referenceError, setReferenceError] = useState("");
   // "reader": a whole Gospel; "daily": the Gospel of a day.
   const [view, setView] = useState(initial.view);
@@ -431,6 +436,7 @@ function App() {
         return;
       }
       setTarget(place.verse ? { chapter: place.chapter, verse: place.verse } : null);
+      setReferenceDraft(null);
       if (view === "daily") {
         // The reader is not on the page yet: scroll once it is.
         setView("reader");
@@ -449,7 +455,6 @@ function App() {
       }
       pendingPlaceRef.current = place.chapter ? place : null;
       setSelectedGospel(place.gospel);
-      setReference("");
       setReferenceError("");
     };
     window.addEventListener("hashchange", onHashChange);
@@ -717,11 +722,22 @@ function App() {
     !loadError &&
     (visibleColumns.length === 0 || (isDaily && (!reading || dailyRows.length === 0)));
 
+  // The reference field shows the verse marked, by a click or by a jump to
+  // it, so the reader sees where it is and can come back to it ("Go");
+  // empty, with its example, when no verse is. What the reader types stays
+  // until they go to it or mark another verse.
+  const reference =
+    referenceDraft ?? (target ? ui.fieldReference(target.chapter, target.verse) : "");
+  // A verse of the Gospel being read, as an example of what to type.
+  const referenceExample = ui.fieldReference(...currentGospel.example);
+
   function goTo(chapter, verse = null) {
     if (!scrollToPlace(chapter, verse)) {
       return false;
     }
     setTarget(verse ? { chapter, verse } : null);
+    setReferenceDraft(null);
+    setReferenceError("");
     writeLocation(selectedGospel, chapter, verse);
     return true;
   }
@@ -734,10 +750,8 @@ function App() {
     }
     const parsed = parseReference(text);
     if (!parsed) {
-      setReferenceError(ui.badReference);
-    } else if (goTo(parsed.chapter, parsed.verse)) {
-      setReferenceError("");
-    } else {
+      setReferenceError(ui.badReference(referenceExample));
+    } else if (!goTo(parsed.chapter, parsed.verse)) {
       setReferenceError(ui.notFound(gospelName.short, text));
     }
   }
@@ -749,7 +763,7 @@ function App() {
     setView("reader");
     setSelectedGospel(id);
     setTarget(null);
-    setReference("");
+    setReferenceDraft(null);
     setReferenceError("");
     pendingPlaceRef.current = null;
     writeLocation(id);
@@ -794,6 +808,8 @@ function App() {
     }
     const isTarget = target?.chapter === verse.chapter && target?.verse === verse.verse;
     setTarget(isTarget ? null : { chapter: verse.chapter, verse: verse.verse });
+    setReferenceDraft(null);
+    setReferenceError("");
     // The address of the day's Gospel names the day, not a verse.
     if (!isDaily) {
       writeLocation(selectedGospel, verse.chapter, isTarget ? null : verse.verse);
@@ -1161,7 +1177,7 @@ function App() {
 
             <form className="reference-form" role="search" onSubmit={handleReferenceSubmit}>
               <label className="visually-hidden" htmlFor="reference">
-                {ui.referenceLabel}
+                {ui.referenceLabel(referenceExample)}
               </label>
               <input
                 id="reference"
@@ -1169,13 +1185,26 @@ function App() {
                 type="text"
                 inputMode="decimal"
                 autoComplete="off"
-                placeholder={ui.referencePlaceholder}
+                placeholder={referenceExample}
                 value={reference}
                 aria-invalid={Boolean(referenceError)}
                 aria-describedby="reference-error"
                 onChange={(event) => {
-                  setReference(event.target.value);
+                  setReferenceDraft(event.target.value);
                   setReferenceError("");
+                }}
+                // The verse shown is selected on entering the field, by a
+                // click as by the keyboard, so what is typed replaces it;
+                // once in, a click places the caret as usual.
+                onFocus={(event) => event.target.setSelectionRange(0, event.target.value.length)}
+                onMouseDown={(event) => {
+                  keepSelectionRef.current = document.activeElement !== event.currentTarget;
+                }}
+                onMouseUp={(event) => {
+                  if (keepSelectionRef.current) {
+                    keepSelectionRef.current = false;
+                    event.preventDefault();
+                  }
                 }}
               />
               <button type="submit" className="reference-submit">
