@@ -28,8 +28,8 @@ const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
 // keeps the short addresses: /juan/3/; the others go under their code:
 // /en/john/3/, /fr/jean/3/, /it/giovanni/3/, /pl/jan/3/. An address, once
 // published, is for good: a slug is never changed. Each language has one
-// translation here: the English pages have the Douay-Rheims, and the KJV
-// stays in the reader.
+// translation here; if the reader offers a language more than one, the
+// others stay in the reader.
 export const LOCALES = [
   {
     lang: "es",

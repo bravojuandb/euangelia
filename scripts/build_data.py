@@ -3,10 +3,10 @@
 Usage: python3 scripts/build_data.py [--sources DIR] [--out DIR] [--check]
 
 Run scripts/fetch_sources.py first. Rows follow the Greek (modern) verse
-numbering, which the King James Version already uses; each other source is
-re-keyed to it with the operations listed per book, written in the source's
-own numbering (the Douay-Rheims and Martini follow the Vulgate's, like the
-Latin, and so does the Crampon in Mark):
+numbering; each other source is re-keyed to it with the operations listed
+per book, written in the source's own numbering (the Douay-Rheims and
+Martini follow the Vulgate's, like the Latin, and so does the Crampon in
+Mark):
 
   ("merge", c, a, b)      verses c:a..c:b form one verse c:a; later verses move up
   ("split", c, v, marks)  verse c:v is cut where marks[source] begins; later verses move down
@@ -15,7 +15,7 @@ Latin, and so does the Crampon in Mark):
 
 Each Gospel gets a folder with verses.json, the list of [chapter, verse] in
 reading order, and one file per text, named after it (greek.json, latin.json,
-torres-amat.json, wujek.json, crampon.json, martini.json, kjv.json,
+torres-amat.json, wujek.json, crampon.json, martini.json and
 douay-rheims.json): a list of strings in the same order, "" where a text
 lacks the verse. The reader downloads only the texts it shows.
 
@@ -48,7 +48,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BEATITUDES = ("swap", 5, 4, 5)
 
 # These editions print the two men in verse 35 and give the disciples'
-# question its own number. The reader follows the Greek and KJV numbering.
+# question its own number. The reader follows the Greek numbering.
 LUKE_FIELD_VERSES = [
     ("split", 17, 35, {
         "latin": "duo in agro",
@@ -684,7 +684,6 @@ TEXT_FIELDS = (
     "wujek",
     "crampon",
     "martini",
-    "kjv",
     "douay-rheims",
 )
 
@@ -793,7 +792,6 @@ def build(gospel, cfg, sources):
     italian = apply_fixes(italian, cfg["martini_fixes"], "martini")
     italian = apply_ops(italian, cfg["martini_ops"], "martini")
 
-    kjv = parse_usfm((sources / "kjv" / f"{gospel}.usfm").read_text(encoding="utf-8-sig"))
     douay = parse_usfm((sources / "dra" / f"{gospel}.usfm").read_text(encoding="utf-8-sig"))
     douay = apply_fixes(douay, cfg.get("douay_fixes", {}), "douay")
     douay = apply_ops(douay, cfg["douay_ops"], "douay")
@@ -804,7 +802,6 @@ def build(gospel, cfg, sources):
         ("polish", polish),
         ("french", french),
         ("italian", italian),
-        ("kjv", kjv),
         ("douay", douay),
     )
     for name, texts in named:
@@ -827,7 +824,6 @@ def build(gospel, cfg, sources):
             "wujek": polish[k],
             "crampon": french[k],
             "martini": italian[k],
-            "kjv": kjv[k],
             "douay-rheims": douay[k],
         })
 
@@ -852,7 +848,6 @@ def length_outliers(rows):
         ("wujek", "latin"),
         ("crampon", "greek"),
         ("martini", "latin"),
-        ("kjv", "greek"),
         ("douay-rheims", "latin"),
     )
     for a, b in pairs:

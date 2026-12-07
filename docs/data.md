@@ -7,7 +7,7 @@ How the texts in `public/data/` are laid out, how they are built from their sour
 The texts live in `public/data/<gospel>/`, one file per text, so the reader downloads only the columns it shows:
 
 - `verses.json`: the verses in reading order, as `[chapter, verse]` pairs: `[[1, 1], [1, 2], …]`
-- `greek.json`, `latin.json`, and one file per translation, named by its id in [src/config.js](../src/config.js) (`torres-amat.json`, `wujek.json`, `crampon.json`, `martini.json`, `kjv.json`, `douay-rheims.json`): one string per verse, in the same order; `""` where that text lacks the verse
+- `greek.json`, `latin.json`, and one file per translation, named by its id in [src/config.js](../src/config.js) (`torres-amat.json`, `wujek.json`, `crampon.json`, `martini.json`, `douay-rheims.json`): one string per verse, in the same order; `""` where that text lacks the verse
 - `catena.json`: the Catena Aurea on that Gospel (see [catena.md](catena.md)), downloaded only when the commentary is switched on
 - `catena.es.json`: the same in a Spanish version from Newman's English (see [catena.md](catena.md#the-spanish-version)), which the reader loads instead with the Spanish translation: the same excerpts in the same order, with the Fathers' names in Spanish
 - `public/data/lectionary.json`: the Gospel of each liturgical day, built from [scripts/lectionary.tsv](../scripts/lectionary.tsv) (see [gospel-of-the-day.md](gospel-of-the-day.md))
@@ -64,7 +64,7 @@ The Italian text is Parola Viva's digital edition of Martini, which follows the 
 
 ### English
 
-The English texts are the eBible.org USFM editions. Strong's numbers and paragraph signs (¶) are removed. Words that USFM marks as italic, as words of Jesus or as LORD are kept in plain text. The KJV was translated from the Greek Textus Receptus, so in places it has words the SBLGNT omits, such as Matthew 27:35 and Luke 9:55–56. The Douay-Rheims follows the Latin Vulgate. In Luke 17:35–36, `keft` in the digital source is corrected to `left`. [Douay-Rheims, Luke 17](https://drbo.org/chapter/49017.htm)
+The English text is the eBible.org USFM edition of the Douay-Rheims. Strong's numbers and paragraph signs (¶) are removed. The Douay-Rheims follows the Latin Vulgate. In Luke 17:35–36, `keft` in the digital source is corrected to `left`. [Douay-Rheims, Luke 17](https://drbo.org/chapter/49017.htm)
 
 ## The Imitation of Christ
 
@@ -76,9 +76,9 @@ On hover or focus the Latin gives way to a translation in the language of the in
 
 ## Verse numbering
 
-Rows follow the Greek verse numbering, which the KJV shares. The reader aligns the other editions where they group, number or order the text differently.
+Rows follow the Greek verse numbering. The reader aligns the other editions where they group, number or order the text differently.
 
-- Matthew 5:4–5 puts those who mourn before the meek in all columns, following the Greek and the KJV. The other six editions print these two beatitudes in the reverse order.
+- Matthew 5:4–5 puts those who mourn before the meek in all columns, following the Greek. The other six editions print these two beatitudes in the reverse order.
 - Matthew 17:14 is split into 17:14–15 (17:15–26 become 17:16–27).
 - Mark 4:40 is split into 4:40–41, and Mark 8:39 becomes 9:1 (9:1–49 become 9:2–50; the Polish text follows the Vulgate here too).
 - Luke 17:35–37 keeps the women at the mill in 17:35, the two men in the field in 17:36 and the question and answer together in 17:37. The six editions that join the two scenes and separate the question and answer are divided and joined accordingly.

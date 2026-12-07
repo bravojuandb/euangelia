@@ -18,7 +18,6 @@ export const GOSPEL_IDS = GOSPELS.map((gospel) => gospel.id);
 // translation of a language is the one a browser in that language starts with.
 export const VERNACULARS = [
   { id: "torres-amat", label: "Español", note: "Torres Amat, 1836", lang: "es" },
-  { id: "kjv", label: "English", edition: "KJV", note: "King James Version", lang: "en" },
   {
     id: "douay-rheims",
     label: "English",
@@ -43,13 +42,16 @@ export const VERNACULAR_LANGUAGES = VERNACULARS.reduce((languages, vernacular) =
 }, []);
 
 // For a browser in a language without a translation here.
-export const FALLBACK_VERNACULAR = "kjv";
+export const FALLBACK_VERNACULAR = "douay-rheims";
 
-// Translation ids used before a language could have more than one, as they
-// may still be stored in a reader's browser.
+// Translation ids no longer offered, as they may still be stored in a
+// reader's browser, and the translation each one now opens: the ids from
+// before a language could have more than one, and the King James Version,
+// withdrawn because the reader offers only Catholic translations.
 export const FORMER_VERNACULAR_IDS = {
   spanish: "torres-amat",
-  english: "kjv",
+  english: "douay-rheims",
+  kjv: "douay-rheims",
   polski: "wujek",
 };
 

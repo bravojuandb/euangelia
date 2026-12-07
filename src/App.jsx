@@ -1330,14 +1330,7 @@ function App() {
             <div>
               <dt>{ui.credits.english}</dt>
               <dd>
-                <ExternalLink href="https://ebible.org/find/details.php?id=eng-kjv">
-                  King James Version, 1769
-                </ExternalLink>
-                ,{" "}
-                <ExternalLink href="https://www.gov.uk/government/publications/copyright-notice-duration-of-copyright-term/copyright-notice-duration-of-copyright-term#king-james-bible">
-                  {ui.credits.kjvRights}
-                </ExternalLink>
-                ; <ExternalLink href="https://ebible.org/find/details.php?id=engDRA">Douay-Rheims, 1899</ExternalLink>,{" "}
+                <ExternalLink href="https://ebible.org/find/details.php?id=engDRA">Douay-Rheims, 1899</ExternalLink>,{" "}
                 {ui.credits.publicDomain}
               </dd>
             </div>

@@ -62,7 +62,7 @@ def parse_clementine(text):
     return verses
 
 
-# --- King James Version (1769 text), eBible.org USFM ------------------------
+# --- eBible.org USFM (the Douay-Rheims) -------------------------------------
 
 # \w word|strong="G1234"\w* : a word tagged with its Strong's number. Inside
 # another style the markers take a plus sign: \+w ... \+w*.
