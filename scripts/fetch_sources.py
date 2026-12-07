@@ -5,7 +5,7 @@ Usage: python3 scripts/fetch_sources.py [--dest DIR] [--only texts|fathers]
 
 Files are written to scripts/sources/ (not committed) as
 gr/<gospel>.txt, la/<gospel>.lat, es/<gospel>.json, pl/<gospel>.json,
-fr/<gospel>.json, it/<gospel>.json, kjv/<gospel>.usfm and dra/<gospel>.usfm;
+fr/<gospel>.json, it/<gospel>.json and dra/<gospel>.usfm;
 and, for the commentary of the Fathers, catena/<gospel>/<chapter>.html (the
 Catena Aurea, one file per chapter) and catena/matthew.txt (CCEL's text of
 the Catena on Matthew, which supplies the one chapter the others lack).
@@ -47,10 +47,8 @@ CLEMENTINE = (
     "d57e2cde0cceda0d073ea9efc1fee616bcfeb2c1/src/utf8/{}.lat"
 )
 
-# One USFM file per book: the King James Version in the standard text of
-# 1769, and the Douay-Rheims in the American edition of 1899 (Challoner's
-# revision).
-KJV_ZIP = "https://ebible.org/Scriptures/eng-kjv_usfm.zip"
+# One USFM file per book: the Douay-Rheims in the American edition of 1899
+# (Challoner's revision).
 DRA_ZIP = "https://ebible.org/Scriptures/engDRA_usfm.zip"
 
 # The Catena Aurea of Saint Thomas Aquinas in the English of the Oxford
@@ -73,7 +71,6 @@ MARTINI = "https://parolaviva.art/api/v1/bibbia/{}/{}.json"
 SOURCES = {
     "matthew": {
         "greek": "Matt",
-        "kjv": "70-MATeng-kjv.usfm",
         "dra": "70-MATengDRA.usfm",
         "latin": "Mt",
         "spanish": "La Sagrada Biblia (XIII)/Mateo",
@@ -83,7 +80,6 @@ SOURCES = {
     },
     "mark": {
         "greek": "Mark",
-        "kjv": "71-MRKeng-kjv.usfm",
         "dra": "71-MRKengDRA.usfm",
         "latin": "Mc",
         "spanish": "La Sagrada Biblia (XIII)/Marcos",
@@ -93,7 +89,6 @@ SOURCES = {
     },
     "luke": {
         "greek": "Luke",
-        "kjv": "72-LUKeng-kjv.usfm",
         "dra": "72-LUKengDRA.usfm",
         "latin": "Lc",
         "spanish": "La Sagrada Biblia (XIII)/Lucas",
@@ -103,7 +98,6 @@ SOURCES = {
     },
     "john": {
         "greek": "John",
-        "kjv": "73-JHNeng-kjv.usfm",
         "dra": "73-JHNengDRA.usfm",
         "latin": "Jo",
         "spanish": "La Sagrada Biblia (XIII)/Juan",
@@ -223,9 +217,8 @@ def main():
         print(f"sources written to {args.dest}")
         return
 
-    print("King James Version and Douay-Rheims (eBible.org)")
+    print("Douay-Rheims (eBible.org)")
     english = {
-        "kjv": zipfile.ZipFile(io.BytesIO(get(KJV_ZIP))),
         "dra": zipfile.ZipFile(io.BytesIO(get(DRA_ZIP))),
     }
 
