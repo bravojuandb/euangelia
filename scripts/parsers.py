@@ -8,6 +8,7 @@ transcription's verse anchors had to be corrected.
 import html
 import re
 import unicodedata
+from xml.etree import ElementTree
 
 NBSP = " "
 
@@ -158,6 +159,42 @@ def parse_martini(chapters):
                 raise ValueError(f"duplicate verse {key}")
             text = re.sub(r"\s+", " ", verse["t"]).strip()
             verses[key] = unicodedata.normalize("NFC", text)
+    return verses
+
+
+# --- Allioli-Arndt (1914), K-Bibel.de ---------------------------------------
+
+
+def _arndt_text(verse):
+    """The words of one German verse, without the footnote calls (<sup>) and
+    the cross-references, which come in <crossreferences> or, once, as a bare
+    italic link."""
+    parts = [verse.text or ""]
+    for child in verse:
+        dropped = child.tag in ("sup", "crossreferences") or (
+            child.tag == "i" and child.find("a") is not None
+        )
+        if not dropped:
+            parts.append("".join(child.itertext()))
+        parts.append(child.tail or "")
+    text = re.sub(r"\[\s*\]", "", "".join(parts))
+    return unicodedata.normalize("NFC", re.sub(r"\s+", " ", text).strip())
+
+
+def parse_arndt(xml_text):
+    """K-Bibel's chapter files of one book, joined under a <BOOK> root: each
+    <CHAPTER cnumber> holds a chapter introduction, the verses in Latin and
+    German (<VERS vnumber Language>) and the German notes. Only the German
+    verses are kept."""
+    verses = {}
+    for chapter in ElementTree.fromstring(xml_text).iter("CHAPTER"):
+        for verse in chapter.iter("VERS"):
+            if verse.get("Language") != "German":
+                continue
+            key = _key(int(chapter.get("cnumber")), int(verse.get("vnumber")))
+            if key in verses:
+                raise ValueError(f"duplicate verse {key}")
+            verses[key] = _arndt_text(verse)
     return verses
 
 
