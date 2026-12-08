@@ -5,7 +5,7 @@ Usage: python3 scripts/fetch_sources.py [--dest DIR] [--only texts|fathers]
 
 Files are written to scripts/sources/ (not committed) as
 gr/<gospel>.txt, la/<gospel>.lat, es/<gospel>.json, pl/<gospel>.json,
-fr/<gospel>.json, it/<gospel>.json and dra/<gospel>.usfm;
+fr/<gospel>.json, it/<gospel>.json, de/<gospel>.xml and dra/<gospel>.usfm;
 and, for the commentary of the Fathers, catena/<gospel>/<chapter>.html (the
 Catena Aurea, one file per chapter) and catena/matthew.txt (CCEL's text of
 the Catena on Matthew, which supplies the one chapter the others lack).
@@ -68,6 +68,10 @@ CATENA_MISSING = {("matthew", 15)}
 # Parola Viva's open data (https://parolaviva.art/opendata).
 MARTINI = "https://parolaviva.art/api/v1/bibbia/{}/{}.json"
 
+# The Allioli-Arndt translation (1914) as K-Bibel.de serves it to its reader:
+# one XML file per chapter, German verses beside the Latin, with notes.
+ARNDT = "https://k-bibel.de/BibleAppXmlData/Arndt_1914/{}{}.xml?ver=2.1.000"
+
 SOURCES = {
     "matthew": {
         "greek": "Matt",
@@ -77,6 +81,7 @@ SOURCES = {
         "polish": "Biblia Wujka (1923)/Ewangelia wg św. Mateusza (całość)",
         "french": "Bible Crampon 1923/Matthieu",
         "italian": ("mt", 28),
+        "german": ("Mt", 28),
     },
     "mark": {
         "greek": "Mark",
@@ -86,6 +91,7 @@ SOURCES = {
         "polish": "Biblia Wujka (1923)/Ewangelia wg św. Marka (całość)",
         "french": "Bible Crampon 1923/Marc",
         "italian": ("mc", 16),
+        "german": ("Mk", 16),
     },
     "luke": {
         "greek": "Luke",
@@ -95,6 +101,7 @@ SOURCES = {
         "polish": "Biblia Wujka (1923)/Ewangelia wg św. Łukasza (całość)",
         "french": "Bible Crampon 1923/Luc",
         "italian": ("lc", 24),
+        "german": ("Lk", 24),
     },
     "john": {
         "greek": "John",
@@ -104,6 +111,7 @@ SOURCES = {
         "polish": "Biblia Wujka (1923)/Ewangelia wg św. Jana (całość)",
         "french": "Bible Crampon 1923/Jean",
         "italian": ("gv", 21),
+        "german": ("Joh", 21),
     },
 }
 
@@ -165,6 +173,16 @@ def martini_book(book, chapters):
     return json.dumps(files, ensure_ascii=False).encode("utf-8")
 
 
+def arndt_book(book, chapters):
+    """K-Bibel's chapter files of one book, as one XML document."""
+    parts = [b"<BOOK>"]
+    for chapter in range(1, chapters + 1):
+        parts.append(get(ARNDT.format(book, chapter)).strip())
+        time.sleep(1)  # one small file a second
+    parts.append(b"</BOOK>")
+    return b"\n".join(parts) + b"\n"
+
+
 def catena_files(save):
     """The Catena Aurea, chapter by chapter, and CCEL's text of its Matthew."""
     for gospel, (book, chapters) in CATENA_BOOKS.items():
@@ -223,7 +241,7 @@ def main():
     }
 
     for gospel, source in SOURCES.items():
-        print(f"{gospel}: Greek, Latin, Spanish, Polish, French, Italian, English")
+        print(f"{gospel}: Greek, Latin, Spanish, Polish, French, Italian, German, English")
         for folder, archive in english.items():
             save(f"{folder}/{gospel}.usfm", archive.read(source[folder]))
         save(f"gr/{gospel}.txt", get(SBLGNT.format(source["greek"])))
@@ -233,6 +251,7 @@ def main():
             revision = None if args.latest else manifest["wikisource_revisions"][relative]
             save(relative, wikisource_page(language, source[edition], revision))
         save(f"it/{gospel}.json", martini_book(*source["italian"]))
+        save(f"de/{gospel}.xml", arndt_book(*source["german"]))
     print(f"sources written to {args.dest}")
 
 
