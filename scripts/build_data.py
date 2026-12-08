@@ -5,8 +5,8 @@ Usage: python3 scripts/build_data.py [--sources DIR] [--out DIR] [--check]
 Run scripts/fetch_sources.py first. Rows follow the Greek (modern) verse
 numbering; each other source is re-keyed to it with the operations listed
 per book, written in the source's own numbering (the Douay-Rheims and
-Martini follow the Vulgate's, like the Latin, and so does the Crampon in
-Mark):
+Martini follow the Vulgate's, like the Latin, and so do the Allioli-Arndt
+and, in Mark, the Crampon):
 
   ("merge", c, a, b)      verses c:a..c:b form one verse c:a; later verses move up
   ("split", c, v, marks)  verse c:v is cut where marks[source] begins; later verses move down
@@ -15,7 +15,7 @@ Mark):
 
 Each Gospel gets a folder with verses.json, the list of [chapter, verse] in
 reading order, and one file per text, named after it (greek.json, latin.json,
-torres-amat.json, wujek.json, crampon.json, martini.json and
+torres-amat.json, wujek.json, crampon.json, martini.json, arndt.json and
 douay-rheims.json): a list of strings in the same order, "" where a text
 lacks the verse. The reader downloads only the texts it shows.
 
@@ -34,6 +34,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from parsers import (  # noqa: E402
+    parse_arndt,
     parse_clementine,
     parse_crampon,
     parse_martini,
@@ -56,6 +57,7 @@ LUKE_FIELD_VERSES = [
         "polish": "Dwaj na polu",
         "crampon": "[de deux hommes",
         "martini": "due (saranno) in un campo",
+        "arndt": "Zwei werden auf dem Felde sein",
         "douay": "two men shall be in the field",
     }),
     ("merge", 17, 36, 37),
@@ -72,7 +74,11 @@ BOOKS = {
     "matthew": {
         "vulgate_ops": [
             BEATITUDES,
-            ("split", 17, 14, {"latin": "dicens : Domine", "spanish": "le dijo: Señor"}),
+            ("split", 17, 14, {
+                "latin": "dicens : Domine",
+                "spanish": "le dijo: Señor",
+                "arndt": "und sprach: Herr!",
+            }),
         ],
         "douay_ops": [BEATITUDES, ("split", 17, 14, {"douay": "saying: Lord"})],
         "martini_ops": [BEATITUDES, ("split", 17, 14, {"martini": "dicendo: Signore"})],
@@ -269,7 +275,11 @@ BOOKS = {
     },
     "mark": {
         "vulgate_ops": [
-            ("split", 4, 40, {"latin": "et timuerunt", "spanish": "Y quedaron sobrecogidos"}),
+            ("split", 4, 40, {
+                "latin": "et timuerunt",
+                "spanish": "Y quedaron sobrecogidos",
+                "arndt": "Sie aber fürchteten sich sehr",
+            }),
             ("to_next", 8),
         ],
         "douay_ops": [("split", 4, 40, {"douay": "And they feared exceedingly"}), ("to_next", 8)],
@@ -544,7 +554,11 @@ BOOKS = {
     "john": {
         "vulgate_ops": [
             ("merge", 6, 51, 52),
-            ("split", 11, 56, {"latin": "Dederant autem pontifices", "spanish": "Pero los pontífices"}),
+            ("split", 11, 56, {
+                "latin": "Dederant autem pontifices",
+                "spanish": "Pero los pontífices",
+                "arndt": "Es hatten aber die Hohenpriester",
+            }),
         ],
         # This edition already divides 11:56-57 as the Greek does.
         "douay_ops": [("merge", 6, 51, 52)],
@@ -684,6 +698,7 @@ TEXT_FIELDS = (
     "wujek",
     "crampon",
     "martini",
+    "arndt",
     "douay-rheims",
 )
 
@@ -792,6 +807,9 @@ def build(gospel, cfg, sources):
     italian = apply_fixes(italian, cfg["martini_fixes"], "martini")
     italian = apply_ops(italian, cfg["martini_ops"], "martini")
 
+    german = parse_arndt((sources / "de" / f"{gospel}.xml").read_text(encoding="utf-8"))
+    german = apply_ops(german, cfg["vulgate_ops"], "arndt")
+
     douay = parse_usfm((sources / "dra" / f"{gospel}.usfm").read_text(encoding="utf-8-sig"))
     douay = apply_fixes(douay, cfg.get("douay_fixes", {}), "douay")
     douay = apply_ops(douay, cfg["douay_ops"], "douay")
@@ -802,6 +820,7 @@ def build(gospel, cfg, sources):
         ("polish", polish),
         ("french", french),
         ("italian", italian),
+        ("german", german),
         ("douay", douay),
     )
     for name, texts in named:
@@ -824,6 +843,7 @@ def build(gospel, cfg, sources):
             "wujek": polish[k],
             "crampon": french[k],
             "martini": italian[k],
+            "arndt": german[k],
             "douay-rheims": douay[k],
         })
 
@@ -848,6 +868,7 @@ def length_outliers(rows):
         ("wujek", "latin"),
         ("crampon", "greek"),
         ("martini", "latin"),
+        ("arndt", "latin"),
         ("douay-rheims", "latin"),
     )
     for a, b in pairs:
