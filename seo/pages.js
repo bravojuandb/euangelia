@@ -2,7 +2,7 @@
 // after the "#", which search engines ignore, so on its own the whole site
 // is one page whose text arrives by script. At build time, these functions
 // write a static page for each Gospel and each of its chapters, in Spanish,
-// English, French, Italian and Polish, with the three texts already in the
+// German, English, French, Italian and Polish, with the three texts already in the
 // HTML, and the sitemap
 // that lists them. The pages run no script: they link to the reader, open at
 // the same chapter. They wear the reader's own stylesheet, so they look like
@@ -26,7 +26,7 @@ const CC_BY = "https://creativecommons.org/licenses/by/4.0/";
 // the reader also links to), and `vernacular` is the translation in its
 // first column (an id from config.js). Spanish, the site's first language,
 // keeps the short addresses: /juan/3/; the others go under their code:
-// /en/john/3/, /fr/jean/3/, /it/giovanni/3/, /pl/jan/3/. An address, once
+// /de/johannes/3/, /en/john/3/, /fr/jean/3/, /it/giovanni/3/, /pl/jan/3/. An address, once
 // published, is for good: a slug is never changed. Each language has one
 // translation here; if the reader offers a language more than one, the
 // others stay in the reader.
@@ -53,6 +53,32 @@ export const LOCALES = [
       next: "Capítulo siguiente",
       chapterIndex: "Capítulos",
       imageAlt: "El ichthys: las letras griegas ΙΧΘΥΣ dentro de un pez, en crema sobre rojo.",
+    },
+  },
+  {
+    lang: "de",
+    ogLocale: "de_DE",
+    ...PAGE_ADDRESSES.de,
+    vernacular: "arndt",
+    source: "https://k-bibel.de/ARN/Matth%C3%A4us1",
+    // The text is in the public domain; its digital edition is K-Bibel's.
+    digitalText: { name: "K-Bibel.de", source: "https://k-bibel.de" },
+    words: {
+      languageName: "Deutsch",
+      gospels: "Evangelien",
+      gospelTitle: (full) => `${full} auf Griechisch, Latein und Deutsch`,
+      chapterTitle: (short, chapter) => `${short} ${chapter} auf Griechisch, Latein und Deutsch`,
+      gospelDescription: (full, count) =>
+        `Alle ${count} Kapitel des ${full.replace(/^Evangelium/, "Evangeliums")}, Vers für Vers, auf Griechisch, Latein und Deutsch`,
+      chapterDescription: (short, chapter) =>
+        `${short} ${chapter}, Vers für Vers, auf Griechisch (SBLGNT), Latein (Vulgata) und Deutsch (Allioli-Arndt)`,
+      quote: (text) => `„${text}“`,
+      openReader: "In der Leseansicht öffnen",
+      readerNote: "mit dem Evangelium vom Tag und der Catena Aurea",
+      previous: "Vorheriges Kapitel",
+      next: "Nächstes Kapitel",
+      chapterIndex: "Kapitel",
+      imageAlt: "Das Ichthys: die griechischen Buchstaben ΙΧΘΥΣ in einem Fisch, cremefarben auf Rot.",
     },
   },
   {
@@ -345,14 +371,16 @@ function readerLink(locale, gospel, chapter) {
   return `<p class="open-reader"><a href="/#${place}">${locale.words.openReader}</a>, ${locale.words.readerNote}.</p>`;
 }
 
-// "; texto digital Parola Viva (Giovanni Novelli), CC BY 4.0", where the
-// digital edition of a translation in the public domain has a license.
+// "; texto digital Parola Viva (Giovanni Novelli), CC BY 4.0", where a
+// translation in the public domain is quoted from a digital edition, with
+// that edition's license if it states one.
 function digitalTextCredit(locale) {
   const digital = locale.digitalText;
   if (!digital) {
     return "";
   }
-  return `; ${UI[locale.lang].credits.digitalText} <a href="${digital.source}">${escapeHtml(digital.name)}</a>, <a href="${digital.licenseUrl}">${digital.license}</a>`;
+  const license = digital.license ? `, <a href="${digital.licenseUrl}">${digital.license}</a>` : "";
+  return `; ${UI[locale.lang].credits.digitalText} <a href="${digital.source}">${escapeHtml(digital.name)}</a>${license}`;
 }
 
 function footer(locale, vernacular) {
@@ -601,8 +629,10 @@ function markdownTexts(locale, texts) {
         source: locale.source,
         ...(locale.digitalText && {
           digitalText: locale.digitalText.name,
-          digitalTextLicense: locale.digitalText.license,
-          digitalTextLicenseUrl: locale.digitalText.licenseUrl,
+          ...(locale.digitalText.license && {
+            digitalTextLicense: locale.digitalText.license,
+            digitalTextLicenseUrl: locale.digitalText.licenseUrl,
+          }),
           digitalTextSource: locale.digitalText.source,
         }),
       },
@@ -767,7 +797,7 @@ export function llmsTxt(siteUrl, pages) {
 
 > The four Gospels, verse by verse, in the Greek of the SBL Greek New Testament, the Latin of the Clementine Vulgate and a historical translation in a modern language, with the Gospel of the day and the Catena Aurea.
 
-Each link below is a Markdown file with the texts of a Gospel or of one of its chapters side by side: a heading for each verse ("3:16"), under a heading for each chapter in a whole Gospel, then one line per text, headed by its language code (${[...LOCALES.map(({ lang }) => lang), LANG.greekText, LANG.latin].join(", ")}). Its front matter gives the address of its web page (\`url\`) and names each text with its source and license. The Greek is © 2010 Society of Biblical Literature and Logos Bible Software, under CC BY 4.0 (${CC_BY}): credit it where you quote it. The other texts are in the public domain; the Italian is quoted from the digital edition of Parola Viva (Giovanni Novelli), also under CC BY 4.0. The interactive reader, with more translations, is at ${siteUrl}/.
+Each link below is a Markdown file with the texts of a Gospel or of one of its chapters side by side: a heading for each verse ("3:16"), under a heading for each chapter in a whole Gospel, then one line per text, headed by its language code (${[...LOCALES.map(({ lang }) => lang), LANG.greekText, LANG.latin].join(", ")}). Its front matter gives the address of its web page (\`url\`) and names each text with its source and license. The Greek is © 2010 Society of Biblical Literature and Logos Bible Software, under CC BY 4.0 (${CC_BY}): credit it where you quote it. The other texts are in the public domain; the Italian is quoted from the digital edition of Parola Viva (Giovanni Novelli), also under CC BY 4.0, and the German from the digital text of K-Bibel.de. The interactive reader, with more translations, is at ${siteUrl}/.
 
 ${sections.join("\n\n")}
 `;

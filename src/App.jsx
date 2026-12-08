@@ -1328,6 +1328,14 @@ function App() {
               </dd>
             </div>
             <div>
+              <dt>{ui.credits.german}</dt>
+              <dd>
+                <ExternalLink href="https://k-bibel.de/ARN/Matth%C3%A4us1">Allioli-Arndt, 1914</ExternalLink>,{" "}
+                {ui.credits.publicDomain}; {ui.credits.digitalText}{" "}
+                <ExternalLink href="https://k-bibel.de">K-Bibel.de</ExternalLink>
+              </dd>
+            </div>
+            <div>
               <dt>{ui.credits.english}</dt>
               <dd>
                 <ExternalLink href="https://ebible.org/find/details.php?id=engDRA">Douay-Rheims, 1899</ExternalLink>,{" "}

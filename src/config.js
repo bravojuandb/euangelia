@@ -18,6 +18,7 @@ export const GOSPEL_IDS = GOSPELS.map((gospel) => gospel.id);
 // translation of a language is the one a browser in that language starts with.
 export const VERNACULARS = [
   { id: "torres-amat", label: "Español", note: "Torres Amat, 1836", lang: "es" },
+  { id: "arndt", label: "Deutsch", note: "Allioli-Arndt, 1914", lang: "de" },
   {
     id: "douay-rheims",
     label: "English",
@@ -66,6 +67,8 @@ export const PAGE_ADDRESSES = {
   it: { prefix: "/it", slugs: { matthew: "matteo", mark: "marco", luke: "luca", john: "giovanni" } },
   // In ASCII: /pl/lukasz/, not /pl/łukasz/.
   pl: { prefix: "/pl", slugs: { matthew: "mateusz", mark: "marek", luke: "lukasz", john: "jan" } },
+  // In ASCII too: /de/matthaeus/, not /de/matthäus/.
+  de: { prefix: "/de", slugs: { matthew: "matthaeus", mark: "markus", luke: "lukas", john: "johannes" } },
 };
 
 // The static page of a Gospel, with the list of its chapters: "/juan/".

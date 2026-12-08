@@ -24,6 +24,7 @@ const EDITIONS = [
   "wujek",
   "crampon",
   "martini",
+  "arndt",
   "douay-rheims",
 ];
 
