@@ -550,6 +550,8 @@ BOOKS = {
         },
         "polish_fixes": {"12:57": [("57 Przeczże", "Przeczże")]},
         "martini_fixes": {"10:13": [("Silone", "Sidone")]},
+        # The Vulgate and Allioli's edition of 1839 have Arphaxad.
+        "arndt_fixes": {"3:36": [("Arpharad", "Arphaxad")]},
     },
     "john": {
         "vulgate_ops": [
@@ -808,6 +810,7 @@ def build(gospel, cfg, sources):
     italian = apply_ops(italian, cfg["martini_ops"], "martini")
 
     german = parse_arndt((sources / "de" / f"{gospel}.xml").read_text(encoding="utf-8"))
+    german = apply_fixes(german, cfg.get("arndt_fixes", {}), "arndt")
     german = apply_ops(german, cfg["vulgate_ops"], "arndt")
 
     douay = parse_usfm((sources / "dra" / f"{gospel}.usfm").read_text(encoding="utf-8-sig"))
