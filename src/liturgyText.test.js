@@ -9,6 +9,7 @@ test("The date of the last revision in each interface language", () => {
   assert.equal(longDate("fr", date, "long"), "27 novembre 2026");
   assert.equal(longDate("it", date, "long"), "27 novembre 2026");
   assert.equal(longDate("pl", date, "long"), "27 listopada 2026");
+  assert.equal(longDate("de", date, "long"), "27. November 2026");
 });
 
 test("The first and last days of a year keep their day in any time zone", () => {
