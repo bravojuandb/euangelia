@@ -7,7 +7,7 @@ How the texts in `public/data/` are laid out, how they are built from their sour
 The texts live in `public/data/<gospel>/`, one file per text, so the reader downloads only the columns it shows:
 
 - `verses.json`: the verses in reading order, as `[chapter, verse]` pairs: `[[1, 1], [1, 2], …]`
-- `greek.json`, `latin.json`, and one file per translation, named by its id in [src/config.js](../src/config.js) (`torres-amat.json`, `wujek.json`, `crampon.json`, `martini.json`, `douay-rheims.json`): one string per verse, in the same order; `""` where that text lacks the verse
+- `greek.json`, `latin.json`, and one file per translation, named by its id in [src/config.js](../src/config.js) (`torres-amat.json`, `arndt.json`, `wujek.json`, `crampon.json`, `martini.json`, `douay-rheims.json`): one string per verse, in the same order; `""` where that text lacks the verse
 - `catena.json`: the Catena Aurea on that Gospel (see [catena.md](catena.md)), downloaded only when the commentary is switched on
 - `catena.es.json`: the same in a Spanish version from Newman's English (see [catena.md](catena.md#the-spanish-version)), which the reader loads instead with the Spanish translation: the same excerpts in the same order, with the Fathers' names in Spanish
 - `public/data/lectionary.json`: the Gospel of each liturgical day, built from [scripts/lectionary.tsv](../scripts/lectionary.tsv) (see [gospel-of-the-day.md](gospel-of-the-day.md))
@@ -30,7 +30,7 @@ python3 scripts/build_catena.py         # write public/data/<gospel>/catena.json
 
 `npm test` checks the files the scripts wrote, with [src/corpus.test.js](../src/corpus.test.js), and the deployment publishes nothing if it fails. Each Gospel has its `verses.json` and the eight texts, all valid JSON, each with one entry per verse; the Gospels have 1071, 678, 1151 and 879 verses in 28, 16, 24 and 21 chapters; no verse appears twice or out of order; no text has a U+FFFD replacement character or a control character; and the commentary and the Lectionary point only to verses that exist. Each version of the commentary has every excerpt of the English, with the same author, verses and work, and as many paragraphs. The test also lists the twelve verses that are empty: the eleven the SBLGNT omits and Matthew 14:12 in Torres Amat (see [Changes to each text](#changes-to-each-text)). A verse that becomes empty after a rebuild, or one of these that gains a text, makes it fail, and the list is changed by hand once the change is checked.
 
-The [source manifest](../scripts/sources.lock.json) records fingerprints for the inputs used to generate the published data. GitHub downloads use commit hashes and Wikisource downloads use revision IDs. eBible.org, Parola Viva and CCEL supply files at live URLs. If those files change or a transcluded Wikisource page changes, an archived copy of the matching inputs is needed for an exact rebuild. To review a source update, download the current editions to a separate directory with `python3 scripts/fetch_sources.py --latest --dest /path/to/review`.
+The [source manifest](../scripts/sources.lock.json) records fingerprints for the inputs used to generate the published data. GitHub downloads use commit hashes and Wikisource downloads use revision IDs. eBible.org, Parola Viva, K-Bibel.de and CCEL supply files at live URLs. If those files change or a transcluded Wikisource page changes, an archived copy of the matching inputs is needed for an exact rebuild. To review a source update, download the current editions to a separate directory with `python3 scripts/fetch_sources.py --latest --dest /path/to/review`.
 
 [scripts/build_data.py](../scripts/build_data.py) records the re-numbering and editorial corrections for each book. The builder checks that their source text matches the expected wording.
 
@@ -49,6 +49,10 @@ The Clementine Vulgate Project asks users to acknowledge the source and state th
 The Spanish column uses Torres Amat (1836) because the usual modern Catholic translations (Nácar-Colunga, Bover-Cantera, the Biblia de Jerusalén, the Biblia de Navarra) are still under copyright.
 
 The Spanish text is the Wikisource transcription of the 1836 edition, with its orthography (*á*, *Jesus*, *habia*). The words Torres Amat printed in italics as his own additions are kept as plain text. Where the transcription has no verse anchor or a mistyped one, verses are numbered in sequence. Transcription slips are corrected against the scans, including `deSpertaron` for `despertaron` in Matthew 8:25, `Joseph pu` for `Joseph pues` in Matthew 27:59 and `oira` for `otra` in Luke 17:35. A reading of the whole text corrected some 520 more: misread letters (`homo` for `horno` in Matthew 13:50, `risos` for `ricos` in Luke 6:24), words dropped or changed (*la Ley fue dada* in John 1:17, *te conjuro* in Mark 5:7) and accents as the printing has them (*él*, *mí*, *sí*, *está*, *díjoles*, *¿cómo?*, *¿quién?*, *lábios*, *salísteis*, *habian*). The one-letter words are always accented (*á*, *ó*, *é*), and so are *entónces*, *hé aquí* and *Israél*, as the printing does. Forms the 1836 printing itself uses, such as *immediatamente* or *no lo creis*, are kept. The dashes that close some paragraphs are dropped. The 1836 printing itself skips from Matthew 14:11 “...en una fuente,” to 14:13, so the rest of 14:11 and all of 14:12 are missing in Spanish. [1836 facsimile](https://es.wikisource.org/wiki/Archivo:La_Sagrada_Biblia_(XIII).djvu)
+
+### German
+
+The German text is K-Bibel.de's digital edition of Allioli's translation from the Vulgate as revised by Augustin Arndt (1914), one XML file per chapter, which follows the Vulgate numbering. Only the German verses are kept: the Latin beside them, the chapter introductions, the notes, the note calls and the cross-references are left out. One slip is corrected: `Arpharad` for *Arphaxad* in Luke 3:36, as the Vulgate and Allioli's edition of 1839 have it. A check of every word against a German word list and of the punctuation found nothing else to correct. *Schaaren* (Matthew 8:18) and *Specereien* (Mark 16:1), beside the usual *Scharen* and *Spezereien*, are kept: no facsimile of the 1914 printing was at hand to tell a slip from the printing's own spelling.
 
 ### Polish
 
@@ -70,7 +74,7 @@ The English text is the eBible.org USFM edition of the Douay-Rheims. Strong's nu
 
 Under the title the page shows one of 50 sentences of the *Imitation of Christ* (Thomas à Kempis, *De imitatione Christi*), in Latin, on Christ, the Gospel and Scripture, chosen at random on each visit. They live in [src/imitatio.json](../src/imitatio.json) with their book, chapter and section. The text is the Latin Wikisource transcription, books I–IV at revisions 193274, 193196, 193197 and 193198, with its spelling (*æ*, *Jesu*, *charitate*) and punctuation. Four transcription slips in the sentences quoted are corrected: `eloquenda` for `eloquentia` (I, 5, 1), `regare` for `regnare` (II, 1, 5), `regnis` for `regni` (II, 11, 1) and `Opertebat` for `Oportebat` (II, 12, 6).
 
-On hover or focus the Latin gives way to a translation in the language of the interface. These translations were made for this site from the Latin, since the historical ones are not all available in the public domain, and are kept beside each sentence (`es`, `en`, `fr`, `it`, `pl`).
+On hover or focus the Latin gives way to a translation in the language of the interface. These translations were made for this site from the Latin, since the historical ones are not all available in the public domain, and are kept beside each sentence (`es`, `en`, `fr`, `it`, `pl`, `de`).
 
 `python3 scripts/check_imitatio.py` downloads those revisions and checks that every sentence appears word for word in its section.
 
@@ -78,10 +82,10 @@ On hover or focus the Latin gives way to a translation in the language of the in
 
 Rows follow the Greek verse numbering. The reader aligns the other editions where they group, number or order the text differently.
 
-- Matthew 5:4–5 puts those who mourn before the meek in all columns, following the Greek. The other six editions print these two beatitudes in the reverse order.
+- Matthew 5:4–5 puts those who mourn before the meek in all columns, following the Greek. The other seven editions print these two beatitudes in the reverse order.
 - Matthew 17:14 is split into 17:14–15 (17:15–26 become 17:16–27).
 - Mark 4:40 is split into 4:40–41, and Mark 8:39 becomes 9:1 (9:1–49 become 9:2–50; the Polish text follows the Vulgate here too).
-- Luke 17:35–37 keeps the women at the mill in 17:35, the two men in the field in 17:36 and the question and answer together in 17:37. The six editions that join the two scenes and separate the question and answer are divided and joined accordingly.
+- Luke 17:35–37 keeps the women at the mill in 17:35, the two men in the field in 17:36 and the question and answer together in 17:37. The seven editions that join the two scenes and separate the question and answer are divided and joined accordingly.
 - John 6:51–52 form 6:51 (6:53–72 become 6:52–71), and John 11:56 is split into 11:56–57 (the Douay-Rheims already divides it there).
 
 In a few places the Vulgate ends a verse a few words earlier or later than the Greek (e.g. Luke 1:32–33, 9:42–44; Matthew 15:5–6, 16:2–3), so a phrase may sit in the neighbouring row.

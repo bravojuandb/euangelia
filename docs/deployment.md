@@ -101,13 +101,14 @@ The reader names its place after the `#` (`#john/3/16`), which search engines ig
 | `/juan/`, `/mateo/`, `/marcos/`, `/lucas/` | A Gospel's chapters, each with the opening of its first verse, in Spanish |
 | `/juan/3/` … | A chapter in three columns: Torres Amat, the SBLGNT Greek and the Clementine Vulgate |
 | `/en/john/`, `/en/john/3/` … | The same in English, with the Douay-Rheims |
+| `/de/johannes/`, `/de/johannes/3/` … | In German, with the Allioli-Arndt (`/de/matthaeus/`, `/de/markus/`, `/de/lukas/`) |
 | `/fr/jean/`, `/fr/jean/3/` … | In French, with the Crampon (`/fr/matthieu/`, `/fr/marc/`, `/fr/luc/`) |
 | `/it/giovanni/`, `/it/giovanni/3/` … | In Italian, with the Martini (`/it/matteo/`, `/it/marco/`, `/it/luca/`) |
 | `/pl/jan/`, `/pl/jan/3/` … | In Polish, with the Biblia Wujka (`/pl/mateusz/`, `/pl/marek/`, `/pl/lukasz/`) |
 
-Each language has one translation in these pages, its `vernacular` in `LOCALES`; if the reader offers a language more than one, the others stay in the reader. The addresses are for good once published: a slug is never changed, and the Polish ones are in ASCII (`lukasz`, not `łukasz`). The addresses of each language (its prefix and its slugs) live in `PAGE_ADDRESSES` in [src/config.js](../src/config.js), shared with the reader; the rest of each language, its translation and its words, in `LOCALES` in [seo/pages.js](../seo/pages.js).
+Each language has one translation in these pages, its `vernacular` in `LOCALES`; if the reader offers a language more than one, the others stay in the reader. The addresses are for good once published: a slug is never changed, and the German and Polish ones are in ASCII (`matthaeus`, not `matthäus`; `lukasz`, not `łukasz`). The addresses of each language (its prefix and its slugs) live in `PAGE_ADDRESSES` in [src/config.js](../src/config.js), shared with the reader; the rest of each language, its translation and its words, in `LOCALES` in [seo/pages.js](../seo/pages.js).
 
-Each page has its own title and description, a canonical link, `hreflang` links to the same page in every language (English is the `x-default`), links under the site's name to the same page in all five languages, always in the same order, its own marked, breadcrumbs in JSON-LD and the credits of its three texts. The Italian pages also credit the digital edition they quote, Parola Viva's (CC BY 4.0). They run no script: a link opens the reader at the same chapter (`/#john/3`). The other way, the foot of the reader links to the page of the Gospel being read, in the language of the interface ("Índice de capítulos" → `/juan/`), so the pages are reached from the site itself and not only from the sitemap. Verses have anchors: `/juan/3/#v16`.
+Each page has its own title and description, a canonical link, `hreflang` links to the same page in every language (English is the `x-default`), links under the site's name to the same page in all six languages, always in the same order, its own marked, breadcrumbs in JSON-LD and the credits of its three texts. The Italian and German pages also credit the digital edition they quote: Parola Viva's (CC BY 4.0) and K-Bibel.de's. They run no script: a link opens the reader at the same chapter (`/#john/3`). The other way, the foot of the reader links to the page of the Gospel being read, in the language of the interface ("Índice de capítulos" → `/juan/`), so the pages are reached from the site itself and not only from the sitemap. Verses have anchors: `/juan/3/#v16`.
 
 The build also writes `dist/sitemap.xml`, with the reader and every page. The reader's date is the day of the last commit; the pages', the last commit that changed `public/data/`, `public/chapter.css` or `seo/`.
 
@@ -126,7 +127,7 @@ Each verse is a heading (`## 3:16`), then one line per text, headed by its langu
 
 The HTML page names its twin with `<link rel="alternate" type="text/markdown">`. [`/llms.txt`](https://llmstxt.org) says what the site is and links to every Markdown file, grouped by language. The sitemap leaves both out: it lists only the pages.
 
-With five languages, `dist/` holds about 54 MB: 23 MB of pages, 18 MB of Markdown (half of it the twenty whole Gospels), 9.4 MB of texts for the reader and the built files. A visitor downloads only the page they open.
+With six languages, `dist/` holds about 66 MB: 28 MB of pages, 21 MB of Markdown (half of it the twenty-four whole Gospels), 4 MB of texts and 11.5 MB of commentary for the reader, and the built files. A visitor downloads only the page they open.
 
 GitHub Pages serves the Markdown as `text/markdown; charset=utf-8`.
 
