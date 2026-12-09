@@ -1277,6 +1277,19 @@
   justify-content: space-between;
 }
 
+.commentary-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75em;
+}
+
+.commentary-edition {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
 .commentary-title {
   font-size: 0.75rem;
   letter-spacing: 0.22em;
