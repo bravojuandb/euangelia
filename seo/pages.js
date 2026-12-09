@@ -368,7 +368,7 @@ function gospelHeading(locale, gospel, chapter) {
 
 function readerLink(locale, gospel, chapter) {
   const place = chapter ? `${gospel}/${chapter}` : gospel;
-  return `<p class="open-reader"><a href="/#${place}">${locale.words.openReader}</a>, ${locale.words.readerNote}.</p>`;
+  return `<p class="open-reader"><a href="/#${locale.lang}/${place}">${locale.words.openReader}</a>, ${locale.words.readerNote}.</p>`;
 }
 
 // "; texto digital Parola Viva (Giovanni Novelli), CC BY 4.0", where a
@@ -704,7 +704,7 @@ export function gospelMarkdown(locale, site, gospel, chapters, texts) {
       lang: locale.lang,
       chapters: chapters.size,
       url: `${site.url}${gospelPath(locale, gospel)}`,
-      reader: `${site.url}/#${gospel}`,
+      reader: `${site.url}/#${locale.lang}/${gospel}`,
     },
     columns,
     full,
@@ -723,7 +723,7 @@ export function chapterMarkdown(locale, site, gospel, chapters, chapter, texts) 
       chapter,
       lang: locale.lang,
       url: `${site.url}${chapterPath(locale, gospel, chapter)}`,
-      reader: `${site.url}/#${gospel}/${chapter}`,
+      reader: `${site.url}/#${locale.lang}/${gospel}/${chapter}`,
     },
     columns,
     `${short} ${chapter}`,

@@ -100,10 +100,24 @@ export function isDailyDate(date) {
   return date >= FIRST_DAILY_DATE && date <= LAST_DAILY_DATE && parseISODate(date) !== null;
 }
 
+// The languages a translation is offered in: "es", "de", "en" …
+const LANGUAGES = new Set(VERNACULARS.map((vernacular) => vernacular.lang));
+
 // The address names the place being read: "#john", "#john/3" or "#john/3/16";
-// or the day whose Gospel is read: "#today" or "#2026-11-24".
+// or the day whose Gospel is read: "#today" or "#2026-11-24". A language may
+// come first, "#de/john/3": the pages of each chapter open the reader so, in
+// their own language, whatever translation the reader last chose; it comes
+// back as `lang`.
 export function parseLocation(hash) {
-  const text = hash.replace(/^#/, "");
+  const [first, ...rest] = hash.replace(/^#/, "").split("/");
+  if (LANGUAGES.has(first) && rest.length) {
+    const place = parsePlace(rest.join("/"));
+    return place && { ...place, lang: first };
+  }
+  return parsePlace([first, ...rest].join("/"));
+}
+
+function parsePlace(text) {
   if (text === "today") {
     return { daily: true, date: null };
   }
@@ -131,6 +145,13 @@ export const LOCATION_CHANGE = "euangelia:locationchange";
 function replaceLocation(hash) {
   history.replaceState(null, "", hash);
   window.dispatchEvent(new Event(LOCATION_CHANGE));
+}
+
+// The translation to read in a language: the one chosen if it is in that
+// language, or else the language's first.
+export function vernacularInLanguage(lang, current) {
+  const chosen = VERNACULARS.find((vernacular) => vernacular.id === current);
+  return chosen?.lang === lang ? current : VERNACULARS.find((vernacular) => vernacular.lang === lang).id;
 }
 
 export function writeLocation(gospel, chapter = null, verse = null) {
