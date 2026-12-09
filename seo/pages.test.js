@@ -107,6 +107,7 @@ test("the German pages carry their own translation, and credit its digital text"
   assert.match(german, /<title>Johannes 3 auf Griechisch, Latein und Deutsch · Euangelia<\/title>/);
   assert.match(german, /Nikodemus/);
   assert.match(german, /og:locale" content="de_DE"/);
+  assert.match(german, /<a href="\/#de\/john\/3">In der Leseansicht öffnen<\/a>/);
   assert.match(german, /und Deutsch \(Allioli-Arndt\): „/);
   assert.match(german, /Allioli-Arndt, 1914<\/a>, gemeinfrei; digitaler Text <a href="https:\/\/k-bibel.de">K-Bibel.de<\/a><\/dd>/);
   assert.match(byPath.get("/de/johannes/"), /Alle 21 Kapitel des Evangeliums nach Johannes, /);
@@ -145,7 +146,7 @@ test("a chapter page carries its text, its address and its other language", () =
   assert.match(html, /Νικόδημος/);
   assert.match(html, /Nicodemus/);
   assert.match(html, /id="v16"/);
-  assert.match(html, /href="\/#john\/3"/);
+  assert.match(html, /href="\/#es\/john\/3"/);
   assert.match(html, /rel="prev" [^>]*>← Juan 2</);
   assert.match(html, /rel="next" [^>]*>Juan 4 →</);
   assert.doesNotMatch(html, /<script(?! type="application\/ld\+json")/);
@@ -186,7 +187,7 @@ test("a chapter's Markdown carries its texts, its address and its licenses", () 
   const markdown = markdownByPath.get("/juan/3.md");
   assert.match(markdown, /^---\ntitle: "Juan 3"\n/);
   assert.match(markdown, /\nurl: "https:\/\/euangelia.org\/juan\/3\/"\n/);
-  assert.match(markdown, /\nreader: "https:\/\/euangelia.org\/#john\/3"\n/);
+  assert.match(markdown, /\nreader: "https:\/\/euangelia.org\/#es\/john\/3"\n/);
   assert.match(markdown, /\n {2}- lang: "grc"\n {4}name: "SBL Greek New Testament"\n/);
   assert.match(markdown, /\n {4}license: "CC BY 4.0"\n/);
   assert.match(markdown, /\n---\n\n# Juan 3\n\n/);

@@ -36,6 +36,7 @@ import {
   parseLocation,
   saveReadingPlace,
   saveSettings,
+  vernacularInLanguage,
   writeDailyLocation,
   writeLocation,
 } from "./settings.js";
@@ -225,6 +226,17 @@ function useKeepPlace(navRef, layout, text) {
   }, [layout]);
 }
 
+// An address that names a language, "#de/john/3", has done its work once the
+// reader is in that language: it goes on as "#john/3", so that a reload or a
+// shared link follows the translation chosen afterwards.
+function dropLanguageFromAddress(place) {
+  if (place.daily) {
+    writeDailyLocation(place.date);
+  } else {
+    writeLocation(place.gospel, place.chapter, place.verse);
+  }
+}
+
 function initialState() {
   const settings = loadSettings();
   const place = parseLocation(window.location.hash);
@@ -232,6 +244,7 @@ function initialState() {
   const daily = place ? Boolean(place.daily) : settings.view === "daily";
   return {
     ...settings,
+    vernacular: place?.lang ? vernacularInLanguage(place.lang, settings.vernacular) : settings.vernacular,
     view: daily ? "daily" : "reader",
     date: place?.daily ? place.date : null,
     gospel: place?.gospel ?? settings.gospel,
@@ -417,6 +430,14 @@ function App() {
     };
   }, [isDaily, allTextsShown, selectedGospel]);
 
+  // The language of the opening address is already applied (initialState).
+  useEffect(() => {
+    const place = parseLocation(window.location.hash);
+    if (place?.lang) {
+      dropLanguageFromAddress(place);
+    }
+  }, []);
+
   // An address edited by hand, or back/forward between shared links, or a
   // link on the page ("Read it in context").
   useEffect(() => {
@@ -424,6 +445,10 @@ function App() {
       const place = parseLocation(window.location.hash);
       if (!place) {
         return;
+      }
+      if (place.lang) {
+        setSelectedVernacular((current) => vernacularInLanguage(place.lang, current));
+        dropLanguageFromAddress(place);
       }
       if (place.daily) {
         if (view !== "daily") {
