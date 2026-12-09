@@ -493,17 +493,17 @@ export const UI = {
     guideItems: [
       "Jede Zeile ist ein Vers. Links steht die deutsche Übersetzung, in der Mitte das Griechische, in dem die Evangelien geschrieben wurden, und rechts die lateinische Vulgata, die Übersetzung, die die Kirche jahrhundertelang gelesen hat.",
       "Sie müssen weder Griechisch noch Latein können. Lesen Sie auf Deutsch und werfen Sie einen Blick auf die anderen Spalten: Viele Namen erkennt man sofort, etwa Ἰησοῦς im Griechischen und Jesus im Lateinischen.",
-      "Mit den Schaltflächen „Spalten“ wählen Sie, welche Sprachen Sie sehen. Sie können auch nur das Deutsche stehen lassen.",
-      "Tippen oder klicken Sie auf einen Vers, um ihn in allen Spalten hervorzuheben. Die Adresse der Seite verweist dann auf diesen Vers: Kopieren Sie sie, um ihn zu teilen.",
+      "Unter „Spalten“ wählen Sie aus, welche Sprachfassungen angezeigt werden. Sie können auch nur das Deutsche stehen lassen.",
+      "Tippen oder klicken Sie auf einen Vers, um ihn in allen Spalten hervorzuheben. Die Adresse der Seite verweist dann auf diesen Vers: Kopieren Sie den Link, um den Vers zu teilen.",
       "Um an eine andere Stelle zu springen, wählen Sie ein Kapitel oder geben Sie eine Stelle wie 6,51 ein und drücken Sie „Los“.",
-      "„Heute“ folgt dem geltenden allgemeinen Römischen Kalender, mit der Erscheinung des Herrn am 6. Januar und Christi Himmelfahrt und Fronleichnam am Sonntag. Mit den Pfeilen und dem Datumsfeld können Sie andere Tage nach denselben Regeln aufrufen. Die Lesungen stammen aus den Ausgaben dieser Spalten und zeigen ganze Verse, auch wenn die Stellenangabe nur einen Teil nennt (5a, 12b).",
+      "„Heute“ folgt dem geltenden allgemeinen Römischen Kalender, mit der Erscheinung des Herrn am 6. Januar und Christi Himmelfahrt und Fronleichnam am Sonntag, wie in vielen Ländern; in Deutschland, Österreich und der Schweiz werden diese beiden Feste schon am Donnerstag davor gefeiert. Mit den Pfeilen und dem Datumsfeld können Sie andere Tage nach denselben Regeln aufrufen. Die Lesungen stammen aus den Ausgaben dieser Spalten und zeigen ganze Verse, auch wenn die Stellenangabe nur einen Teil nennt (5a, 12b).",
       "Im Griechischen kennzeichnen eckige Klammern [ ] Wörter von zweifelhafter Echtheit und doppelte Klammern ⟦ ⟧ später hinzugefügte Abschnitte wie Johannes 7,53–8,11.",
       "Manche Verse haben keinen griechischen Text: Sie fehlen in den ältesten Handschriften, deshalb lässt der kritische Text sie aus. Ältere Übersetzungen enthalten sie.",
-      "„Catena Aurea“ neben den Spalten markiert mit einem roten Sternchen die Verse, die die Kirchenväter auslegen: die Stellen, die der heilige Thomas von Aquin aus Chrysostomus, Augustinus, Hieronymus und anderen gesammelt und aneinandergereiht hat. Tippen Sie darauf, um sie zu lesen. Sie sind auf Englisch, in der Oxforder Übersetzung aus den 1840er-Jahren.",
+      "Ist „Catena Aurea“ neben den Spalten eingeschaltet, kennzeichnet ein rotes Sternchen die Verse, zu denen die Catena Aurea Kommentare enthält. Der heilige Thomas von Aquin stellte diese Auslegungen aus den Werken der Kirchenväter wie Chrysostomus, Augustinus und Hieronymus zusammen. Tippen oder klicken Sie auf das Sternchen, um die Kommentare in der englischen Übersetzung zu lesen (Oxford, 1841–1845).",
     ],
     about: {
       arndt:
-        "Die deutsche Übersetzung ist die von Joseph Franz von Allioli aus der lateinischen Vulgata, in der Bearbeitung von Augustin Arndt SJ (1914). Weil sie dem Lateinischen folgt, liest sie sich eng neben der Spalte der Vulgata, und sie bewahrt die Sprache ihrer Zeit (geheiliget, Kniee, siehe da). Der digitale Text ist der von K-Bibel.de.",
+        "Joseph Franz von Allioli übersetzte die Evangelien aus der lateinischen Vulgata ins Deutsche. Hier lesen Sie die von Augustin Arndt SJ bearbeitete Fassung von 1914. Die Übersetzung folgt dem lateinischen Text eng und lässt sich daher gut mit ihm vergleichen. Formen wie „geheiliget“ und „Kniee“ bewahren den Sprachgebrauch der Zeit. Die digitale Textfassung stammt von K-Bibel.de.",
     },
     catena: {
       title: "Kommentar der Kirchenväter",
@@ -531,7 +531,7 @@ export const UI = {
       and: "und",
       publicDomain: "gemeinfrei",
       greekNote: "ohne die textkritischen Zeichen",
-      latinNote: "ohne die Zeichen des Layouts",
+      latinNote: "ohne Layoutzeichen",
       commentary: "Kommentar",
       catenaSpanish: "spanische Fassung nach der englischen, übersetzt mit der Claude-API (Modell Claude Opus 5.5 von Anthropic), 2026",
       notices: "Lizenzen Dritter",
