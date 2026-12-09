@@ -23,7 +23,11 @@ export function CommentaryPanel({ lang, textLang, comments, reference, words, on
   return (
     <aside className="commentary" aria-label={words.open(passages[0].label)}>
       <header className="commentary-header">
-        <span className="commentary-title">Catena Aurea</span>
+        <div className="commentary-heading">
+          <span className="commentary-title">Catena Aurea</span>
+          {/* Excerpts in another language than the interface are in English. */}
+          {textLang !== lang && <span className="commentary-edition">{words.inEnglish}</span>}
+        </div>
         <button
           type="button"
           className="commentary-close"

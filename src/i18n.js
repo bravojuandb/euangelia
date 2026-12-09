@@ -68,6 +68,8 @@ export const UI = {
       back: "Cerrar y volver al versículo",
       note: "Catena Aurea de santo Tomás de Aquino, en versión española a partir de la traducción inglesa de la edición de Oxford (1841–1845), dirigida por John Henry Newman.",
       unattributed: "Sin atribuir",
+      // Beside the title when the excerpts are in English, not in this language.
+      inEnglish: "Traducción inglesa · Oxford, 1841–1845",
     },
     scroll: {
       top: "Ir al principio",
@@ -158,6 +160,7 @@ export const UI = {
       back: "Zamknij i wróć do wersetu",
       note: "Catena Aurea św. Tomasza z Akwinu w angielskim przekładzie wydania oksfordzkiego (1841–1845) pod redakcją Johna Henry’ego Newmana.",
       unattributed: "Bez autora",
+      inEnglish: "Przekład angielski · Oksford, 1841–1845",
     },
     scroll: {
       top: "Na początek",
@@ -246,6 +249,7 @@ export const UI = {
       back: "Close and return to the verse",
       note: "The Catena Aurea of Saint Thomas Aquinas, in the English of the Oxford edition (1841–1845), edited by John Henry Newman.",
       unattributed: "Unattributed",
+      inEnglish: "English translation · Oxford, 1841–1845",
     },
     scroll: {
       top: "Back to the top",
@@ -332,6 +336,7 @@ export const UI = {
       back: "Fermer et revenir au verset",
       note: "La Catena Aurea de saint Thomas d’Aquin, dans la traduction anglaise de l’édition d’Oxford (1841–1845), dirigée par John Henry Newman.",
       unattributed: "Sans attribution",
+      inEnglish: "Traduction anglaise · Oxford, 1841–1845",
     },
     scroll: {
       top: "Revenir en haut",
@@ -418,6 +423,7 @@ export const UI = {
       back: "Chiudi e torna al versetto",
       note: "La Catena Aurea di san Tommaso d’Aquino, nella traduzione inglese dell’edizione di Oxford (1841–1845), curata da John Henry Newman.",
       unattributed: "Senza attribuzione",
+      inEnglish: "Traduzione inglese · Oxford, 1841–1845",
     },
     scroll: {
       top: "Torna all’inizio",
@@ -506,6 +512,7 @@ export const UI = {
       back: "Schließen und zum Vers zurückkehren",
       note: "Die Catena Aurea des heiligen Thomas von Aquin in der englischen Übersetzung der Oxforder Ausgabe (1841–1845), herausgegeben von John Henry Newman.",
       unattributed: "Ohne Zuschreibung",
+      inEnglish: "Englische Übersetzung · Oxford, 1841–1845",
     },
     scroll: {
       top: "Nach oben",
