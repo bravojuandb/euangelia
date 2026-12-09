@@ -231,7 +231,8 @@ export function markdownPath(pagePath) {
 export function opening(text, room) {
   const words = text.trim().replace(/\s+/g, " ");
   if (words.length <= room) {
-    return words;
+    // A whole verse whose sentence goes on in the next one ends in "…" too.
+    return /[,;:·]$/.test(words) ? `${words.replace(/[\s,;:·]+$/, "")}…` : words;
   }
   const cut = words.slice(0, room + 1);
   const end = cut.lastIndexOf(" ");

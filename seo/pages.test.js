@@ -168,6 +168,8 @@ test("the opening of a text is cut at a word", () => {
   assert.equal(opening("En el principio era ya el Verbo", 100), "En el principio era ya el Verbo");
   assert.equal(opening("En el principio era ya el Verbo", 19), "En el principio era…");
   assert.equal(opening("Dixit autem: ecce", 13), "Dixit autem…");
+  assert.equal(opening("In jenen Tagen aber kam Johannes der Täufer,", 100), "In jenen Tagen aber kam Johannes der Täufer…");
+  assert.equal(opening("Y dijo:", 100), "Y dijo…");
   assert.equal(describe("Juan 1", "En el principio", (text) => `«${text}»`), "Juan 1: «En el principio»");
 });
 
