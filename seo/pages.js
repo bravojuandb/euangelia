@@ -74,7 +74,7 @@ export const LOCALES = [
         `${short} ${chapter}, Vers für Vers, auf Griechisch (SBLGNT), Latein (Vulgata) und Deutsch (Allioli-Arndt)`,
       quote: (text) => `„${text}“`,
       openReader: "In der Leseansicht öffnen",
-      readerNote: "mit dem Evangelium vom Tag und der Catena Aurea",
+      readerNote: "mit dem Tagesevangelium und der Catena Aurea",
       previous: "Vorheriges Kapitel",
       next: "Nächstes Kapitel",
       chapterIndex: "Kapitel",

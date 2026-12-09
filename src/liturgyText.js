@@ -663,7 +663,7 @@ export const LITURGY = {
   },
   de: {
     today: "Heute",
-    title: "Evangelium vom Tag",
+    title: "Tagesevangelium",
     previous: "Vorheriger Tag",
     next: "Nächster Tag",
     date: "Datum",
