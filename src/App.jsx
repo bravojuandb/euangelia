@@ -237,6 +237,14 @@ function dropLanguageFromAddress(place) {
   }
 }
 
+// The columns shown, with the translation's among them: choosing a
+// translation, or opening the reader in a language, shows it.
+function withVernacular(columns) {
+  return columns.includes("vernacular")
+    ? columns
+    : COLUMN_IDS.filter((id) => id === "vernacular" || columns.includes(id));
+}
+
 function initialState() {
   const settings = loadSettings();
   const place = parseLocation(window.location.hash);
@@ -245,6 +253,7 @@ function initialState() {
   return {
     ...settings,
     vernacular: place?.lang ? vernacularInLanguage(place.lang, settings.vernacular) : settings.vernacular,
+    columns: place?.lang ? withVernacular(settings.columns) : settings.columns,
     view: daily ? "daily" : "reader",
     date: place?.daily ? place.date : null,
     gospel: place?.gospel ?? settings.gospel,
@@ -448,6 +457,7 @@ function App() {
       }
       if (place.lang) {
         setSelectedVernacular((current) => vernacularInLanguage(place.lang, current));
+        setColumns(withVernacular);
         dropLanguageFromAddress(place);
       }
       if (place.daily) {
@@ -797,6 +807,7 @@ function App() {
 
   function selectVernacular(id) {
     setSelectedVernacular(id);
+    setColumns(withVernacular);
     setReferenceError("");
   }
 
