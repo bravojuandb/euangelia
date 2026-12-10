@@ -139,15 +139,15 @@ export const UI = {
     settings: "Ustawienia",
     guideTitle: "Jak czytać tę stronę",
     guideItems: [
-      "Każdy rząd to jeden werset. Po lewej jest przekład polski, pośrodku grecki tekst, w którym spisano Ewangelie, a po prawej łacińska Wulgata, przekład czytany w Kościele przez wieki.",
+      "Każdy rząd to jeden werset. Po lewej jest przekład polski, pośrodku grecki oryginał Ewangelii, a po prawej łacińska Wulgata, przekład czytany w Kościele przez wieki.",
       "Nie trzeba znać greki ani łaciny. Czytaj po polsku i zerkaj na pozostałe kolumny: wiele imion łatwo rozpoznać, np. Ἰησοῦς i Jesus to „Jezus”.",
-      "Przyciskami „Kolumny” wybierasz, które języki widać. Możesz zostawić sam polski.",
-      "Dotknij lub kliknij werset, aby podświetlić go we wszystkich kolumnach. Adres strony wskazuje wtedy ten werset: skopiuj go, aby go komuś wysłać.",
-      "Aby przejść w inne miejsce, wybierz rozdział albo wpisz np. 6,51 i naciśnij „Przejdź”.",
+      "W sekcji „Kolumny” wybierz języki, które mają być widoczne. Możesz zostawić tylko polski.",
+      "Dotknij wersetu albo go kliknij, a zostanie podświetlony we wszystkich kolumnach. Adres strony prowadzi wtedy do tego wersetu: skopiuj link, aby go udostępnić.",
+      "Aby przeczytać inny fragment, wybierz rozdział albo wpisz odnośnik, np. 6,51, i naciśnij „Przejdź”.",
       "„Dziś” stosuje obecny ogólny kalendarz rzymski, z Objawieniem Pańskim 6 stycznia oraz Wniebowstąpieniem i Bożym Ciałem w niedzielę. Strzałki i pole daty pozwalają wybrać inne dni według tych samych zasad. Czytania pochodzą z wydań widocznych w kolumnach i obejmują całe wersety, także gdy odnośnik wskazuje tylko część wersetu (5a, 12b).",
       "W tekście greckim nawiasy [ ] oznaczają słowa o wątpliwej autentyczności, a podwójne ⟦ ⟧ – fragmenty dodane później, np. J 7,53–8,11.",
       "Niektóre wersety nie mają tekstu greckiego: brak ich w najstarszych rękopisach, więc wydanie krytyczne je pomija. Dawne przekłady je zawierają.",
-      "„Catena Aurea” obok kolumn oznacza czerwoną gwiazdką wersety komentowane przez Ojców: fragmenty, które św. Tomasz z Akwinu zebrał z Chryzostoma, Augustyna, Hieronima i innych, w kolejności, w jakiej je połączył. Dotknij jej, aby je przeczytać. Są po angielsku, w oksfordzkim przekładzie z XIX wieku.",
+      "Gdy włączysz „Catena Aurea” obok kolumn, czerwona gwiazdka oznaczy wersety opatrzone komentarzem. W tym łańcuchu komentarzy św. Tomasz z Akwinu zebrał fragmenty pism Ojców Kościoła, takich jak św. Jan Chryzostom, św. Augustyn i św. Hieronim, oraz innych dawnych autorów. Dotknij gwiazdki albo ją kliknij, aby przeczytać komentarz w angielskim przekładzie wydanym w Oksfordzie w latach 1841–1845.",
     ],
     about: {
       wujek:
