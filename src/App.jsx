@@ -1341,7 +1341,8 @@ function App() {
               <dd>
                 <ExternalLink href="https://github.com/Faithlife/SBLGNT">SBL Greek New Testament</ExternalLink>, ©
                 2010 Society of Biblical Literature {ui.credits.and} Logos Bible Software,{" "}
-                <ExternalLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>;{" "}
+                <ExternalLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>
+                {ui.credits.semicolon}
                 {ui.credits.greekNote}
               </dd>
             </div>
@@ -1351,7 +1352,9 @@ function App() {
                 <ExternalLink href="https://github.com/BibleGet-I-O/Clementine-Vulgate">
                   Clementine Vulgate Project
                 </ExternalLink>
-                , {ui.credits.publicDomain}; {ui.credits.latinNote}
+                , {ui.credits.publicDomain}
+                {ui.credits.semicolon}
+                {ui.credits.latinNote}
               </dd>
             </div>
             <div>
@@ -1367,7 +1370,9 @@ function App() {
               <dt>{ui.credits.german}</dt>
               <dd>
                 <ExternalLink href="https://k-bibel.de/ARN/Matth%C3%A4us1">Allioli-Arndt, 1914</ExternalLink>,{" "}
-                {ui.credits.publicDomain}; {ui.credits.digitalText}{" "}
+                {ui.credits.publicDomain}
+                {ui.credits.semicolon}
+                {ui.credits.digitalText}{" "}
                 <ExternalLink href="https://k-bibel.de">K-Bibel.de</ExternalLink>
               </dd>
             </div>
@@ -1389,7 +1394,9 @@ function App() {
               <dt>{ui.credits.italian}</dt>
               <dd>
                 <ExternalLink href="https://parolaviva.art/bibbia">Bibbia Martini, 1769–1781</ExternalLink>,{" "}
-                {ui.credits.publicDomain}; {ui.credits.digitalText}{" "}
+                {ui.credits.publicDomain}
+                {ui.credits.semicolon}
+                {ui.credits.digitalText}{" "}
                 <ExternalLink href="https://parolaviva.art/opendata">Parola Viva</ExternalLink> (Giovanni Novelli),{" "}
                 <ExternalLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>
               </dd>
@@ -1407,8 +1414,11 @@ function App() {
                 <ExternalLink href="https://github.com/HistoricalChristianFaith/Writings-Database">
                   Catena Aurea, Oxford 1841–1845
                 </ExternalLink>
-                , {ui.credits.publicDomain}; {ui.credits.digitalText} HistoricalChristianFaith {ui.credits.and}{" "}
-                <ExternalLink href="https://ccel.org/ccel/aquinas/catena1">CCEL</ExternalLink>;{" "}
+                , {ui.credits.publicDomain}
+                {ui.credits.semicolon}
+                {ui.credits.digitalText} HistoricalChristianFaith {ui.credits.and}{" "}
+                <ExternalLink href="https://ccel.org/ccel/aquinas/catena1">CCEL</ExternalLink>
+                {ui.credits.semicolon}
                 {/* The only place that says how the Spanish version was made. */}
                 {ui.credits.catenaSpanish}
               </dd>
