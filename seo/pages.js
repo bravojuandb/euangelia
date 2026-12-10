@@ -381,7 +381,8 @@ function digitalTextCredit(locale) {
     return "";
   }
   const license = digital.license ? `, <a href="${digital.licenseUrl}">${digital.license}</a>` : "";
-  return `; ${UI[locale.lang].credits.digitalText} <a href="${digital.source}">${escapeHtml(digital.name)}</a>${license}`;
+  const { credits } = UI[locale.lang];
+  return `${credits.semicolon}${credits.digitalText} <a href="${digital.source}">${escapeHtml(digital.name)}</a>${license}`;
 }
 
 function footer(locale, vernacular) {
@@ -390,11 +391,11 @@ function footer(locale, vernacular) {
         <dl class="sources">
           <div>
             <dt>${credits.greek}</dt>
-            <dd><a href="${SBLGNT}">SBL Greek New Testament</a>, © 2010 Society of Biblical Literature ${credits.and} Logos Bible Software, <a href="${CC_BY}">CC BY 4.0</a>; ${credits.greekNote}</dd>
+            <dd><a href="${SBLGNT}">SBL Greek New Testament</a>, © 2010 Society of Biblical Literature ${credits.and} Logos Bible Software, <a href="${CC_BY}">CC BY 4.0</a>${credits.semicolon}${credits.greekNote}</dd>
           </div>
           <div>
             <dt>${credits.latin}</dt>
-            <dd><a href="${VULGATE}">Clementine Vulgate Project</a>, ${credits.publicDomain}; ${credits.latinNote}</dd>
+            <dd><a href="${VULGATE}">Clementine Vulgate Project</a>, ${credits.publicDomain}${credits.semicolon}${credits.latinNote}</dd>
           </div>
           <div>
             <dt>${UI[locale.lang].columns.vernacular.label}</dt>
