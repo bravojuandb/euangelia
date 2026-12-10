@@ -11,6 +11,8 @@ and, in Mark, the Crampon):
   ("merge", c, a, b)      verses c:a..c:b form one verse c:a; later verses move up
   ("split", c, v, marks)  verse c:v is cut where marks[source] begins; later verses move down
   ("swap", c, a, b)       the texts of verses c:a and c:b trade places
+  ("border", c, v, marks) verse c:v+1 begins where marks[source] begins, which
+                          may be in c:v or in c:v+1; no verse moves
   ("to_next", c)          the last verse of chapter c becomes (c+1):1
 
 Each Gospel gets a folder with verses.json, the list of [chapter, verse] in
@@ -83,11 +85,16 @@ BOOKS = {
         "douay_ops": [BEATITUDES, ("split", 17, 14, {"douay": "saying: Lord"})],
         "martini_ops": [BEATITUDES, ("split", 17, 14, {"martini": "dicendo: Signore"})],
         # This edition joins 17:14-15 as the Vulgate does, and divides 17:27 in two.
+        # Its verse numbers stand in the margin, one to a line, and the
+        # transcription opens 11:8 a sentence early.
         "crampon_ops": [
             BEATITUDES,
+            ("border", 11, 7, {"crampon": "Qu’êtes-vous donc allés voir"}),
             ("split", 17, 14, {"crampon": "il lui dit : « Seigneur"}),
             ("merge", 17, 26, 27),
         ],
+        # A guillemet that closes a quotation, turned the wrong way.
+        "crampon_fixes": {"21:25": [("des hommes ? « Mais", "des hommes ? » Mais")]},
         "polish_ops": [BEATITUDES],
         # The 1836 printing skips from 14:11 "...en una fuente," to 14:13.
         "spanish_missing": ["14:12"],
@@ -285,6 +292,11 @@ BOOKS = {
         "douay_ops": [("split", 4, 40, {"douay": "And they feared exceedingly"}), ("to_next", 8)],
         "martini_ops": [("split", 4, 40, {"martini": "Ed essi furono ripieni"}), ("to_next", 8)],
         "crampon_ops": [("split", 4, 40, {"crampon": "Et ils furent saisis"}), ("to_next", 8)],
+        # Guillemets that close a quotation, turned the wrong way.
+        "crampon_fixes": {
+            "12:37": [("son fils ? « Et", "son fils ? » Et")],
+            "14:45": [("Maître ! « et", "Maître ! » et")],
+        },
         "polish_ops": [("to_next", 8)],
         "spanish_missing": [],
         "spanish_fixes": {
@@ -569,7 +581,19 @@ BOOKS = {
         ],
         # This edition already divides 11:56-57 as the Greek does.
         "douay_ops": [("merge", 6, 51, 52)],
-        "crampon_ops": [],
+        # The transcription opens 5:40 a clause early, and leaves the first
+        # sentence of 19:17, after a section heading, in 19:16.
+        "crampon_ops": [
+            ("border", 5, 39, {"crampon": "et vous ne voulez pas venir"}),
+            ("border", 19, 16, {"crampon": "Et ils prirent Jésus"}),
+        ],
+        # Guillemets that close a quotation, turned the wrong way.
+        "crampon_fixes": {
+            "4:50": [("plein de vie. « Cet", "plein de vie. » Cet")],
+            "6:64": [("croient point. « Car", "croient point. » Car")],
+            "10:42": [("vrai. « Et", "vrai. » Et")],
+            "12:36": [("de lumière. « Jésus", "de lumière. » Jésus")],
+        },
         "polish_ops": [],
         "spanish_missing": [],
         "spanish_fixes": {
@@ -768,6 +792,14 @@ def apply_ops(texts, ops, source):
                 texts[key(c, w + 1)] = texts.pop(key(c, w))
             i = text.find(mark)
             texts[key(c, v)], texts[key(c, v + 1)] = text[:i].strip(), text[i:].strip()
+        elif op[0] == "border":
+            _, c, v, marks = op
+            first, second = key(c, v), key(c, v + 1)
+            text, mark = f"{texts[first]} {texts[second]}", marks[source]
+            if text.count(mark) != 1 or text.startswith(mark) or texts[second].startswith(mark):
+                raise SystemExit(f"{source}: border mark {mark!r} not found once in {c}:{v}-{v + 1}")
+            i = text.find(mark)
+            texts[first], texts[second] = text[:i].strip(), text[i:].strip()
         elif op[0] == "swap":
             _, c, a, b = op
             first, second = key(c, a), key(c, b)
@@ -816,6 +848,7 @@ def build(gospel, cfg, sources):
     polish = apply_ops(polish, cfg["polish_ops"], "polish")
 
     french = parse_crampon(wikisource_html(sources / "fr" / f"{gospel}.json"))
+    french = apply_fixes(french, cfg.get("crampon_fixes", {}), "crampon")
     french = apply_ops(french, cfg["crampon_ops"], "crampon")
 
     italian = parse_martini(json.loads((sources / "it" / f"{gospel}.json").read_text(encoding="utf-8")))

@@ -60,7 +60,7 @@ The Polish text is kept as transcribed on Wikisource, including the 1923 orthogr
 
 ### French
 
-The French text is the Wikisource transcription of the 1923 Crampon, with its notes and section headings left out. Like the Vulgate, it joins Matthew 17:14–15 and Mark 4:40–41, divides Matthew 17:27 in two and numbers Mark 9:1 as 8:39. Those verses follow the reader's common numbering.
+The French text is the Wikisource transcription of the 1923 Crampon, with its notes and section headings left out. Like the Vulgate, it joins Matthew 17:14–15 and Mark 4:40–41, divides Matthew 17:27 in two and numbers Mark 9:1 as 8:39. Those verses follow the reader's common numbering. Elsewhere its verses keep their own bounds, even where they follow the Vulgate's rather than the Greek's (John 7:20, 10:42, 16:5), and where a section heading falls inside a verse, the text after it stays in that verse (Mark 6:6, John 5:18, 19:17). The 1923 printing sets the verse numbers in the margin, one to a line, and the transcription opens two verses early: Matthew 11:8 begins at *Qu’êtes-vous donc allés voir* and John 5:40 at *et vous ne voulez pas venir*, as the printing has them. Seven guillemets that close a quotation and that the transcription turns the wrong way are corrected (Matthew 21:25; Mark 12:37, 14:45; John 4:50, 6:64, 10:42, 12:36). [Crampon facsimile](https://commons.wikimedia.org/wiki/File:La_Sainte_Bible,_trad_Crampon,_%C3%A9dition_1923.djvu)
 
 ### Italian
 

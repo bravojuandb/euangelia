@@ -104,7 +104,9 @@ def parse_crampon(page_html):
 
     Each verse opens with <span id="C-V"> holding its number. The text runs
     to the next verse, or to a chapter number, a section heading or the
-    notes, whichever comes first. Footnote calls are dropped; the drop cap
+    notes, whichever comes first. A heading can also fall inside a verse,
+    as in Mark 6:6 (6a, 6b): the paragraph after it, up to the next verse,
+    still belongs to the verse. Footnote calls are dropped; the drop cap
     that opens a chapter is joined to the rest of its word.
     """
     t = page_html
@@ -130,7 +132,10 @@ def parse_crampon(page_html):
         segment = t[m.end():end]
         stop = stop_re.search(segment)
         if stop:
+            rest = segment[stop.start():]
             segment = segment[: stop.start()]
+            if '<span id="CH' not in rest and "<p>" in rest:
+                segment += " " + rest[rest.rfind("<p>"):]
         text = re.sub(r"</?(?:p|div|br|li|dd|dt)\b[^>]*>", " ", segment)
         text = re.sub(r"<[^>]+>", "", text)
         text = html.unescape(text).replace(NBSP, " ").replace(" ", " ")
