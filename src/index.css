@@ -77,3 +77,51 @@ p {
   padding: 2rem;
   text-align: center;
 }
+
+/* Without script #root stays empty: it takes no room, so the links under it
+   are not a screen away, and the page still fills the screen, so its
+   background does not repeat. With script #root keeps its height while the
+   reader loads, so nothing moves. */
+@media (scripting: none) {
+  :root {
+    min-height: 100svh;
+  }
+
+  #root {
+    min-height: 0;
+  }
+}
+
+/* The links to the page of each Gospel in every language, under the reader
+   (seo/pages.js, siteIndex): set small, in the muted brown of the reader's
+   foot. They are outside #root, so they name its colours themselves. */
+.site-index {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 26px 40px;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #6b5435;
+}
+
+.site-index p {
+  margin: 4px 0;
+  text-wrap: balance;
+}
+
+.site-index .site-index-lead {
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.site-index a {
+  color: inherit;
+  text-decoration-color: rgba(107, 84, 53, 0.45);
+  text-underline-offset: 2px;
+}
+
+.site-index a:focus-visible {
+  outline: 2px solid #9d2d1e;
+  outline-offset: 2px;
+}
