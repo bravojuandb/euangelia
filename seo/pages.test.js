@@ -115,6 +115,31 @@ test("the home page links to the page of each Gospel, in every language", () => 
   assert.ok(index.indexOf('<div id="root"></div>') < index.indexOf("<!-- site-index -->"), "after #root");
 });
 
+test("the home page names the site and who makes it, in valid JSON-LD", () => {
+  const index = readFileSync(new URL("../index.html", import.meta.url), "utf8").replaceAll(
+    "%VITE_SITE_URL%",
+    "https://euangelia.org",
+  );
+  const blocks = [...index.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1);
+  const data = JSON.parse(blocks[0][1]);
+  assert.equal(data["@context"], "https://schema.org");
+  const organization = data["@graph"].find((node) => node["@type"] === "Organization");
+  const website = data["@graph"].find((node) => node["@type"] === "WebSite");
+  assert.equal(organization["@id"], "https://euangelia.org/#organization");
+  assert.equal(organization.name, "Euangelia");
+  assert.equal(organization.url, "https://euangelia.org/");
+  assert.equal(organization.logo, "https://euangelia.org/apple-touch-icon.png");
+  assert.deepEqual(organization.sameAs, [
+    "https://www.instagram.com/euangelia_org/",
+    "https://github.com/bravojuandb/euangelia",
+  ]);
+  assert.equal(website.url, "https://euangelia.org/");
+  assert.deepEqual(website.publisher, { "@id": organization["@id"] });
+  // The logo is a file of the site.
+  assert.ok(readFileSync(new URL("../public/apple-touch-icon.png", import.meta.url)).length > 0);
+});
+
 test("the French, Italian and Polish pages carry their own translation", () => {
   const french = byPath.get("/fr/jean/3/");
   assert.match(french, /<title>Jean 3 en grec, latin et français · Euangelia<\/title>/);
