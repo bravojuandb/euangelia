@@ -12,7 +12,7 @@ The versions of Euangelia, newest first. The numbers follow [Semantic Versioning
 
 #### What to measure
 
-In Search Console, Performance, compare the 28 days after this version is published with the 28 days before.
+In Search Console, Performance, compare the days after this version is published with as many days before it, counted from 2026-12-02: the pages in French, Italian and Polish went up on 2026-12-01, and before then Search Console has almost nothing. Up to 2026-12-08 the site had 26 clicks and 1,041 impressions; the 17 Gospel pages that showed had 15 clicks in 304 impressions, and the 210 chapter pages 9 clicks in 765. The whole site still gains impressions as Google finds its pages, so set each change against the pages of the chapters, which it leaves alone.
 
 - **The links on the home page.** The impressions of the Gospels' pages, with this page filter (regex), which takes the 20 pages that existed before the German ones:
 
@@ -21,8 +21,8 @@ In Search Console, Performance, compare the 28 days after this version is publis
   ```
 
   Look at /it/matteo/ and /it/luca/, which had no impressions. The German pages went up on 2026-12-09 and have no period before to compare with; they are measured apart, with `^https://euangelia\.org/de/[a-z]+/$`. In Links › Internal links, each Gospel's page gains a link from `/`. Also the impressions of `/`.
-- **The structured data.** The URL Inspection of `/`, or Google's Rich Results Test, finds it without errors. Then the search "euangelia" (7 impressions at position 4.3 before). Its effect cannot be told apart from the links'.
-- **The titles and descriptions.** The click-through rate of /it/giovanni/ (1.3% at position 11 before) and of /it/marco/ (11% at position 8.4), compared at similar positions. The searches with "testo" or "texto", at positions 30 to 58 before.
+- **The structured data.** The URL Inspection of `/`, or Google's Rich Results Test, finds it without errors. Then the search "euangelia" (8 impressions at position 4.4 before). Its effect cannot be told apart from the links'.
+- **The titles and descriptions.** The click-through rate of /it/giovanni/ (1 click in 84 impressions, 1.2%, at position 11.4 before) and of /it/marco/ (11 in 98, 11%, at position 8.6), compared at similar positions. The searches with "testo" or "texto", at positions 30 to 58 before.
 
 ## 1.8.0 — 2026-12-10
 
