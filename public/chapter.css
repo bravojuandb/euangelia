@@ -48,12 +48,6 @@
   }
 }
 
-.chapter-page .chapter-pager a:not(.reader-button) {
-  color: var(--rubric);
-  text-decoration-color: rgba(181, 53, 32, 0.4);
-  text-underline-offset: 3px;
-}
-
 /* No script measures the reader here, and a chapter always shows its three
    texts at the first size: they go one under another, verse by verse, as
    in the reader (App.css), below the width at which three columns of
@@ -107,7 +101,9 @@
   color: var(--muted);
 }
 
-/* At the end of a chapter: the one before, the reader, the one after. */
+/* At the end of a chapter: the one before, the reader, the one after; the
+   two chapters in the look of the reader's buttons, as its days before and
+   after are. */
 .chapter-page .chapter-pager {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -115,6 +111,9 @@
   gap: 16px;
   max-width: 1920px;
   margin: 22px auto 0;
+}
+
+.chapter-page .chapter-pager .segment {
   font-size: 1.05rem;
 }
 

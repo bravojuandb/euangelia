@@ -567,7 +567,7 @@ function pager(locale, gospel, chapters, chapter) {
   const short = UI[locale.lang].gospels[gospel].short;
   const link = (number, rel, label, arrow) =>
     chapters.has(number)
-      ? `<a href="${chapterPath(locale, gospel, number)}" rel="${rel}" aria-label="${label}: ${short} ${number}">${arrow}</a>`
+      ? `<a class="segment" href="${chapterPath(locale, gospel, number)}" rel="${rel}" aria-label="${label}: ${short} ${number}">${arrow}</a>`
       : "<span></span>";
   // At the end of the chapter, between the one before and the one after, the
   // reader again: where whoever has read to the end decides what is next.
