@@ -49,12 +49,12 @@ export const UI = {
       "Cada fila es un versículo. A la izquierda está la traducción española; en el centro, el griego en que se escribieron los Evangelios; a la derecha, la Vulgata latina, la traducción que la Iglesia leyó durante siglos.",
       "No hace falta saber griego ni latín. Lee en español y echa un vistazo a las otras columnas: muchos nombres se reconocen enseguida, como Ἰησοῦς y Jesus para «Jesús».",
       "Con los botones de «Columnas» eliges qué lenguas ver. Puedes dejar solo el español.",
-      "Toca o haz clic en un versículo para resaltarlo en todas las columnas. La dirección de la página apunta entonces a ese versículo: cópiala para compartirlo.",
-      "Para saltar a otro lugar, elige un capítulo o escribe una cita como 6:51 y pulsa «Ir».",
+      "Toca o haz clic en un versículo para resaltarlo en todas las columnas. La dirección de la página lleva entonces a ese versículo: copia el enlace para compartirlo.",
+      "Para leer otro pasaje, elige un capítulo o escribe una cita como 6:51 y pulsa «Ir».",
       "«Hoy» sigue el calendario romano general vigente, con la Epifanía el 6 de enero y la Ascensión y el Corpus Christi en domingo. Las flechas y la fecha permiten consultar otros días con esas mismas reglas. Las lecturas usan las ediciones de estas columnas y muestran los versículos enteros, incluso cuando la cita indica solo una parte (5a, 12b).",
       "En el griego, los corchetes [ ] marcan palabras de autenticidad dudosa, y los dobles ⟦ ⟧, pasajes añadidos más tarde, como Juan 7:53–8:11.",
-      "Algunos versículos no tienen griego: faltan en los manuscritos más antiguos y el texto crítico los omite. Las traducciones antiguas sí los incluyen.",
-      "«Catena Aurea», en la fila de las columnas, señala con un asterisco rojo los versículos que comentan los Padres: los pasajes que santo Tomás de Aquino reunió de Crisóstomo, Agustín, Jerónimo y otros, en el orden en que los encadenó. Tócalo para leerlos. Están en español, en una versión hecha a partir de la traducción inglesa de Oxford del siglo XIX, dirigida por Newman.",
+      "Algunos versículos no tienen texto griego: faltan en los manuscritos más antiguos y la edición crítica los omite. Las traducciones antiguas sí los incluyen.",
+      "Si activas «Catena Aurea», en la fila de las columnas, un asterisco rojo señala los versículos comentados. En esta cadena de comentarios, santo Tomás de Aquino reunió pasajes de Padres de la Iglesia como Crisóstomo, Agustín y Jerónimo, y de otros autores. Toca o haz clic en el asterisco para leerlos. Están en español, en una versión hecha a partir de la traducción inglesa dirigida por Newman y publicada en Oxford entre 1841 y 1845.",
     ],
     about: {
       "torres-amat":
