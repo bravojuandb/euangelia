@@ -1461,9 +1461,19 @@ function App() {
         <div className="guide-body">
           <h2 id="guide-title">{ui.guideTitle}</h2>
           <ul>
-            {[...ui.guideItems, ui.about[currentVernacular.id]].map((item) => (
-              <li key={item}>{item}</li>
+            {ui.guideItems.map((item, i) => (
+              <li key={item}>
+                {item}
+                {/* The last point is the Catena's: what it is, folded under it. */}
+                {i === ui.guideItems.length - 1 && (
+                  <details className="guide-fold">
+                    <summary>{ui.guideCatena.summary}</summary>
+                    <p>{ui.guideCatena.text}</p>
+                  </details>
+                )}
+              </li>
             ))}
+            <li>{ui.about[currentVernacular.id]}</li>
           </ul>
           <form method="dialog">
             <button type="submit" className="text-button">
