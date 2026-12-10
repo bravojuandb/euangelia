@@ -2,6 +2,28 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
+## 1.8.1 — 2026-12-10
+
+### Search engines
+
+- The home page links to the page of each Gospel in every language, in its own HTML, under the reader: a line for each language, as in "I Vangeli in greco, latino e italiano: Matteo · Marco · Luca · Giovanni". Search engines reach every Gospel's page from the home page, and not only the one Gospel whose page the reader's foot links to. Without script, the links show under the notice that the reader needs it.
+- The home page's structured data names Euangelia as the organization that publishes the site, with its logo and its pages on Instagram and GitHub.
+- The page of each Gospel is titled by the name people search for, as in "Vangelo di Giovanni in greco, latino e italiano", and its description says that it holds the full text, and how many chapters. Its heading keeps the formal name, "Vangelo secondo Giovanni". The German pages keep their title, "Evangelium nach Johannes", which is also the usual name. The pages of the chapters do not change.
+
+#### What to measure
+
+In Search Console, Performance, compare the 28 days after this version is published with the 28 days before.
+
+- **The links on the home page.** The impressions of the Gospels' pages, with this page filter (regex), which takes the 20 pages that existed before the German ones:
+
+  ```text
+  ^https://euangelia\.org/(?:(?:en|fr|it|pl)/)?[a-z]+/$
+  ```
+
+  Look at /it/matteo/ and /it/luca/, which had no impressions. The German pages went up on 2026-12-09 and have no period before to compare with; they are measured apart, with `^https://euangelia\.org/de/[a-z]+/$`. In Links › Internal links, each Gospel's page gains a link from `/`. Also the impressions of `/`.
+- **The structured data.** The URL Inspection of `/`, or Google's Rich Results Test, finds it without errors. Then the search "euangelia" (7 impressions at position 4.3 before). Its effect cannot be told apart from the links'.
+- **The titles and descriptions.** The click-through rate of /it/giovanni/ (1.3% at position 11 before) and of /it/marco/ (11% at position 8.4), compared at similar positions. The searches with "testo" or "texto", at positions 30 to 58 before.
+
 ## 1.8.0 — 2026-12-10
 
 ### The reader
