@@ -54,20 +54,20 @@ test("each page names itself in every language, and links to the others", () => 
     pl: "/pl/jan/3/",
   };
   const listed = (html) =>
-    [...html.match(/<p class="page-language">(.*?)<\/p>/)[1].matchAll(/hreflang="(\w+)"/g)].map((m) => m[1]);
+    [...html.match(/<div class="segmented page-language"[^>]*>(.*?)<\/div>/)[1].matchAll(/hreflang="(\w+)"/g)].map((m) => m[1]);
   const order = listed(byPath.get(alternates.es));
   assert.deepEqual([...order].sort(), Object.keys(alternates).sort());
   for (const [lang, path] of Object.entries(alternates)) {
     const html = byPath.get(path);
     assert.match(html, new RegExp(`<html lang="${lang}">`));
-    // Under the title, every language, always in the same order: the
+    // In the masthead, every language, always in the same order: the
     // page's own in its place, marked.
     assert.deepEqual(listed(html), order, path);
     for (const [other, otherPath] of Object.entries(alternates)) {
       assert.ok(html.includes(`<link rel="alternate" hreflang="${other}" href="https://euangelia.org${otherPath}" />`));
       const current = other === lang ? ' aria-current="page"' : "";
       assert.ok(
-        html.includes(`<a href="${otherPath}" hreflang="${other}" lang="${other}"${current}>`),
+        html.includes(`<a class="segment" href="${otherPath}" hreflang="${other}" lang="${other}"${current}>`),
         `${path} → ${otherPath}`,
       );
     }
