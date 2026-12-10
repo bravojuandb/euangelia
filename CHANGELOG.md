@@ -2,6 +2,29 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
+## 1.7.0 — 2026-12-09
+
+### The reader
+
+- German joins the translations: the Allioli-Arndt (1914), Joseph Franz von Allioli's Catholic translation from the Vulgate as revised by Augustin Arndt, from the digital text of K-Bibel.de. The interface, the reading guide, the Gospel of the day and the sentences of the _Imitation of Christ_ speak German with it, and a browser set to German opens in it.
+- The King James Version is withdrawn, since the reader offers only Catholic translations. English reads the Douay-Rheims, which opens for a reader who had chosen the King James.
+- Choosing a translation shows its column if it was hidden.
+
+### The texts
+
+- The Spanish text is checked against the 1836 facsimile, and some 520 slips of its transcription are corrected: misread letters, dropped words and the accents the printing has, on the one-letter words (_á_, _é_, _ó_, _ú_), the questions (_¿cómo?_, _¿quién?_) and _entónces_, _hé aquí_ and _Israél_. Luke 5:23 reads _Levántate_, where the transcription had _Levanlate_.
+- In the German text, Luke 3:36 reads _Arphaxad_, as the Vulgate does.
+
+### The commentary of the Fathers
+
+- When the commentary is in English and the interface in another language, a line beside its title says so: "Englische Übersetzung · Oxford, 1841–1845".
+
+### The site
+
+- Each Gospel and chapter has its own page in German (`/de/johannes/3/`), with the Allioli-Arndt beside the Greek and the Latin. The pages name all six languages, and the sitemap lists 558 pages.
+- "Open in the reader" on these pages opens the reader in the page's language, even when the reader last read another.
+- In the list of a Gospel's chapters, an opening that runs on into the next verse ends in "…" instead of a comma.
+
 ## 1.6.0 — 2026-12-05
 
 ### The reader
