@@ -317,17 +317,17 @@ export const UI = {
     guideTitle: "Comment lire cette page",
     guideItems: [
       "Chaque ligne est un verset. À gauche, la traduction française ; au centre, le grec dans lequel les Évangiles ont été écrits ; à droite, la Vulgate latine, la traduction que l’Église a lue pendant des siècles.",
-      "Inutile de savoir le grec ou le latin. Lisez en français et jetez un œil aux autres colonnes : beaucoup de noms se reconnaissent tout de suite, comme Ἰησοῦς et Jesus pour « Jésus ».",
+      "Il n’est pas nécessaire de connaître le grec ou le latin. Lisez en français et jetez un œil aux autres colonnes : beaucoup de noms se reconnaissent tout de suite, comme Ἰησοῦς et Jesus pour « Jésus ».",
       "Les boutons « Colonnes » permettent de choisir les langues affichées. Vous pouvez ne garder que le français.",
-      "Touchez ou cliquez un verset pour le mettre en évidence dans toutes les colonnes. L’adresse de la page désigne alors ce verset : copiez-la pour le partager.",
-      "Pour aller ailleurs, choisissez un chapitre ou tapez une référence comme 6,51, puis appuyez sur « Aller ».",
+      "Touchez un verset ou cliquez dessus pour le mettre en évidence dans toutes les colonnes. L’adresse de la page renvoie alors à ce verset : copiez le lien pour le partager.",
+      "Pour lire un autre passage, choisissez un chapitre ou tapez une référence comme 6,51, puis appuyez sur « Aller ».",
       "« Aujourd’hui » suit le calendrier romain général en vigueur, avec l’Épiphanie le 6 janvier et l’Ascension et le Saint-Sacrement le dimanche. Les flèches et le champ de date permettent de consulter d’autres jours selon les mêmes règles. Les lectures reprennent les éditions des colonnes et donnent les versets en entier, même quand la référence n’en indique qu’une partie (5a, 12b).",
       "Dans le grec, les crochets [ ] signalent des mots d’authenticité douteuse, et les doubles crochets ⟦ ⟧ des passages ajoutés plus tard, comme Jean 7,53–8,11.",
-      "Certains versets n’ont pas de grec : ils manquent dans les manuscrits les plus anciens, et le texte critique les omet. Les traductions anciennes les conservent.",
-      "« Catena Aurea », à côté des colonnes, marque d’un astérisque rouge les versets que commentent les Pères : les passages que saint Thomas d’Aquin a réunis de Chrysostome, Augustin, Jérôme et d’autres, dans l’ordre où il les a enchaînés. Touchez-le pour les lire. Ils sont en anglais, dans la traduction d’Oxford du XIXe siècle.",
+      "Certains versets n’ont pas de texte grec : ils manquent dans les manuscrits les plus anciens, et l’édition critique les omet. Les traductions anciennes les conservent.",
+      "Si vous activez « Catena Aurea », à côté des colonnes, un astérisque rouge signale les versets commentés. Dans cette chaîne de commentaires, saint Thomas d’Aquin a réuni des extraits des Pères de l’Église, comme Chrysostome, Augustin et Jérôme, et d’autres auteurs anciens. Touchez l’astérisque ou cliquez dessus pour les lire, dans la traduction anglaise publiée à Oxford entre 1841 et 1845.",
     ],
     about: {
-      crampon: "La traduction française est celle du chanoine Augustin Crampon, faite sur les textes originaux, dans l’édition révisée de 1923, qui fut la Bible catholique de référence en France jusqu’à la Bible de Jérusalem. Selon l’usage du temps, on y vouvoie Jésus : « Seigneur, ayez pitié de mon fils ».",
+      crampon: "La traduction française est celle du chanoine Augustin Crampon, faite sur les textes originaux, dans l’édition révisée de 1923, l’une des Bibles catholiques les plus lues en France avant la Bible de Jérusalem. Selon l’usage du temps, on y vouvoie Jésus : « Seigneur, ayez pitié de mon fils » (Matthieu 17,15).",
     },
     catena: {
       title: "Commentaire des Pères",
