@@ -1555,6 +1555,44 @@
   text-align: right;
 }
 
+/* Under the guide's point on the Catena: what it is, folded. */
+.guide-fold summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--ink-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--control-border);
+  text-underline-offset: 4px;
+}
+
+.guide-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.guide-fold summary::after {
+  content: "›";
+  color: var(--faint);
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
+}
+
+.guide-fold[open] summary::after {
+  transform: rotate(-90deg);
+}
+
+.guide-fold summary:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.guide-fold p {
+  margin: 6px 0 0;
+}
+
 /* Welcome window: the language to start in */
 
 .welcome-dialog {
@@ -2122,7 +2160,8 @@
   .motto-latin,
   .motto-translation,
   .reader-nav,
-  .sources-fold summary::after {
+  .sources-fold summary::after,
+  .guide-fold summary::after {
     transition: none;
   }
 }

@@ -56,6 +56,11 @@ export const UI = {
       "Algunos versículos no tienen texto griego: faltan en los manuscritos más antiguos y la edición crítica los omite. Las traducciones antiguas sí los incluyen.",
       "Si activas «Catena Aurea», en la fila de las columnas, un asterisco rojo señala los versículos comentados. En esta cadena de comentarios, santo Tomás de Aquino reunió pasajes de Padres de la Iglesia como Crisóstomo, Agustín y Jerónimo, y de otros autores. Toca o haz clic en el asterisco para leerlos. Están en español, en una versión hecha a partir de la traducción inglesa dirigida por Newman y publicada en Oxford entre 1841 y 1845.",
     ],
+    // Under the guide’s point on the Catena (its last): a fold that says what it is.
+    guideCatena: {
+      summary: "¿Qué es la Catena Aurea?",
+      text: "Es un comentario a los cuatro Evangelios que santo Tomás de Aquino comenzó en la década de 1260, a petición del papa Urbano IV. Tomás no comenta con palabras propias. Para cada pasaje reúne fragmentos de los Padres de la Iglesia y de otros autores antiguos, latinos y griegos, como Agustín, Jerónimo, Juan Crisóstomo, Gregorio Magno o Beda. Los ordena para que se lean como un solo comentario, cada uno con el nombre de su autor. El nombre de Catena Aurea, «Cadena de oro», no es suyo: se lo dieron después, porque los textos se enlazan como los eslabones de una cadena.",
+    },
     about: {
       "torres-amat":
         "La traducción española es la de Félix Torres Amat (1836) y conserva la ortografía de su época: á, Jesus, habia.",
@@ -151,6 +156,10 @@ export const UI = {
       "Niektóre wersety nie mają tekstu greckiego: brak ich w najstarszych rękopisach, więc wydanie krytyczne je pomija. Dawne przekłady je zawierają.",
       "Gdy włączysz „Catena Aurea” obok kolumn, czerwona gwiazdka oznaczy wersety opatrzone komentarzem. W tym łańcuchu komentarzy św. Tomasz z Akwinu zebrał fragmenty pism Ojców Kościoła, takich jak św. Jan Chryzostom, św. Augustyn i św. Hieronim, oraz innych dawnych autorów. Dotknij gwiazdki albo ją kliknij, aby przeczytać komentarz w angielskim przekładzie wydanym w Oksfordzie w latach 1841–1845.",
     ],
+    guideCatena: {
+      summary: "Czym jest Catena Aurea?",
+      text: "To komentarz do czterech Ewangelii, który św. Tomasz z Akwinu zaczął układać w latach sześćdziesiątych XIII wieku na prośbę papieża Urbana IV. Tomasz nie komentuje własnymi słowami. Do każdego fragmentu dobiera wypisy z pism Ojców Kościoła i innych dawnych autorów, łacińskich i greckich, takich jak Augustyn, Hieronim, Jan Chryzostom, Grzegorz Wielki czy Beda. Układa je tak, by tworzyły jeden ciągły komentarz, a każdy wypis opatruje imieniem autora. Nazwa Catena Aurea, „Złoty łańcuch”, nie pochodzi od niego: nadano ją później, bo teksty łączą się jak ogniwa łańcucha.",
+    },
     about: {
       wujek:
         "Przekład polski to Biblia ks. Jakuba Wujka w wydaniu z 1923 r., z ówczesną pisownią (np. jéj, woléj).",
@@ -241,6 +250,10 @@ export const UI = {
       "Some verses have no Greek text: they are missing from the oldest manuscripts, so the critical edition leaves them out. Older translations keep them.",
       "Turn on “Catena Aurea”, beside the columns, and a red asterisk marks each verse with commentary. In this chain of commentary Saint Thomas Aquinas gathered passages from Church Fathers such as Chrysostom, Augustine and Jerome, and from other writers. Tap or click the asterisk to read them, in the English translation published at Oxford between 1841 and 1845.",
     ],
+    guideCatena: {
+      summary: "What is the Catena Aurea?",
+      text: "A commentary on the four Gospels that Saint Thomas Aquinas began in the 1260s at the request of Pope Urban IV. Thomas does not comment in his own words. For each passage he gathers excerpts from the Church Fathers and other early writers, Latin and Greek, such as Augustine, Jerome, John Chrysostom, Gregory the Great and Bede. He arranges them to read as a single commentary, each under its author’s name. The name Catena Aurea, “Golden Chain”, is not his: it was given later, because the passages follow one another like the links of a chain.",
+    },
     about: {
       "douay-rheims":
         "The English is the Douay-Rheims, the Catholic translation made from the Latin Vulgate (its New Testament first appeared at Rheims in 1582), in Bishop Challoner’s revision of 1749–1752 as printed in 1899. Because it follows the Latin, it reads closely alongside the Vulgate column, and its names and wording come from the Latin: Jonas, pasch, “Hail, full of grace”.",
@@ -330,6 +343,10 @@ export const UI = {
       "Certains versets n’ont pas de texte grec : ils manquent dans les manuscrits les plus anciens, et l’édition critique les omet. Les traductions anciennes les conservent.",
       "Si vous activez « Catena Aurea », à côté des colonnes, un astérisque rouge signale les versets commentés. Dans cette chaîne de commentaires, saint Thomas d’Aquin a réuni des extraits des Pères de l’Église, comme Chrysostome, Augustin et Jérôme, et d’autres auteurs anciens. Touchez l’astérisque ou cliquez dessus pour les lire, dans la traduction anglaise publiée à Oxford entre 1841 et 1845.",
     ],
+    guideCatena: {
+      summary: "Qu’est-ce que la Catena Aurea ?",
+      text: "C’est un commentaire des quatre Évangiles que saint Thomas d’Aquin entreprit dans les années 1260, à la demande du pape Urbain IV. Thomas ne commente pas avec ses propres mots. Pour chaque passage, il réunit des extraits des Pères de l’Église et d’autres auteurs anciens, latins et grecs, comme Augustin, Jérôme, Jean Chrysostome, Grégoire le Grand ou Bède. Il les ordonne pour qu’ils se lisent comme un seul commentaire, chacun sous le nom de son auteur. Le nom de Catena Aurea, « Chaîne d’or », n’est pas de lui : on le lui donna plus tard, parce que les textes s’enchaînent comme les maillons d’une chaîne.",
+    },
     about: {
       crampon: "La traduction française est celle du chanoine Augustin Crampon, faite sur les textes originaux, dans l’édition révisée de 1923, l’une des Bibles catholiques les plus lues en France avant la Bible de Jérusalem. Selon l’usage du temps, on y vouvoie Jésus : « Seigneur, ayez pitié de mon fils » (Matthieu 17,15).",
     },
@@ -418,6 +435,10 @@ export const UI = {
       "Alcuni versetti non hanno il testo greco: mancano nei manoscritti più antichi e l’edizione critica li omette. Le traduzioni antiche li conservano.",
       "Se attivi «Catena Aurea», accanto alle colonne, un asterisco rosso segnala i versetti commentati. In questa catena di commenti san Tommaso d’Aquino raccolse brani dei Padri della Chiesa, come Crisostomo, Agostino e Girolamo, e di altri autori antichi. Tocca o fai clic sull’asterisco per leggerli, nella traduzione inglese pubblicata a Oxford tra il 1841 e il 1845.",
     ],
+    guideCatena: {
+      summary: "Che cos’è la Catena Aurea?",
+      text: "È un commento ai quattro Vangeli che san Tommaso d’Aquino iniziò negli anni Sessanta del Duecento, su richiesta di papa Urbano IV. Tommaso non commenta con parole proprie. Per ogni passo raccoglie brani dei Padri della Chiesa e di altri autori antichi, latini e greci, come Agostino, Girolamo, Giovanni Crisostomo, Gregorio Magno o Beda. Li ordina perché si leggano come un unico commento, ciascuno con il nome del suo autore. Il nome di Catena Aurea, «Catena d’oro», non è suo: gli fu dato più tardi, perché i testi si susseguono come gli anelli di una catena.",
+    },
     about: {
       martini: "La traduzione italiana è quella di mons. Antonio Martini (1769–1781), fatta sulla Vulgata latina: per questo segue da vicino la colonna latina. Conserva forme dell’italiano del Settecento, come imperocché, de’ e veggano. Il testo digitale è quello di Parola Viva.",
     },
@@ -507,6 +528,10 @@ export const UI = {
       "Manche Verse haben keinen griechischen Text: Sie fehlen in den ältesten Handschriften, deshalb lässt der kritische Text sie aus. Ältere Übersetzungen enthalten sie.",
       "Ist „Catena Aurea“ neben den Spalten eingeschaltet, kennzeichnet ein rotes Sternchen die Verse, zu denen die Catena Aurea Kommentare enthält. Der heilige Thomas von Aquin stellte diese Auslegungen aus den Werken der Kirchenväter wie Chrysostomus, Augustinus und Hieronymus zusammen. Tippen oder klicken Sie auf das Sternchen, um die Kommentare in der englischen Übersetzung zu lesen (Oxford, 1841–1845).",
     ],
+    guideCatena: {
+      summary: "Was ist die Catena Aurea?",
+      text: "Ein Kommentar zu den vier Evangelien, den der heilige Thomas von Aquin in den 1260er-Jahren auf Bitten Papst Urbans IV. begann. Thomas kommentiert nicht mit eigenen Worten. Zu jedem Abschnitt stellt er Auszüge aus den Schriften der Kirchenväter und anderer alter Autoren zusammen, lateinischer wie griechischer, etwa von Augustinus, Hieronymus, Johannes Chrysostomus, Gregor dem Großen oder Beda. Er ordnet sie so, dass sie sich wie ein einziger Kommentar lesen, jeder Auszug unter dem Namen seines Verfassers. Der Name Catena Aurea, „Goldene Kette“, stammt nicht von ihm: Er wurde dem Werk später gegeben, weil sich die Texte wie die Glieder einer Kette aneinanderreihen.",
+    },
     about: {
       arndt:
         "Joseph Franz von Allioli übersetzte die Evangelien aus der lateinischen Vulgata ins Deutsche. Hier lesen Sie die von Augustin Arndt SJ bearbeitete Fassung von 1914. Die Übersetzung folgt dem lateinischen Text eng und lässt sich daher gut mit ihm vergleichen. Formen wie „geheiliget“ und „Kniee“ bewahren den Sprachgebrauch der Zeit. Die digitale Textfassung stammt von K-Bibel.de.",
