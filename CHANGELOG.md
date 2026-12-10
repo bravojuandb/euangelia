@@ -2,6 +2,23 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
+## 1.8.0 — 2026-12-10
+
+### The reader
+
+- The reading guide says more plainly how to share a verse and how to open the commentary, in Spanish, English, French, Italian and Polish: copy the link, and tap or click the red asterisk.
+- The French and Polish guides say where Epiphany, Ascension and Corpus Christi are kept on other days than in the reader: in France, Epiphany on the Sunday between January 2 and 8 and Ascension on Thursday; in Poland, Corpus Christi on Thursday.
+- The French credits set a no-break space before their semicolons, in the reader and on the pages of each chapter.
+
+### The texts
+
+- The Italian text is checked against Martini's printed edition, and nine slips of its transcription are corrected. In eight places it read _noi_ ("we") where the printing has _nol_ (_non lo_), which turned a denial into its opposite: the parents of the man born blind say _nol sappiamo_ (John 9:21), and Peter _io nol conosco_ (Luke 22:57). John 9:28 reads _siam discepoli_.
+- The French text is checked against the 1923 printing. Three half-verses that follow a section heading in the printing, missing until now, are restored (Mark 6:6, John 5:18, 19:17). Matthew 11:8 and John 5:40 begin where the printing begins them, so the reed shaken by the wind is back in Matthew 11:7. Seven guillemets that close a quotation are turned the right way round.
+
+### The commentary of the Fathers
+
+- In every language, the reading guide has a fold under its point on the commentary that says what the _Catena Aurea_ is: the chain of excerpts from the Fathers on the four Gospels that Saint Thomas Aquinas began in the 1260s.
+
 ## 1.7.0 — 2026-12-09
 
 ### The reader
