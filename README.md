@@ -1,8 +1,8 @@
 <h1><img src="design/euangelia-marco.svg" alt="Euangelia" width="100%"></h1>
 
-**[euangelia.org](https://euangelia.org)** shows the four Gospels in a translation in a modern language, in Greek and in the Latin Vulgate, side by side, verse by verse.
+**[euangelia.org](https://euangelia.org)** sets the four Gospels side by side, verse by verse, in three versions: the Greek original, the Latin Vulgate and a historical translation into a modern language.
 
-Euangelia places historical translations alongside a critical edition of the Greek text and the Latin version the Western Church read for centuries. The parallel columns let readers compare the wording and see where translations differ. The site also offers the daily Gospel according to the Roman Rite and the commentary compiled by Thomas Aquinas. The editions and their terms of use are credited on the page and [below](#text-sources).
+The Greek is a modern critical edition, and the Latin is the version the Western Church read for centuries. With the three in parallel columns, you can compare the wording and see where the translations differ. The site also gives the Gospel of the day in the Roman Rite and the *Catena Aurea*, the commentary that Thomas Aquinas gathered from the Church Fathers. Every edition and its license are credited on the site and [below](#text-sources).
 
 ## Contents
 
@@ -22,19 +22,25 @@ Euangelia places historical translations alongside a critical edition of the Gre
 
 ### The reader
 
-Matthew, Mark, Luke and John in three columns: the critical Greek text of the SBL Greek New Testament, the Latin of the Clementine Vulgate, and a historical translation in Spanish (Torres Amat), German (Allioli-Arndt), French (Crampon), Italian (Martini), Polish (Wujek) or English (Douay-Rheims). All of them are Catholic translations. A language can offer more than one, chosen from a menu under its button.
+Matthew, Mark, Luke and John, in three columns:
 
-Some verses are absent from individual editions or their transcriptions. Columns can be hidden. The interface follows the language of the translation, with English as the fallback. A verse can be highlighted and shared by its address (`#john/3/16`).
+- **Greek:** the critical text of the SBL Greek New Testament.
+- **Latin:** the Clementine Vulgate.
+- **A modern language:** a historical Catholic translation in Spanish (Torres Amat), German (Allioli-Arndt), English (Douay-Rheims), French (Crampon), Italian (Martini) or Polish (Wujek).
+
+You can hide any of the columns. The interface follows the language of the translation you choose. Each language has one translation for now; when one has more, a menu under its button lets you pick.
+
+Every verse has its own address, such as `#john/3/16`, which you can share: whoever opens it lands on the verse, highlighted. A few verses are missing from some editions, or from their transcriptions; where that happens, the column says so.
 
 ### The Gospel of the day
 
-A reference from the Roman Rite lectionary is displayed using the reader's editions. Open today (`#today`) or a date from 1583 onward (`#2026-11-25`).
+The Gospel read at Mass on each day in the Roman Rite, taken from the Lectionary and shown in the reader's three columns. Open today's with `#today`, or any date from 1583 onward, such as `#2026-11-25`.
 
-The site applies the current rules of the General Roman Calendar, with Epiphany on January 6 and Ascension and Corpus Christi on Sunday. Local calendars and historical observances can differ. See [docs/gospel-of-the-day.md](docs/gospel-of-the-day.md) for coverage and sources.
+The dates follow the current rules of the General Roman Calendar, which keep Epiphany on January 6 and move the Ascension and Corpus Christi to Sunday. Local calendars, and those of earlier centuries, may differ. [docs/gospel-of-the-day.md](docs/gospel-of-the-day.md) explains what is covered and where the data comes from.
 
 ### The commentary of the Fathers
 
-The *Catena Aurea* of Saint Thomas Aquinas, in the English of the Oxford edition, and in a Spanish version from it for readers of Torres Amat. A red asterisk marks the verses the Fathers comment on, and their words open under the verse. See [docs/catena.md](docs/catena.md).
+The *Catena Aurea* of Saint Thomas Aquinas: for each verse, a chain of passages from the Church Fathers. It is in the English of the Oxford edition; readers of the Spanish translation get a Spanish version made from that English. A red asterisk marks each verse with commentary; click or tap it, and the Fathers' words open under the verse. [docs/catena.md](docs/catena.md) tells where the text comes from and how it was prepared.
 
 ## Text sources
 
@@ -52,23 +58,23 @@ The *Catena Aurea* of Saint Thomas Aquinas, in the English of the Oxford edition
 | Commentary | *Catena Aurea*, Spanish version from Newman's English, 2026 | Made for this site; see [docs/catena.md](docs/catena.md#the-spanish-version) | — |
 | Title | Thomas à Kempis, *De imitatione Christi*, Latin: 50 sentences, one shown under the title, with translations made for this site | [Wikisource](https://la.wikisource.org/wiki/De_imitatione_Christi) | Public domain |
 
-The SBLGNT is copyright 2010 by the Society of Biblical Literature and Logos Bible Software. See the [notes on each text](docs/data.md#changes-to-each-text) for the adaptations made here. The [source manifest](scripts/sources.lock.json) records the fingerprints of the downloaded inputs and the Wikisource revisions.
+The SBLGNT is © 2010 Society of Biblical Literature and Logos Bible Software. The [notes on each text](docs/data.md#changes-to-each-text) list every change made here to the sources. The [source manifest](scripts/sources.lock.json) records a fingerprint of each downloaded file and the Wikisource revision used.
 
 ## Privacy
 
-The site is static, with no accounts or cookies. Views are counted with [GoatCounter](https://www.goatcounter.com), which sets no cookies either: only the Gospel and chapter read, or the Gospel of the day, never the verse, the date or anything that identifies the reader. The reader's settings stay in their browser.
+The site is static: there are no accounts and no cookies. Visits are counted with [GoatCounter](https://www.goatcounter.com), which sets no cookies either. It records only the Gospel and chapter read, or that the Gospel of the day was opened; never the verse, the date, or anything that could identify you. Your settings are saved in your own browser and go nowhere else.
 
 ## The repository
 
 | Path | What it holds |
 | ---- | ------------- |
-| [src/](src/) | The web app, in React: the reader, the Gospel of the day, the commentary, the liturgical calendar and the interface in six languages |
-| [public/data/](public/data/) | The texts, the commentary and the Lectionary as JSON, built by the scripts |
-| [scripts/](scripts/) | Python scripts that download the sources, correct and align them verse by verse, and write `public/data/` |
-| [seo/](seo/) | The static page of each Gospel and chapter, in Spanish, German, English, French, Italian and Polish, its Markdown twin, the sitemap and `llms.txt`, written at build time for search engines, programs and AI agents |
-| [public/](public/) | Files served as they are: the icons, the image for link previews, `robots.txt`, the 404 page, the stylesheet of the static pages, GoatCounter's script, and the headers that Cloudflare Pages reads for the previews |
+| [src/](src/) | The web app, in React: the reader, the Gospel of the day, the commentary, the liturgical calendar, and the interface in six languages |
+| [public/data/](public/data/) | The texts, the commentary and the Lectionary, as JSON written by the scripts |
+| [scripts/](scripts/) | Python scripts that download the sources, correct them, align them verse by verse, and write `public/data/` |
+| [seo/](seo/) | The code that writes, at build time, a static page for each Gospel and each chapter in all six languages, a Markdown copy of each page, the sitemap and `llms.txt`: what search engines, programs and AI agents read |
+| [public/](public/) | Files served as they are: the icons, the link-preview image, `robots.txt`, the 404 page, the stylesheet of the static pages, GoatCounter's script, and the headers Cloudflare Pages uses for previews |
 | [docs/](docs/) | How the texts were prepared, how the Gospel of the day and the commentary work, and how the site is deployed |
-| [design/](design/) | The seal and the L.D.V.M emblem shown at the foot of the page, and the banner at the head of this README |
+| [design/](design/) | The seal and the L.D.V.M emblem at the foot of the site, and the banner at the top of this README |
 
 ## Development
 
@@ -80,26 +86,26 @@ npm run lint
 npm test        # the texts, the liturgical calendar and the pages for search engines
 ```
 
-The site needs Node.js 20.19 or later; it is built with the version in [.node-version](.node-version).
+You need Node.js 20.19 or later. The site is built with the version in [.node-version](.node-version).
 
-[.env](.env) is committed on purpose: it holds only `VITE_SITE_URL`, the public address, and `VITE_GOATCOUNTER_CODE`, the name of the site at GoatCounter, neither of them a secret. Secrets would go in `.env.local`, which git ignores.
+[.env](.env) is committed on purpose. It holds two values, neither of them secret: `VITE_SITE_URL`, the site's public address, and `VITE_GOATCOUNTER_CODE`, its name on GoatCounter. Secrets belong in `.env.local`, which git ignores.
 
 ## Documentation
 
-- [docs/data.md](docs/data.md): the data files, how to rebuild them from their sources, and the corrections and renumbering made to each text.
+- [docs/data.md](docs/data.md): the data files, how to rebuild them from their sources, and every correction and change of numbering made to each text.
 - [docs/gospel-of-the-day.md](docs/gospel-of-the-day.md): the liturgical calendar, the Lectionary table, and how both were checked.
-- [docs/catena.md](docs/catena.md): where the Catena Aurea comes from and how its excerpts are tied to the verses.
-- [docs/deployment.md](docs/deployment.md): GitHub Pages, the DNS at Cloudflare, the previews on Cloudflare Pages, the checks on pull requests, the pages for search engines, the analytics, and how to release a version.
-- [CHANGELOG.md](CHANGELOG.md): the release history.
+- [docs/catena.md](docs/catena.md): where the Catena Aurea comes from, and how each passage is tied to its verse.
+- [docs/deployment.md](docs/deployment.md): how the site is published and released: GitHub Pages, the DNS at Cloudflare, the previews on Cloudflare Pages, the checks on pull requests, the pages for search engines, and the analytics.
+- [CHANGELOG.md](CHANGELOG.md): what changed in each version.
 
 ## License
 
-The MIT license in [LICENSE](LICENSE) covers the code. Each text keeps the license of its source, as listed under [Text sources](#text-sources).
+The code is under the MIT license, in [LICENSE](LICENSE). Each text keeps the license of its source, as listed under [Text sources](#text-sources).
 
-The typeface is [EB Garamond](https://github.com/octaviopardo/EBGaramond12) (SIL Open Font License 1.1), bundled through [Fontsource](https://fontsource.org/fonts/eb-garamond). See [third-party notices](public/THIRD-PARTY-NOTICES.txt).
+The typeface is [EB Garamond](https://github.com/octaviopardo/EBGaramond12), under the SIL Open Font License 1.1, installed from [Fontsource](https://fontsource.org/fonts/eb-garamond). The [third-party notices](public/THIRD-PARTY-NOTICES.txt) give the full terms.
 
 ## Credits and contact
 
-Euangelia was developed with the help of Claude (Anthropic). The idea, the design, the choice of texts and the philological review are by Juan Bravo.
+The idea, the design, the choice of texts and the philological review are the work of Juan Bravo. Euangelia was built with the help of Claude (Anthropic).
 
 Contact: [contacto@euangelia.org](mailto:contacto@euangelia.org)
