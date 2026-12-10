@@ -4,7 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { llmsTxt, sitePages, sitemap } from './seo/pages.js'
+import { llmsTxt, siteIndex, sitePages, sitemap } from './seo/pages.js'
 
 // The date of the last revision, shown at the foot of the page: the day of
 // the last commit (YYYY-MM-DD), so that rebuilding the same code does not
@@ -125,6 +125,25 @@ function contentSecurityPolicy() {
   }
 }
 
+// The links to the page of each Gospel in every language (siteIndex in
+// seo/pages.js), in place of the comment that marks their place in
+// index.html, under #root: the home page's own HTML links to the pages, for
+// search engines and for readers without script. In development too, though
+// there the pages do not exist until the build writes them.
+const SITE_INDEX = '<!-- site-index -->'
+
+function siteIndexLinks() {
+  return {
+    name: 'euangelia-site-index',
+    transformIndexHtml(html) {
+      if (!html.includes(SITE_INDEX)) {
+        throw new Error(`index.html has no ${SITE_INDEX} to put the links to the Gospels in`)
+      }
+      return html.replace(SITE_INDEX, siteIndex())
+    },
+  }
+}
+
 // The pages search engines read (see seo/pages.js): one for each Gospel and
 // each chapter, in each language of seo/pages.js, written to dist/ after the bundle
 // so that they can name its stylesheet and fonts, and the sitemap that lists
@@ -176,7 +195,7 @@ function searchPages() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), preloadFonts(), contentSecurityPolicy(), searchPages()],
+  plugins: [react(), siteIndexLinks(), preloadFonts(), contentSecurityPolicy(), searchPages()],
   define: {
     __LAST_REVISION__: JSON.stringify(lastRevision()),
   },

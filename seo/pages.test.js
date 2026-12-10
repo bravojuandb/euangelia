@@ -9,7 +9,9 @@ import {
   llmsTxt,
   markdownPath,
   opening,
+  LOCALES,
   polishChapters,
+  siteIndex,
   sitePages,
   sitemap,
 } from "./pages.js";
@@ -83,6 +85,34 @@ test("the reader's link to a Gospel's page leads to a page, in every language of
   assert.equal(gospelPagePath("es", "john"), "/juan/");
   assert.equal(gospelPagePath("pl", "luke"), "/pl/lukasz/");
   assert.equal(gospelPagePath("de", "matthew"), "/de/matthaeus/");
+});
+
+test("the home page links to the page of each Gospel, in every language", () => {
+  const html = siteIndex();
+  const links = [...html.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(links.length, 24);
+  assert.equal(new Set(links).size, 24);
+  for (const link of links) {
+    assert.match(byPath.get(link) ?? "", /<ol class="chapter-index">/, link);
+  }
+  // One row per language, in its own language, in the order of LOCALES.
+  const rows = [...html.matchAll(/<p lang="(\w+)">/g)].map((match) => match[1]);
+  assert.deepEqual(
+    rows,
+    LOCALES.map(({ lang }) => lang),
+  );
+  assert.match(
+    html,
+    /<p lang="es">Los Evangelios en griego, latín y español: <a href="\/mateo\/">Mateo<\/a>\u00a0· <a href="\/marcos\/">Marcos<\/a>\u00a0· <a href="\/lucas\/">Lucas<\/a>\u00a0· <a href="\/juan\/">Juan<\/a><\/p>/,
+  );
+  assert.match(html, /<p lang="fr">Les Évangiles en grec, latin et français\u00a0: <a href="\/fr\/matthieu\/">/);
+  assert.match(html, /<a href="\/pl\/lukasz\/">Łukasz<\/a>/);
+  assert.match(html, /<nav class="site-index" aria-label="[^"]+">/);
+  // The Content-Security-Policy allows no inline style.
+  assert.doesNotMatch(html, /style=/);
+  const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.equal(index.split("<!-- site-index -->").length, 2, "index.html marks the place of the links once");
+  assert.ok(index.indexOf('<div id="root"></div>') < index.indexOf("<!-- site-index -->"), "after #root");
 });
 
 test("the French, Italian and Polish pages carry their own translation", () => {

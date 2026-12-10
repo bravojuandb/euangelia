@@ -40,6 +40,7 @@ export const LOCALES = [
     words: {
       languageName: "Español",
       gospels: "Evangelios",
+      siteIndex: "Los Evangelios en griego, latín y español",
       gospelTitle: (full) => `${full} en griego, latín y español`,
       chapterTitle: (short, chapter) => `${short} ${chapter} en griego, latín y español`,
       gospelDescription: (full, count) =>
@@ -66,6 +67,7 @@ export const LOCALES = [
     words: {
       languageName: "Deutsch",
       gospels: "Evangelien",
+      siteIndex: "Die Evangelien auf Griechisch, Latein und Deutsch",
       gospelTitle: (full) => `${full} auf Griechisch, Latein und Deutsch`,
       chapterTitle: (short, chapter) => `${short} ${chapter} auf Griechisch, Latein und Deutsch`,
       gospelDescription: (full, count) =>
@@ -90,6 +92,7 @@ export const LOCALES = [
     words: {
       languageName: "English",
       gospels: "Gospels",
+      siteIndex: "The Gospels in Greek, Latin and English",
       gospelTitle: (full) => `${full} in Greek, Latin and English`,
       chapterTitle: (short, chapter) => `${short} ${chapter} in Greek, Latin and English`,
       gospelDescription: (full, count) =>
@@ -114,6 +117,7 @@ export const LOCALES = [
     words: {
       languageName: "Français",
       gospels: "Évangiles",
+      siteIndex: "Les Évangiles en grec, latin et français",
       gospelTitle: (full) => `${full} en grec, latin et français`,
       chapterTitle: (short, chapter) => `${short} ${chapter} en grec, latin et français`,
       gospelDescription: (full, count) =>
@@ -147,6 +151,7 @@ export const LOCALES = [
     words: {
       languageName: "Italiano",
       gospels: "Vangeli",
+      siteIndex: "I Vangeli in greco, latino e italiano",
       gospelTitle: (full) => `${full} in greco, latino e italiano`,
       chapterTitle: (short, chapter) => `${short} ${chapter} in greco, latino e italiano`,
       gospelDescription: (full, count) =>
@@ -171,6 +176,7 @@ export const LOCALES = [
     words: {
       languageName: "Polski",
       gospels: "Ewangelie",
+      siteIndex: "Ewangelie po grecku, po łacinie i po polsku",
       gospelTitle: (full) => `${full} po grecku, po łacinie i po polsku`,
       chapterTitle: (short, chapter) => `${short} ${chapter} po grecku, po łacinie i po polsku`,
       gospelDescription: (full, count) =>
@@ -585,6 +591,27 @@ export function chapterPage(locale, site, gospel, chapters, chapter, texts) {
       </main>
       ${footer(locale, VERNACULARS.find(({ id }) => id === locale.vernacular))}`;
   return page(locale, headHtml, body);
+}
+
+// The links to the page of each Gospel, in every language, that index.html
+// carries under the reader (vite.config.js puts them there). React fills
+// #root and leaves them be, so search engines and readers without script
+// find the pages from the home page. A sentence that says what the site is,
+// then one row per language, in the order of LOCALES:
+// "Los Evangelios en griego, latín y español: Mateo · Marcos · Lucas · Juan".
+export function siteIndex() {
+  const rows = LOCALES.map((locale) => {
+    const links = GOSPELS.map(
+      ({ id }) => `<a href="${gospelPath(locale, id)}">${escapeHtml(UI[locale.lang].gospels[id].short)}</a>`,
+    );
+    const colon = locale.words.colon ?? ": ";
+    // A no-break space binds each "·" to the name before it.
+    return `<p lang="${locale.lang}">${escapeHtml(locale.words.siteIndex)}${colon}${links.join("\u00a0· ")}</p>`;
+  });
+  return `<nav class="site-index" aria-label="The Gospels in each language">
+      <p class="site-index-lead" lang="es">Euangelia: los cuatro Evangelios en griego, latín y lengua moderna, versículo a versículo.</p>
+      ${rows.join("\n      ")}
+    </nav>`;
 }
 
 // Markdown
