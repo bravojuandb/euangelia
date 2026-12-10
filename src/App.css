@@ -45,14 +45,17 @@
   border: 0;
 }
 
-/* Masthead */
+/* Masthead. The site's name is the reader's h1; on the pages of each
+   Gospel and chapter (seo/pages.js), whose h1 is their own title, it is a
+   .site-title, set the same. */
 
 .masthead {
   text-align: center;
   margin-bottom: 20px;
 }
 
-.masthead h1 {
+.masthead h1,
+.masthead .site-title {
   margin: 0;
   /* letter-spacing adds space after the last letter; pad the start to re-center. */
   padding-left: 0.2em;
@@ -65,7 +68,8 @@
 }
 
 /* The initial in red, like a rubric */
-.masthead h1::first-letter {
+.masthead h1::first-letter,
+.masthead .site-title::first-letter {
   color: var(--rubric);
 }
 
@@ -216,7 +220,8 @@
     text-align: left;
   }
 
-  .masthead h1 {
+  .masthead h1,
+  .masthead .site-title {
     padding-left: 0;
     font-size: clamp(2.6rem, 4vw, 3.6rem);
   }
@@ -1854,7 +1859,8 @@
     margin-bottom: 6px;
   }
 
-  .masthead h1 {
+  .masthead h1,
+  .masthead .site-title {
     font-size: 1.75rem;
     line-height: 1;
     letter-spacing: 0.16em;

@@ -15,6 +15,7 @@
 
 import { GOSPELS, LANG, CHAPTER_LABELS, CONTACT_EMAIL, PAGE_ADDRESSES, VERNACULARS } from "../src/config.js";
 import { UI } from "../src/i18n.js";
+import { LITURGY } from "../src/liturgyText.js";
 import { bindPunctuation, toGreekNumeral, toRomanNumeral } from "../src/text.js";
 
 const SBLGNT = "https://github.com/Faithlife/SBLGNT";
@@ -379,34 +380,49 @@ function head({ locale, site, title, description, path, alternates, structuredDa
   </head>`;
 }
 
-// The masthead and the nav shared by every page: the four Gospels, then,
-// on a Gospel's pages, its chapters. Under the site's name, the same page
-// in every language, each named in its own, always in the same order; the
-// page's own marked, as the chapter being read is in the nav.
-function masthead(languages) {
-  const links = languages.map(
+// The masthead, as the reader's: the site's name over the row of the text,
+// with today's Gospel (in the reader), the four Gospels and the same page in
+// every language, each named in its own, always in the same order. Links
+// where the reader has buttons, with the same look: the page's own Gospel
+// and language marked as the reader marks its choices.
+function masthead(locale, gospel, chapter, languages) {
+  const ui = UI[locale.lang];
+  const today = LITURGY[locale.lang];
+  const gospelLinks = GOSPELS.map(({ id }) => {
+    const here = id === gospel && chapter === null ? ' aria-current="page"' : "";
+    const mark = id === gospel ? " is-current" : "";
+    return `<a class="segment${mark}" href="${gospelPath(locale, id)}"${here}>${ui.gospels[id].short}</a>`;
+  });
+  const languageLinks = languages.map(
     ({ lang, name, path, current }) =>
-      `<a href="${path}" hreflang="${lang}" lang="${lang}"${current ? ' aria-current="page"' : ""}>${name}</a>`,
+      `<a class="segment" href="${path}" hreflang="${lang}" lang="${lang}"${current ? ' aria-current="page"' : ""}>${name}</a>`,
   );
   return `<header class="masthead">
         <p class="site-title"><a href="/">Euangelia</a></p>
-        <p class="page-language">${links.join(" · ")}</p>
+        <div class="settings">
+          <span class="nav-label settings-label" aria-hidden="true">${ui.textRow}</span>
+          <div class="setting setting-daily">
+            <div class="segmented"><a class="segment" href="/#${locale.lang}/today" title="${escapeHtml(today.title)}">${escapeHtml(today.today)}</a></div>
+          </div>
+          <div class="setting setting-gospels">
+            <div class="segmented" role="group" aria-label="${locale.words.gospels}">${gospelLinks.join("")}</div>
+          </div>
+          <div class="setting setting-vernacular">
+            <div class="segmented page-language" role="group" aria-label="${ui.languageGroup}">${languageLinks.join("")}</div>
+          </div>
+        </div>
       </header>`;
 }
 
+// Under the masthead, as in the reader, the chapters of the Gospel, the
+// one being read marked.
 function nav(locale, gospel, chapters, current) {
   const ui = UI[locale.lang];
-  const gospelLinks = GOSPELS.map(({ id }) => {
-    const here = id === gospel && current === null ? ' aria-current="page"' : "";
-    const mark = id === gospel ? " is-current" : "";
-    return `<a class="chapter-chip${mark}" href="${gospelPath(locale, id)}"${here}>${ui.gospels[id].short}</a>`;
-  });
   const chapterLinks = [...chapters.keys()].map((chapter) => {
     const here = chapter === current ? ' aria-current="page"' : "";
     return `<a class="chapter-chip" href="${chapterPath(locale, gospel, chapter)}"${here}>${chapter}</a>`;
   });
-  return `<nav class="reader-nav" aria-label="${locale.words.gospels}">
-        <div class="reader-nav-row gospel-links">${gospelLinks.join("")}</div>
+  return `<nav class="reader-nav" aria-label="${locale.words.chapterIndex}">
         <div class="reader-nav-row">
           <span class="nav-label">${ui.chapter}</span>
           <div class="chapter-chips">${chapterLinks.join("")}</div>
@@ -596,7 +612,7 @@ export function gospelPage(locale, site, gospel, chapters, texts) {
       [full, path],
     ]),
   });
-  const body = `${masthead(languages(locale, pathOf))}
+  const body = `${masthead(locale, gospel, null, languages(locale, pathOf))}
       ${nav(locale, gospel, chapters, null)}
       <main>
         ${gospelHeading(locale, gospel, null)}
@@ -635,7 +651,7 @@ export function chapterPage(locale, site, gospel, chapters, chapter, texts) {
       [`${short} ${chapter}`, path],
     ]),
   });
-  const body = `${masthead(languages(locale, pathOf))}
+  const body = `${masthead(locale, gospel, chapter, languages(locale, pathOf))}
       ${nav(locale, gospel, chapters, chapter)}
       <main>
         ${gospelHeading(locale, gospel, chapter)}

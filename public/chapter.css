@@ -3,45 +3,56 @@
    these rules add what only they have: links where the reader has buttons,
    a nav that does not stick, and the list of a Gospel's chapters. */
 
-.chapter-page .site-title {
-  margin: 0;
-  /* letter-spacing adds space after the last letter; pad the start to re-center. */
-  padding-left: 0.2em;
-  font-size: clamp(2rem, 4.4vw, 3.4rem);
-  font-weight: 500;
-  line-height: 1.05;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink-strong);
-}
-
-.chapter-page .site-title::first-letter {
-  color: var(--rubric);
-}
-
+/* The site's name is set as the reader's (App.css); it is a link home. */
 .chapter-page .site-title a {
   color: inherit;
   text-decoration: none;
 }
 
-.chapter-page .page-language {
-  margin: 6px 0 0;
-  font-size: 0.9rem;
+/* The row of the text, the chapters and the languages: links in the look
+   of the reader's buttons. The page's own Gospel, chapter and language are
+   marked as the reader marks its choices. */
+.chapter-page a.segment,
+.chapter-page a.chapter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
-.chapter-page .page-language a,
+.chapter-page .segment[aria-current="page"],
+.chapter-page .chapter-chip[aria-current="page"] {
+  border-bottom-color: var(--rubric);
+  color: var(--ink-chosen);
+}
+
+/* Phones: the reader offers its translations in a menu, which needs a
+   script; here the languages stay, as a row of their own under the Gospels,
+   closer together to fit, and in two rows of three on the narrowest. */
+@media (max-width: 720px) {
+  .chapter-page .setting-vernacular {
+    display: flex;
+    flex-basis: 100%;
+  }
+
+  .chapter-page .page-language .segment {
+    padding-inline: 2px;
+  }
+}
+
+@media (max-width: 374px) {
+  .chapter-page .page-language {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-around;
+  }
+}
+
 .chapter-page .open-reader a,
 .chapter-page .chapter-pager a {
   color: var(--rubric);
   text-decoration-color: rgba(181, 53, 32, 0.4);
   text-underline-offset: 3px;
-}
-
-/* The language of the page, in its place among the others: in ink, not a
-   link to follow. */
-.chapter-page .page-language a[aria-current="page"] {
-  color: var(--ink-strong);
-  text-decoration: none;
 }
 
 /* No script measures the reader here, and a chapter always shows its three
@@ -58,24 +69,6 @@
    of the window and the nav scrolls away above them. */
 .chapter-page .reader-nav {
   position: static;
-}
-
-.chapter-page .gospel-links {
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.chapter-page a.chapter-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-}
-
-.chapter-page .chapter-chip[aria-current="page"],
-.chapter-page .chapter-chip.is-current {
-  border-bottom-color: var(--rubric);
-  color: var(--ink-strong);
 }
 
 .chapter-page .open-reader {
