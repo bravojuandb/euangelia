@@ -254,6 +254,9 @@ function initialState() {
     ...settings,
     vernacular: place?.lang ? vernacularInLanguage(place.lang, settings.vernacular) : settings.vernacular,
     columns: place?.lang ? withVernacular(settings.columns) : settings.columns,
+    // An address that names a language, as the pages of each chapter open the
+    // reader, has answered the welcome's question: it does not open.
+    welcomed: settings.welcomed || Boolean(place?.lang),
     view: daily ? "daily" : "reader",
     date: place?.daily ? place.date : null,
     gospel: place?.gospel ?? settings.gospel,
