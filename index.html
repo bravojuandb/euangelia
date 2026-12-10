@@ -36,16 +36,33 @@
     />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- The site's name and languages, for search results. A data block,
+    <!-- For search results: who makes the site, with its logo and its pages
+         elsewhere, and the site, with its name and languages. A data block,
          not a script: the Content-Security-Policy does not apply to it. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "Euangelia",
-        "url": "%VITE_SITE_URL%/",
-        "inLanguage": ["es", "de", "en", "fr", "it", "pl", "grc", "la"],
-        "description": "The four Gospels in Greek, Latin and a translation in a modern language, verse by verse, with the Gospel of the day and the Catena Aurea."
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "%VITE_SITE_URL%/#organization",
+            "name": "Euangelia",
+            "url": "%VITE_SITE_URL%/",
+            "logo": "%VITE_SITE_URL%/apple-touch-icon.png",
+            "sameAs": [
+              "https://www.instagram.com/euangelia_org/",
+              "https://github.com/bravojuandb/euangelia"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "name": "Euangelia",
+            "url": "%VITE_SITE_URL%/",
+            "inLanguage": ["es", "de", "en", "fr", "it", "pl", "grc", "la"],
+            "description": "The four Gospels in Greek, Latin and a translation in a modern language, verse by verse, with the Gospel of the day and the Catena Aurea.",
+            "publisher": { "@id": "%VITE_SITE_URL%/#organization" }
+          }
+        ]
       }
     </script>
   </head>
