@@ -153,8 +153,9 @@ test("the French, Italian and Polish pages carry their own translation", () => {
   const polish = byPath.get("/pl/jan/3/");
   assert.match(polish, /<title>Jan 3 po grecku, po łacinie i po polsku · Euangelia<\/title>/);
   assert.match(polish, /Nikodem/);
-  assert.match(byPath.get("/pl/lukasz/"), /Ewangelia według św. Łukasza: 24 rozdziały, /);
-  assert.match(byPath.get("/pl/jan/"), /Ewangelia według św. Jana: 21 rozdziałów, /);
+  assert.match(byPath.get("/pl/lukasz/"), /Pełny tekst Ewangelii św. Łukasza, 24 rozdziały, /);
+  assert.match(byPath.get("/pl/jan/"), /Pełny tekst Ewangelii św. Jana, 21 rozdziałów, /);
+  assert.match(markdownByPath.get("/pl/lukasz.md"), /Ewangelia według św. Łukasza: 24 rozdziały, /);
 });
 
 test("the German pages carry their own translation, and credit its digital text", () => {
@@ -165,7 +166,8 @@ test("the German pages carry their own translation, and credit its digital text"
   assert.match(german, /<a href="\/#de\/john\/3">In der Leseansicht öffnen<\/a>/);
   assert.match(german, /und Deutsch \(Allioli-Arndt\): „/);
   assert.match(german, /Allioli-Arndt, 1914<\/a>, gemeinfrei; digitaler Text <a href="https:\/\/k-bibel.de">K-Bibel.de<\/a><\/dd>/);
-  assert.match(byPath.get("/de/johannes/"), /Alle 21 Kapitel des Evangeliums nach Johannes, /);
+  assert.match(byPath.get("/de/johannes/"), /Der vollständige Text des Evangeliums nach Johannes, 21 Kapitel, /);
+  assert.match(markdownByPath.get("/de/johannes.md"), /Alle 21 Kapitel des Evangeliums nach Johannes, /);
   const markdown = markdownByPath.get("/de/johannes/3.md");
   assert.match(markdown, /\n {4}digitalText: "K-Bibel.de"\n {4}digitalTextSource: "https:\/\/k-bibel.de"\n/);
   assert.doesNotMatch(markdown, /undefined/);
@@ -210,6 +212,78 @@ test("a chapter page carries its text, its address and its other language", () =
 test("the first and last chapters link only one way", () => {
   assert.doesNotMatch(byPath.get("/en/mark/1/"), /rel="prev"/);
   assert.doesNotMatch(byPath.get("/en/mark/16/"), /rel="next"/);
+});
+
+test("a Gospel's page is titled by the name it is searched for, and keeps the formal one as its heading", () => {
+  const titles = {
+    "/juan/": "Evangelio de Juan en griego, latín y español · Euangelia",
+    "/mateo/": "Evangelio de Mateo en griego, latín y español · Euangelia",
+    "/de/johannes/": "Evangelium nach Johannes auf Griechisch, Latein und Deutsch · Euangelia",
+    "/de/matthaeus/": "Evangelium nach Matthäus auf Griechisch, Latein und Deutsch · Euangelia",
+    "/en/john/": "The Gospel of John in Greek, Latin and English · Euangelia",
+    "/en/mark/": "The Gospel of Mark in Greek, Latin and English · Euangelia",
+    "/fr/jean/": "Évangile de Jean en grec, latin et français · Euangelia",
+    "/fr/luc/": "Évangile de Luc en grec, latin et français · Euangelia",
+    "/it/giovanni/": "Vangelo di Giovanni in greco, latino e italiano · Euangelia",
+    "/it/marco/": "Vangelo di Marco in greco, latino e italiano · Euangelia",
+    "/it/matteo/": "Vangelo di Matteo in greco, latino e italiano · Euangelia",
+    "/it/luca/": "Vangelo di Luca in greco, latino e italiano · Euangelia",
+    "/pl/jan/": "Ewangelia św. Jana po grecku, po łacinie i po polsku · Euangelia",
+    "/pl/mateusz/": "Ewangelia św. Mateusza po grecku, po łacinie i po polsku · Euangelia",
+  };
+  for (const [path, title] of Object.entries(titles)) {
+    const html = byPath.get(path);
+    assert.ok(html.includes(`<title>${title}</title>`), path);
+    assert.ok(html.includes(`<meta property="og:title" content="${title}" />`), path);
+  }
+  // Every Gospel's page, in every language: a title that fits a search
+  // result, and a description that names the Gospel as the title does and
+  // ends with its opening words, the same for link previews.
+  const indexes = pages.filter((page) => !/\/\d+\/$/.test(page.path));
+  assert.equal(indexes.length, 24);
+  for (const { path, html } of indexes) {
+    const title = /<title>([^<]*)<\/title>/.exec(html)[1];
+    // At most some 60 characters show; past them only "· Euangelia" is lost.
+    assert.ok(title.length <= 72, `${path}: ${title}`);
+    const name = title
+      .replace(/ (en|auf|in|po) .*$/, "")
+      .replace(/^The /, "the ")
+      .replace(/^Ewangelia/, "Ewangelii")
+      .replace(/^Evangelium/, "Evangeliums");
+    const [, description] = /<meta name="description" content="([^"]*)"/.exec(html);
+    assert.ok(description.includes(name), `${path}: ${description}`);
+    assert.match(description, /[»”“]$/, path);
+    assert.ok(html.includes(`<meta property="og:description" content="${description}" />`), path);
+  }
+  assert.match(
+    byPath.get("/it/giovanni/"),
+    /<meta name="description" content="Il testo completo del Vangelo di Giovanni, 21 capitoli, versetto per versetto, in greco, latino e italiano: «/,
+  );
+  assert.match(
+    byPath.get("/juan/"),
+    /<meta name="description" content="Texto completo del Evangelio de Juan, 21 capítulos, versículo a versículo, en griego, latín y español: «/,
+  );
+  assert.match(
+    byPath.get("/fr/jean/"),
+    /<meta name="description" content="Le texte intégral de l’Évangile de Jean, 21 chapitres, verset par verset, en grec, latin et français\u00a0: «\u00a0/,
+  );
+  assert.match(
+    byPath.get("/en/john/"),
+    /<meta name="description" content="The full text of the Gospel of John, 21 chapters, verse by verse, in Greek, Latin and English: “/,
+  );
+  // The heading keeps the formal name.
+  assert.match(byPath.get("/it/giovanni/"), /<h1 class="gospel-title">Vangelo secondo Giovanni<\/h1>/);
+  assert.match(byPath.get("/juan/"), /<h1 class="gospel-title">Evangelio según san Juan<\/h1>/);
+});
+
+test("a chapter's page keeps its title and description", () => {
+  const lucas = byPath.get("/lucas/13/");
+  assert.match(lucas, /<title>Lucas 13 en griego, latín y español · Euangelia<\/title>/);
+  assert.match(
+    lucas,
+    /<meta name="description" content="Lucas 13, versículo a versículo, en griego \(SBLGNT\), latín \(Vulgata\) y español \(Torres Amat\): «/,
+  );
+  assert.match(byPath.get("/it/giovanni/3/"), /<title>Giovanni 3 in greco, latino e italiano · Euangelia<\/title>/);
 });
 
 test("every description fits a search result", () => {
