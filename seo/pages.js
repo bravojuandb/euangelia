@@ -41,8 +41,17 @@ export const LOCALES = [
       languageName: "Español",
       gospels: "Evangelios",
       siteIndex: "Los Evangelios en griego, latín y español",
-      gospelTitle: (full) => `${full} en griego, latín y español`,
+      gospelNames: {
+        matthew: "Evangelio de Mateo",
+        mark: "Evangelio de Marcos",
+        luke: "Evangelio de Lucas",
+        john: "Evangelio de Juan",
+      },
+      gospelTitle: (name) => `${name} en griego, latín y español`,
+      indexDescription: (name, count) =>
+        `Texto completo del ${name}, ${count} capítulos, versículo a versículo, en griego, latín y español`,
       chapterTitle: (short, chapter) => `${short} ${chapter} en griego, latín y español`,
+      // The lead of a Gospel's Markdown twin, and its line in /llms.txt.
       gospelDescription: (full, count) =>
         `Los ${count} capítulos del ${full}, versículo a versículo, en griego, latín y español`,
       chapterDescription: (short, chapter) =>
@@ -68,7 +77,16 @@ export const LOCALES = [
       languageName: "Deutsch",
       gospels: "Evangelien",
       siteIndex: "Die Evangelien auf Griechisch, Latein und Deutsch",
-      gospelTitle: (full) => `${full} auf Griechisch, Latein und Deutsch`,
+      // The formal name is also the usual one.
+      gospelNames: {
+        matthew: "Evangelium nach Matthäus",
+        mark: "Evangelium nach Markus",
+        luke: "Evangelium nach Lukas",
+        john: "Evangelium nach Johannes",
+      },
+      gospelTitle: (name) => `${name} auf Griechisch, Latein und Deutsch`,
+      indexDescription: (name, count) =>
+        `Der vollständige Text des ${name.replace(/^Evangelium/, "Evangeliums")}, ${count} Kapitel, Vers für Vers, auf Griechisch, Latein und Deutsch`,
       chapterTitle: (short, chapter) => `${short} ${chapter} auf Griechisch, Latein und Deutsch`,
       gospelDescription: (full, count) =>
         `Alle ${count} Kapitel des ${full.replace(/^Evangelium/, "Evangeliums")}, Vers für Vers, auf Griechisch, Latein und Deutsch`,
@@ -93,7 +111,15 @@ export const LOCALES = [
       languageName: "English",
       gospels: "Gospels",
       siteIndex: "The Gospels in Greek, Latin and English",
-      gospelTitle: (full) => `${full} in Greek, Latin and English`,
+      gospelNames: {
+        matthew: "The Gospel of Matthew",
+        mark: "The Gospel of Mark",
+        luke: "The Gospel of Luke",
+        john: "The Gospel of John",
+      },
+      gospelTitle: (name) => `${name} in Greek, Latin and English`,
+      indexDescription: (name, count) =>
+        `The full text of ${name.replace(/^The /, "the ")}, ${count} chapters, verse by verse, in Greek, Latin and English`,
       chapterTitle: (short, chapter) => `${short} ${chapter} in Greek, Latin and English`,
       gospelDescription: (full, count) =>
         `All ${count} chapters of ${full.replace(/^The /, "the ")}, verse by verse, in Greek, Latin and English`,
@@ -118,7 +144,15 @@ export const LOCALES = [
       languageName: "Français",
       gospels: "Évangiles",
       siteIndex: "Les Évangiles en grec, latin et français",
-      gospelTitle: (full) => `${full} en grec, latin et français`,
+      gospelNames: {
+        matthew: "Évangile de Matthieu",
+        mark: "Évangile de Marc",
+        luke: "Évangile de Luc",
+        john: "Évangile de Jean",
+      },
+      gospelTitle: (name) => `${name} en grec, latin et français`,
+      indexDescription: (name, count) =>
+        `Le texte intégral de l’${name}, ${count} chapitres, verset par verset, en grec, latin et français`,
       chapterTitle: (short, chapter) => `${short} ${chapter} en grec, latin et français`,
       gospelDescription: (full, count) =>
         `Les ${count} chapitres de l’${full}, verset par verset, en grec, latin et français`,
@@ -152,7 +186,15 @@ export const LOCALES = [
       languageName: "Italiano",
       gospels: "Vangeli",
       siteIndex: "I Vangeli in greco, latino e italiano",
-      gospelTitle: (full) => `${full} in greco, latino e italiano`,
+      gospelNames: {
+        matthew: "Vangelo di Matteo",
+        mark: "Vangelo di Marco",
+        luke: "Vangelo di Luca",
+        john: "Vangelo di Giovanni",
+      },
+      gospelTitle: (name) => `${name} in greco, latino e italiano`,
+      indexDescription: (name, count) =>
+        `Il testo completo del ${name}, ${count} capitoli, versetto per versetto, in greco, latino e italiano`,
       chapterTitle: (short, chapter) => `${short} ${chapter} in greco, latino e italiano`,
       gospelDescription: (full, count) =>
         `I ${count} capitoli del ${full}, versetto per versetto, in greco, latino e italiano`,
@@ -177,7 +219,16 @@ export const LOCALES = [
       languageName: "Polski",
       gospels: "Ewangelie",
       siteIndex: "Ewangelie po grecku, po łacinie i po polsku",
-      gospelTitle: (full) => `${full} po grecku, po łacinie i po polsku`,
+      gospelNames: {
+        matthew: "Ewangelia św. Mateusza",
+        mark: "Ewangelia św. Marka",
+        luke: "Ewangelia św. Łukasza",
+        john: "Ewangelia św. Jana",
+      },
+      gospelTitle: (name) => `${name} po grecku, po łacinie i po polsku`,
+      // In the genitive: "Pełny tekst Ewangelii św. Jana".
+      indexDescription: (name, count) =>
+        `Pełny tekst ${name.replace(/^Ewangelia/, "Ewangelii")}, ${count} ${polishChapters(count)}, werset po wersecie, po grecku, po łacinie i po polsku`,
       chapterTitle: (short, chapter) => `${short} ${chapter} po grecku, po łacinie i po polsku`,
       gospelDescription: (full, count) =>
         `${full}: ${count} ${polishChapters(count)}, werset po wersecie, po grecku, po łacinie i po polsku`,
@@ -518,10 +569,13 @@ function alternatesOf(pathOf) {
 export function gospelPage(locale, site, gospel, chapters, texts) {
   const ui = UI[locale.lang];
   const { full } = ui.gospels[gospel];
+  // Its title and description name the Gospel as it is searched for, "Vangelo
+  // di Giovanni"; its heading keeps the formal name, "Vangelo secondo Giovanni".
+  const name = locale.words.gospelNames[gospel];
   const pathOf = (entry) => gospelPath(entry, gospel);
   const path = pathOf(locale);
   const description = describe(
-    locale.words.gospelDescription(full, chapters.size),
+    locale.words.indexDescription(name, chapters.size),
     firstText(chapters.get(1) ?? [], texts.vernacular),
     locale.words.quote,
     locale.words.colon,
@@ -533,7 +587,7 @@ export function gospelPage(locale, site, gospel, chapters, texts) {
   const headHtml = head({
     locale,
     site,
-    title: `${locale.words.gospelTitle(full)} · Euangelia`,
+    title: `${locale.words.gospelTitle(name)} · Euangelia`,
     description,
     path,
     alternates: alternatesOf(pathOf),
