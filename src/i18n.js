@@ -229,14 +229,14 @@ export const UI = {
     guideTitle: "How to read this page",
     guideItems: [
       "Each row is one verse. On the left is the English translation; in the middle, the Greek in which the Gospels were written; on the right, the Latin Vulgate, the translation the Western Church read for centuries.",
-      "You don't need to know Greek or Latin. Read in English and glance at the other columns: many names are easy to spot, like Ἰησοῦς in Greek and Jesus in Latin.",
-      "Use the “Columns” buttons to choose which languages to show. You can keep English alone.",
-      "Tap or click a verse to highlight it in every column. The page address then points to that verse: copy it to share it.",
-      "To go somewhere else, pick a chapter or type a reference such as 6:51 and press “Go”.",
+      "You don’t need to know Greek or Latin. Read in English and glance at the other columns: many names are easy to spot, like Ἰησοῦς in Greek and Jesus in Latin.",
+      "Use the “Columns” buttons to choose which languages to show, or hide the Greek and the Latin to read in English only.",
+      "Tap or click a verse to highlight it in every column. The page address then points to that verse: copy the link to share the verse.",
+      "To read another passage, pick a chapter or type a reference such as 6:51 and press “Go”.",
       "“Today” follows the current General Roman Calendar, with Epiphany on January 6 and Ascension and Corpus Christi on Sunday. The arrows and date field let you browse other dates using the same rules. Readings use the editions in these columns and show whole verses even where the reference specifies part of a verse (5a, 12b).",
       "In the Greek, brackets [ ] mark words of doubtful authenticity, and double brackets ⟦ ⟧ passages added later, such as John 7:53–8:11.",
-      "Some verses have no Greek: they are missing from the oldest manuscripts, so the critical text leaves them out. Older translations keep them.",
-      "“Catena Aurea”, beside the columns, marks with a red asterisk the verses the Fathers comment on: the passages Saint Thomas Aquinas gathered from Chrysostom, Augustine, Jerome and others, in the order he chained them. Tap it to read them. They are in English, in the Oxford translation of the 1840s.",
+      "Some verses have no Greek text: they are missing from the oldest manuscripts, so the critical edition leaves them out. Older translations keep them.",
+      "Turn on “Catena Aurea”, beside the columns, and a red asterisk marks each verse with commentary. In this chain of commentary Saint Thomas Aquinas gathered passages from Church Fathers such as Chrysostom, Augustine and Jerome, and from other writers. Tap or click the asterisk to read them, in the English translation published at Oxford between 1841 and 1845.",
     ],
     about: {
       "douay-rheims":
