@@ -64,7 +64,7 @@ The French text is the Wikisource transcription of the 1923 Crampon, with its no
 
 ### Italian
 
-The Italian text is Parola Viva's digital edition of Martini, which follows the Vulgate numbering. Five reading slips are corrected (`|oro`, `accontarono`, `l'Angolo`, `Silone`, `parificarsi`). The end of John 11:56 in the printed edition supplies the sentence missing from the digital text, placed here in John 11:57 under the reader's numbering. [Martini facsimile, p. 325](https://www.e-rara.ch/download/pdf/14913624.pdf#page=56)
+The Italian text is Parola Viva's digital edition of Martini, which follows the Vulgate numbering. Six reading slips are corrected (`|oro`, `accontarono`, `l'Angolo`, `Silone`, `parificarsi`, `siami`). In eight places the digital text reads *noi* ("we") where the printing has *nol* (*non lo*), which turns a denial into its opposite: Mark 4:27; Luke 22:57, 24:16; John 7:35, 8:55, 9:21 (twice) and 12:42, as in *che noi nol troveremo* (John 7:35). The end of John 11:56 in the printed edition supplies the sentence missing from the digital text, placed here in John 11:57 under the reader's numbering. [Martini facsimile](https://www.e-rara.ch/content/titleinfo/14883025), [p. 325](https://www.e-rara.ch/download/pdf/14913624.pdf#page=56)
 
 ### English
 

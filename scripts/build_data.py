@@ -390,7 +390,8 @@ BOOKS = {
             "16:6": [("Pero el les", "Pero él les")],
         },
         "polish_fixes": {},
-        "martini_fixes": {},
+        # The digital text reads noi ("we") where the printing has nol ("non lo").
+        "martini_fixes": {"4:27": [("ei noi sa", "ei nol sa")]},
     },
     "luke": {
         "vulgate_ops": LUKE_FIELD_VERSES,
@@ -549,7 +550,11 @@ BOOKS = {
             "24:44": [("de mi en", "de mí en")],
         },
         "polish_fixes": {"12:57": [("57 Przeczże", "Przeczże")]},
-        "martini_fixes": {"10:13": [("Silone", "Sidone")]},
+        "martini_fixes": {
+            "10:13": [("Silone", "Sidone")],
+            "22:57": [("io noi conosco", "io nol conosco")],
+            "24:16": [("affinchè noi riconoscessero", "affinchè nol riconoscessero")],
+        },
         # The Vulgate and Allioli's edition of 1839 have Arphaxad.
         "arndt_fixes": {"3:36": [("Arpharad", "Arphaxad")]},
     },
@@ -686,8 +691,16 @@ BOOKS = {
             ("split", 11, 56, {"martini": "E i Pontefici e i Farisei"}),
         ],
         "martini_fixes": {
+            "7:35": [("noi noi troveremo", "noi nol troveremo")],
+            "8:55": [("che noi conosco", "che nol conosco")],
+            "9:21": [
+                ("vegga, noi sappiamo", "vegga, nol sappiamo"),
+                ("noi noi sappiamo", "noi nol sappiamo"),
+            ],
+            "9:28": [("siami discepoli", "siam discepoli")],
             "11:55": [("parificarsi", "purificarsi")],
             "11:56": [("venuto alla festa?", f"venuto alla festa? {MARTINI_JOHN_11_57}")],
+            "12:42": [("Farisei noi confessavano", "Farisei nol confessavano")],
         },
     },
 }
