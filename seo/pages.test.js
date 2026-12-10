@@ -163,7 +163,7 @@ test("the German pages carry their own translation, and credit its digital text"
   assert.match(german, /<title>Johannes 3 auf Griechisch, Latein und Deutsch · Euangelia<\/title>/);
   assert.match(german, /Nikodemus/);
   assert.match(german, /og:locale" content="de_DE"/);
-  assert.match(german, /<a href="\/#de\/john\/3">In der Leseansicht öffnen<\/a>/);
+  assert.match(german, /<a class="reader-button" href="\/#de\/john\/3"><span class="reader-button-label">In der Leseansicht öffnen<\/span>/);
   assert.match(german, /und Deutsch \(Allioli-Arndt\): „/);
   assert.match(german, /Allioli-Arndt, 1914<\/a>, gemeinfrei; digitaler Text <a href="https:\/\/k-bibel.de">K-Bibel.de<\/a><\/dd>/);
   assert.match(byPath.get("/de/johannes/"), /Der vollständige Text des Evangeliums nach Johannes, 21 Kapitel, /);
@@ -203,7 +203,8 @@ test("a chapter page carries its text, its address and its other language", () =
   assert.match(html, /Νικόδημος/);
   assert.match(html, /Nicodemus/);
   assert.match(html, /id="v16"/);
-  assert.match(html, /href="\/#es\/john\/3"/);
+  // The reader, at the same chapter, at the head of the page and at its end.
+  assert.equal(html.match(/<a class="reader-button" href="\/#es\/john\/3">/g).length, 2);
   assert.match(html, /rel="prev" [^>]*>← Juan 2</);
   assert.match(html, /rel="next" [^>]*>Juan 4 →</);
   assert.doesNotMatch(html, /<script(?! type="application\/ld\+json")/);

@@ -440,9 +440,16 @@ function gospelHeading(locale, gospel, chapter) {
         </header>`;
 }
 
-function readerLink(locale, gospel, chapter) {
+// The link that opens the reader at the page's place, in the look of the
+// reader's buttons: what it does, and under it what the reader adds. The
+// pages hold the text alone; the reader is the site.
+function readerButton(locale, gospel, chapter) {
   const place = chapter ? `${gospel}/${chapter}` : gospel;
-  return `<p class="open-reader"><a href="/#${locale.lang}/${place}">${locale.words.openReader}</a>, ${locale.words.readerNote}.</p>`;
+  return `<a class="reader-button" href="/#${locale.lang}/${place}"><span class="reader-button-label">${locale.words.openReader}</span> <span class="reader-button-note">${locale.words.readerNote}</span></a>`;
+}
+
+function readerLink(locale, gospel, chapter) {
+  return `<p class="open-reader">${readerButton(locale, gospel, chapter)}</p>`;
 }
 
 // "; texto digital Parola Viva (Giovanni Novelli), CC BY 4.0", where a
@@ -562,8 +569,11 @@ function pager(locale, gospel, chapters, chapter) {
     chapters.has(number)
       ? `<a href="${chapterPath(locale, gospel, number)}" rel="${rel}" aria-label="${label}: ${short} ${number}">${arrow}</a>`
       : "<span></span>";
+  // At the end of the chapter, between the one before and the one after, the
+  // reader again: where whoever has read to the end decides what is next.
   return `<nav class="chapter-pager" aria-label="${UI[locale.lang].chapter}">
           ${link(chapter - 1, "prev", locale.words.previous, `← ${short} ${chapter - 1}`)}
+          ${readerButton(locale, gospel, chapter)}
           ${link(chapter + 1, "next", locale.words.next, `${short} ${chapter + 1} →`)}
         </nav>`;
 }
