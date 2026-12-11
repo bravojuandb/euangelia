@@ -2,6 +2,18 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
+## 1.9.0 — 2026-12-18
+
+### The site
+
+- The pages of each Gospel and chapter take the reader's masthead: the red rule under the name, and a row with "Today", the four Gospels in spaced capitals and the six languages, in the look of the reader's buttons, with the page's own Gospel and language marked as the reader marks its choices. "Today" opens the Gospel of the day in the reader. On phones, where the reader offers the translations in a menu, the languages keep a row of their own.
+- "Open in the reader" is a button, with what the reader adds under it: the Gospel of the day and the _Catena Aurea_. It stands under the heading of each page, and again at the end of each chapter, between the chapters before and after, which take the look of the reader's buttons too.
+- The titles, descriptions, texts and addresses of the pages do not change.
+
+### The reader
+
+- Opened from the pages of each Gospel and chapter, whose links name the language, the reader no longer asks for one on a first visit.
+
 ## 1.8.1 — 2026-12-10
 
 ### Search engines
