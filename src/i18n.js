@@ -377,7 +377,7 @@ export const UI = {
       italian: "Italien",
       german: "Allemand",
       digitalText: "texte numérique",
-      arndtDigitalText: "texte numérique de la Famille des Sacrés-Cœurs de Jésus et de Marie (FJM), via",
+      arndtDigitalText: "texte numérisé par la Famille des Sacrés-Cœurs de Jésus et de Marie (FJM), via",
       and: "et",
       semicolon: "\u00a0; ",
       publicDomain: "domaine public",
