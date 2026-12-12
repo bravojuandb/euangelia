@@ -165,11 +165,11 @@ test("the German pages carry their own translation, and credit its digital text"
   assert.match(german, /og:locale" content="de_DE"/);
   assert.match(german, /<a class="reader-button" href="\/#de\/john\/3"><span class="reader-button-label">In der Leseansicht öffnen<\/span>/);
   assert.match(german, /und Deutsch \(Allioli-Arndt\): „/);
-  assert.match(german, /Allioli-Arndt, 1914<\/a>, gemeinfrei; digitaler Text <a href="https:\/\/k-bibel.de">K-Bibel.de<\/a><\/dd>/);
+  assert.match(german, /Allioli-Arndt, 1914<\/a>, gemeinfrei; digitaler Text der Familie der Heiligen Herzen Jesu und Mariens \(FJM\), via <a href="https:\/\/k-bibel.de">K-Bibel.de<\/a><\/dd>/);
   assert.match(byPath.get("/de/johannes/"), /Der vollständige Text des Evangeliums nach Johannes, 21 Kapitel, /);
   assert.match(markdownByPath.get("/de/johannes.md"), /Alle 21 Kapitel des Evangeliums nach Johannes, /);
   const markdown = markdownByPath.get("/de/johannes/3.md");
-  assert.match(markdown, /\n {4}digitalText: "K-Bibel.de"\n {4}digitalTextSource: "https:\/\/k-bibel.de"\n/);
+  assert.match(markdown, /\n {4}digitalText: "K-Bibel.de"\n {4}digitizedBy: "Familie der Heiligen Herzen Jesu und Mariens \(FJM\)"\n {4}digitalTextSource: "https:\/\/k-bibel.de"\n/);
   assert.doesNotMatch(markdown, /undefined/);
 });
 

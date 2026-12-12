@@ -1375,7 +1375,7 @@ function App() {
                 <ExternalLink href="https://k-bibel.de/ARN/Matth%C3%A4us1">Allioli-Arndt, 1914</ExternalLink>,{" "}
                 {ui.credits.publicDomain}
                 {ui.credits.semicolon}
-                {ui.credits.digitalText}{" "}
+                {ui.credits.arndtDigitalText}{" "}
                 <ExternalLink href="https://k-bibel.de">K-Bibel.de</ExternalLink>
               </dd>
             </div>
