@@ -49,7 +49,7 @@ The *Catena Aurea* of Saint Thomas Aquinas: for each verse, a chain of passages 
 | Greek   | SBL Greek New Testament (SBLGNT) v1.2, ed. Michael W. Holmes | [Faithlife/SBLGNT](https://github.com/Faithlife/SBLGNT) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Latin   | Clementine Vulgate Project, digitized by Michael Tweedale and contributors, chiefly from the Colunga–Turrado edition (Madrid, 1946) | [BibleGet-I-O/Clementine-Vulgate](https://github.com/BibleGet-I-O/Clementine-Vulgate) (`src/utf8/{Mt,Mc,Lc,Jo}.lat`), [edition details](https://www.stepbible.org/version.jsp?version=VulgCT) | Public domain |
 | Spanish | *La Sagrada Biblia*, Félix Torres Amat, drawing on the translation by José Miguel Petisco. Vol. XIII, Paris, 1836, reprint of the second Madrid edition | [Wikisource](https://es.wikisource.org/wiki/La_Sagrada_Biblia_(XIII)), [translation history](https://phte.upf.edu/dhte/hebreo/biblia-antiguo-testamento-y-nuevo-testamento/) | Public domain |
-| German  | The Allioli Bible, tr. from the Vulgate by Joseph Franz von Allioli, revised by Augustin Arndt SJ, 1914 | [K-Bibel.de](https://k-bibel.de/ARN/Matth%C3%A4us1) (`/BibleAppXmlData/Arndt_1914/<book><chapter>.xml`) | Text in the public domain; digital text by K-Bibel.de |
+| German  | The Allioli Bible, tr. from the Vulgate by Joseph Franz von Allioli, revised by Augustin Arndt SJ, 1914 | [K-Bibel.de](https://k-bibel.de/ARN/Matth%C3%A4us1) (`/BibleAppXmlData/Arndt_1914/<book><chapter>.xml`) | Text in the public domain; digital text by the Familie der Heiligen Herzen Jesu und Mariens (FJM), via K-Bibel.de |
 | Polish  | *Biblia Wujka*, tr. Jakub Wujek. British and Foreign Bible Society, Warsaw, 1923 | [Wikisource](https://pl.wikisource.org/wiki/Biblia_Wujka_(1923)) | Public domain |
 | French  | *La Sainte Bible*, tr. Augustin Crampon, revised in 1923 by Jesuits and professors of Saint-Sulpice | [Wikisource](https://fr.wikisource.org/wiki/Bible_Crampon_1923), [BnF catalogue](https://catalogue.bnf.fr/ark:/12148/cb319787847) | Public domain |
 | Italian | La Sacra Bibbia, tr. Antonio Martini (1769–1781) | [Parola Viva open data](https://parolaviva.art/opendata) (`/api/v1/bibbia/{mt,mc,lc,gv}/<chapter>.json`), by Giovanni Novelli | Text in the public domain; Parola Viva's data [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -59,6 +59,8 @@ The *Catena Aurea* of Saint Thomas Aquinas: for each verse, a chain of passages 
 | Title | Thomas à Kempis, *De imitatione Christi*, Latin: 50 sentences, one shown under the title, with translations made for this site | [Wikisource](https://la.wikisource.org/wiki/De_imitatione_Christi) | Public domain |
 
 The SBLGNT is © 2010 Society of Biblical Literature and Logos Bible Software. The [notes on each text](docs/data.md#changes-to-each-text) list every change made here to the sources. The [source manifest](scripts/sources.lock.json) records a fingerprint of each downloaded file and the Wikisource revision used.
+
+The German digital text is the work of the Family of the Sacred Hearts of Jesus and Mary (*Familie der Heiligen Herzen Jesu und Mariens*, FJM), a Catholic community, and of K-Bibel.de. A sister of the community typed the 1914 Fraktur printing by hand over seven years; she and Michael Ullinger of K-Bibel.de then corrected it and checked it against the independent digitization of the St. Ulrich Verlag. Euangelia uses it with K-Bibel.de's permission.
 
 ## Privacy
 
@@ -107,5 +109,7 @@ The typeface is [EB Garamond](https://github.com/octaviopardo/EBGaramond12), und
 ## Credits and contact
 
 The idea, the design, the choice of texts and the philological review are the work of Juan Bravo. Euangelia was built with the help of Claude (Anthropic).
+
+Thanks to Michael Ullinger (K-Bibel.de) and to the FJM for the German text.
 
 Contact: [contacto@euangelia.org](mailto:contacto@euangelia.org)

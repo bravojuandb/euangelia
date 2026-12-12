@@ -72,8 +72,14 @@ export const LOCALES = [
     ...PAGE_ADDRESSES.de,
     vernacular: "arndt",
     source: "https://k-bibel.de/ARN/Matth%C3%A4us1",
-    // The text is in the public domain; its digital edition is K-Bibel's.
-    digitalText: { name: "K-Bibel.de", source: "https://k-bibel.de" },
+    // The text is in the public domain; the FJM digitized it, and K-Bibel.de
+    // serves it. `credit` names the words before the link, in UI.de.credits.
+    digitalText: {
+      name: "K-Bibel.de",
+      source: "https://k-bibel.de",
+      digitizedBy: "Familie der Heiligen Herzen Jesu und Mariens (FJM)",
+      credit: "arndtDigitalText",
+    },
     words: {
       languageName: "Deutsch",
       gospels: "Evangelien",
@@ -454,7 +460,8 @@ function readerLink(locale, gospel, chapter) {
 
 // "; texto digital Parola Viva (Giovanni Novelli), CC BY 4.0", where a
 // translation in the public domain is quoted from a digital edition, with
-// that edition's license if it states one.
+// that edition's license if it states one, and its own words before the
+// link if it names who digitized the text.
 function digitalTextCredit(locale) {
   const digital = locale.digitalText;
   if (!digital) {
@@ -462,7 +469,7 @@ function digitalTextCredit(locale) {
   }
   const license = digital.license ? `, <a href="${digital.licenseUrl}">${digital.license}</a>` : "";
   const { credits } = UI[locale.lang];
-  return `${credits.semicolon}${credits.digitalText} <a href="${digital.source}">${escapeHtml(digital.name)}</a>${license}`;
+  return `${credits.semicolon}${credits[digital.credit ?? "digitalText"]} <a href="${digital.source}">${escapeHtml(digital.name)}</a>${license}`;
 }
 
 function footer(locale, vernacular) {
@@ -738,6 +745,7 @@ function markdownTexts(locale, texts) {
         source: locale.source,
         ...(locale.digitalText && {
           digitalText: locale.digitalText.name,
+          ...(locale.digitalText.digitizedBy && { digitizedBy: locale.digitalText.digitizedBy }),
           ...(locale.digitalText.license && {
             digitalTextLicense: locale.digitalText.license,
             digitalTextLicenseUrl: locale.digitalText.licenseUrl,
@@ -906,7 +914,7 @@ export function llmsTxt(siteUrl, pages) {
 
 > The four Gospels, verse by verse, in the Greek of the SBL Greek New Testament, the Latin of the Clementine Vulgate and a historical translation in a modern language, with the Gospel of the day and the Catena Aurea.
 
-Each link below is a Markdown file with the texts of a Gospel or of one of its chapters side by side: a heading for each verse ("3:16"), under a heading for each chapter in a whole Gospel, then one line per text, headed by its language code (${[...LOCALES.map(({ lang }) => lang), LANG.greekText, LANG.latin].join(", ")}). Its front matter gives the address of its web page (\`url\`) and names each text with its source and license. The Greek is © 2010 Society of Biblical Literature and Logos Bible Software, under CC BY 4.0 (${CC_BY}): credit it where you quote it. The other texts are in the public domain; the Italian is quoted from the digital edition of Parola Viva (Giovanni Novelli), also under CC BY 4.0, and the German from the digital text of K-Bibel.de. The interactive reader, with more translations, is at ${siteUrl}/.
+Each link below is a Markdown file with the texts of a Gospel or of one of its chapters side by side: a heading for each verse ("3:16"), under a heading for each chapter in a whole Gospel, then one line per text, headed by its language code (${[...LOCALES.map(({ lang }) => lang), LANG.greekText, LANG.latin].join(", ")}). Its front matter gives the address of its web page (\`url\`) and names each text with its source and license. The Greek is © 2010 Society of Biblical Literature and Logos Bible Software, under CC BY 4.0 (${CC_BY}): credit it where you quote it. The other texts are in the public domain; the Italian is quoted from the digital edition of Parola Viva (Giovanni Novelli), also under CC BY 4.0, and the German from the digital text of the Familie der Heiligen Herzen Jesu und Mariens (FJM), served by K-Bibel.de. The interactive reader, with more translations, is at ${siteUrl}/.
 
 ${sections.join("\n\n")}
 `;

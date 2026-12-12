@@ -90,6 +90,8 @@ export const UI = {
       italian: "Italiano",
       german: "Alemán",
       digitalText: "texto digital",
+      // Precedes the link to K-Bibel.de, which serves the digital text.
+      arndtDigitalText: "texto digital de la Familia de los Sagrados Corazones de Jesús y María (FJM), vía",
       and: "y",
       // Joins the parts of a credit; French sets a no-break space before it.
       semicolon: "; ",
@@ -187,6 +189,7 @@ export const UI = {
       italian: "Włoski",
       german: "Niemiecki",
       digitalText: "tekst cyfrowy",
+      arndtDigitalText: "tekst cyfrowy Rodziny Najświętszych Serc Jezusa i Maryi (FJM), za pośrednictwem",
       and: "i",
       semicolon: "; ",
       publicDomain: "domena publiczna",
@@ -281,6 +284,7 @@ export const UI = {
       italian: "Italian",
       german: "German",
       digitalText: "digital text",
+      arndtDigitalText: "digital text by the Family of the Sacred Hearts of Jesus and Mary (FJM), via",
       and: "and",
       semicolon: "; ",
       publicDomain: "public domain",
@@ -373,6 +377,7 @@ export const UI = {
       italian: "Italien",
       german: "Allemand",
       digitalText: "texte numérique",
+      arndtDigitalText: "texte numérique de la Famille des Sacrés-Cœurs de Jésus et de Marie (FJM), via",
       and: "et",
       semicolon: "\u00a0; ",
       publicDomain: "domaine public",
@@ -465,6 +470,7 @@ export const UI = {
       italian: "Italiano",
       german: "Tedesco",
       digitalText: "testo digitale",
+      arndtDigitalText: "testo digitale della Famiglia dei Sacri Cuori di Gesù e Maria (FJM), tramite",
       and: "e",
       semicolon: "; ",
       publicDomain: "pubblico dominio",
@@ -534,7 +540,7 @@ export const UI = {
     },
     about: {
       arndt:
-        "Joseph Franz von Allioli übersetzte die Evangelien aus der lateinischen Vulgata ins Deutsche. Hier lesen Sie die von Augustin Arndt SJ bearbeitete Fassung von 1914. Die Übersetzung folgt dem lateinischen Text eng und lässt sich daher gut mit ihm vergleichen. Formen wie „geheiliget“ und „Kniee“ bewahren den Sprachgebrauch der Zeit. Die digitale Textfassung stammt von K-Bibel.de.",
+        "Joseph Franz von Allioli übersetzte die Evangelien aus der lateinischen Vulgata ins Deutsche. Hier lesen Sie die von Augustin Arndt SJ bearbeitete Fassung von 1914. Die Übersetzung folgt dem lateinischen Text eng und lässt sich daher gut mit ihm vergleichen. Formen wie „geheiliget“ und „Kniee“ bewahren den Sprachgebrauch der Zeit. Den Text digitalisierte die Familie der Heiligen Herzen Jesu und Mariens (FJM); Euangelia bezieht ihn von K-Bibel.de.",
     },
     catena: {
       title: "Kommentar der Kirchenväter",
@@ -559,6 +565,7 @@ export const UI = {
       italian: "Italienisch",
       german: "Deutsch",
       digitalText: "digitaler Text",
+      arndtDigitalText: "digitaler Text der Familie der Heiligen Herzen Jesu und Mariens (FJM), via",
       and: "und",
       semicolon: "; ",
       publicDomain: "gemeinfrei",
