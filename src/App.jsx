@@ -604,11 +604,11 @@ function App() {
   // another, verse by verse (App.css).
   const stacked =
     readerWidth !== null && !fitsSideBySide(readerWidth, visibleColumns.length, fontScale);
-  // A new size, other texts or another width lay the text out anew: the
-  // reader stays on the verse they were reading.
+  // On phones, switching the commentary on or off also changes the width
+  // of the text: the margin makes room for the asterisks.
   useKeepPlace(
     navRef,
-    `${readerWidth} ${fontScale} ${visibleColumns.map((column) => column.id).join()}`,
+    `${readerWidth} ${fontScale} ${showCatena} ${visibleColumns.map((column) => column.id).join()}`,
     isDaily ? `daily ${dailyDate} ${chosenOption}` : `reader ${selectedGospel}`,
   );
 
@@ -1263,6 +1263,7 @@ function App() {
 
       <main
         ref={readerRef}
+        data-catena={showCatena ? "" : undefined}
         className={`reader ${visibleColumns.length > 1 ? "is-multi" : "is-single"}${stacked ? " is-stacked" : ""}`}
       >
         {loadError ? (

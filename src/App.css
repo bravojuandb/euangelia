@@ -2100,10 +2100,10 @@
     margin-top: 0;
   }
 
-  /* Room in the narrow margin for the asterisk beside the number, while the
-     commentary is on. */
-  .reader:has(.note-marker) .parallel-cell,
-  .reader:has(.note-marker) .parallel-verse-row::before {
+  /* Make room for the asterisks as soon as the commentary is switched on.
+     Waiting for them to load would rewrap the text and move the verse. */
+  .reader[data-catena] .parallel-cell,
+  .reader[data-catena] .parallel-verse-row::before {
     padding-left: 18px;
   }
 
