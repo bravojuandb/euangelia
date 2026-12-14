@@ -1,6 +1,44 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseLocation, readerLocation, readingPlace, vernacularInLanguage } from "./settings.js";
+import { COLUMN_IDS } from "./config.js";
+import {
+  parseLocation,
+  readerLocation,
+  readerSettings,
+  readingPlace,
+  vernacularInLanguage,
+} from "./settings.js";
+
+test("invalid saved columns restore all three texts and keep the other settings", () => {
+  const settings = {
+    gospel: "luke",
+    vernacular: "torres-amat",
+    fontScale: 1.2,
+    welcomed: true,
+    view: "daily",
+    catena: true,
+  };
+  for (const columns of [undefined, null, false, 1, "greek", { greek: true }, [], ["unknown"]]) {
+    assert.deepEqual(readerSettings({ ...settings, columns }, "arndt"), {
+      ...settings,
+      columns: COLUMN_IDS,
+    });
+  }
+});
+
+test("saved columns keep the known texts once each, in reading order", () => {
+  const columns = ["latin", null, "unknown", "greek", "latin"];
+  assert.deepEqual(readerSettings({ columns }, "arndt").columns, ["greek", "latin"]);
+  assert.deepEqual(readerSettings({ columns: ["latin"] }, "arndt").columns, ["latin"]);
+});
+
+test("only a translation id can name a former translation", () => {
+  for (const vernacular of [{ toString: null }, ["spanish"], null, "unknown"]) {
+    assert.equal(readerSettings({ vernacular }, "arndt").vernacular, "arndt");
+  }
+  assert.equal(readerSettings({ vernacular: "spanish" }, "arndt").vernacular, "torres-amat");
+  assert.equal(readerSettings({ vernacular: "kjv" }, "arndt").vernacular, "douay-rheims");
+});
 
 test("the place left off in the Gospel last read", () => {
   assert.deepEqual(readingPlace({ gospel: "john", chapter: 3, verse: 16 }, "john"), {
