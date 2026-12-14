@@ -23,12 +23,13 @@ import IMITATIO from "./imitatio.json";
 import { useCatena, useGospelData, useLectionary } from "./data.js";
 import ParallelReader from "./ParallelReader.jsx";
 import { ScrollArrows } from "./ScrollArrows.jsx";
+import { useToday } from "./useToday.js";
 import { useTuckingNav } from "./useTuckingNav.js";
 import { useWidth } from "./useWidth.js";
 import { WelcomeDialog } from "./WelcomeDialog.jsx";
 import { UI } from "./i18n.js";
 import { fitsSideBySide } from "./layout.js";
-import { lectionaryEntry, liturgicalDay, todayISO } from "./liturgy.js";
+import { lectionaryEntry, liturgicalDay } from "./liturgy.js";
 import { COLUMN_WORDS, LITURGY, longDate } from "./liturgyText.js";
 import {
   loadReadingPlace,
@@ -366,7 +367,14 @@ function App() {
   const words = LITURGY[currentVernacular.lang];
 
   const isDaily = view === "daily";
-  const today = todayISO();
+  const today = useToday(() => {
+    // Only a reading that follows today changes at midnight.
+    if (isDaily && dailyDate === null) {
+      setChosenOption(null);
+      setTarget(null);
+      setOpenNote(null);
+    }
+  });
   const shownDate = dailyDate ?? today;
   const lectionary = useLectionary(isDaily);
   const day = useMemo(() => (isDaily ? liturgicalDay(shownDate) : null), [isDaily, shownDate]);
@@ -603,7 +611,7 @@ function App() {
   useKeepPlace(
     navRef,
     `${readerWidth} ${fontScale} ${showCatena} ${visibleColumns.map((column) => column.id).join()}`,
-    isDaily ? `daily ${dailyDate} ${chosenOption}` : `reader ${selectedGospel}`,
+    isDaily ? `daily ${shownDate} ${chosenOption}` : `reader ${selectedGospel}`,
   );
 
   // The Gospel's name at the head of the text, in the languages of the columns
