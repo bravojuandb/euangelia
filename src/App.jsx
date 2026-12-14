@@ -458,6 +458,9 @@ function App() {
       if (!place) {
         return;
       }
+      // A new address supersedes any jump still waiting for the text,
+      // even within the same Gospel or when leaving the reader.
+      pendingPlaceRef.current = null;
       if (place.lang) {
         setSelectedVernacular((current) => vernacularInLanguage(place.lang, current));
         setColumns(withVernacular);
@@ -473,31 +476,22 @@ function App() {
         setTarget(null);
         return;
       }
+      setView("reader");
+      setSelectedGospel(place.gospel);
       setTarget(place.verse ? { chapter: place.chapter, verse: place.verse } : null);
       setReferenceDraft(null);
-      if (view === "daily") {
-        // The reader is not on the page yet: scroll once it is.
-        setView("reader");
-        pendingPlaceRef.current = place.chapter ? place : null;
-        setSelectedGospel(place.gospel);
-        if (!place.chapter) {
-          window.scrollTo({ top: 0 });
-        }
-        return;
-      }
-      if (place.gospel === selectedGospel) {
-        if (place.chapter) {
-          scrollToPlace(place.chapter, place.verse);
-        }
-        return;
-      }
-      pendingPlaceRef.current = place.chapter ? place : null;
-      setSelectedGospel(place.gospel);
       setReferenceError("");
+      if (!place.chapter) {
+        window.scrollTo({ top: 0 });
+      } else if (view === "reader" && place.gospel === selectedGospel && allTextsShown) {
+        scrollToPlace(place.chapter, place.verse);
+      } else {
+        pendingPlaceRef.current = place;
+      }
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
-  }, [selectedGospel, view]);
+  }, [selectedGospel, view, allTextsShown]);
 
   useEffect(() => {
     saveSettings({
@@ -773,6 +767,7 @@ function App() {
     if (!scrollToPlace(chapter, verse)) {
       return false;
     }
+    pendingPlaceRef.current = null;
     setTarget(verse ? { chapter, verse } : null);
     setReferenceDraft(null);
     setReferenceError("");
@@ -825,6 +820,7 @@ function App() {
   // The Gospel of a day; null is today.
   function openDay(date) {
     const next = date === today ? null : date;
+    pendingPlaceRef.current = null;
     setView("daily");
     setDailyDate(next);
     setChosenOption(null);
@@ -851,6 +847,7 @@ function App() {
     setReferenceError("");
     // The address of the day's Gospel names the day, not a verse.
     if (!isDaily) {
+      pendingPlaceRef.current = null;
       writeLocation(selectedGospel, verse.chapter, isTarget ? null : verse.verse);
     }
   }
