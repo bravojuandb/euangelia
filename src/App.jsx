@@ -35,6 +35,8 @@ import {
   loadReadingPlace,
   loadSettings,
   parseLocation,
+  readerLocation,
+  rememberDailyReading,
   saveReadingPlace,
   saveSettings,
   vernacularInLanguage,
@@ -248,7 +250,7 @@ function withVernacular(columns) {
 
 function initialState() {
   const settings = loadSettings();
-  const place = parseLocation(window.location.hash);
+  const place = readerLocation(window.location.hash, history.state);
   // An address decides the view; without one, the page opens as it was left.
   const daily = place ? Boolean(place.daily) : settings.view === "daily";
   return {
@@ -260,6 +262,7 @@ function initialState() {
     welcomed: settings.welcomed || Boolean(place?.lang),
     view: daily ? "daily" : "reader",
     date: place?.daily ? place.date : null,
+    option: place?.option ?? null,
     gospel: place?.gospel ?? settings.gospel,
     place: place?.chapter ? { chapter: place.chapter, verse: place.verse } : null,
     // Without an address, the Gospel opens where the reader left off.
@@ -344,7 +347,7 @@ function App() {
   // The day whose Gospel is read; null is today.
   const [dailyDate, setDailyDate] = useState(initial.date);
   // Which of the day's Gospels is shown; null is the one the Lectionary puts first.
-  const [chosenOption, setChosenOption] = useState(null);
+  const [chosenOption, setChosenOption] = useState(initial.option);
   const navRef = useRef(null);
   const chipsRef = useRef(null);
   const guideRef = useRef(null);
@@ -382,7 +385,9 @@ function App() {
     () => (day && lectionary.entries ? lectionaryEntry(lectionary.entries, day) : null),
     [day, lectionary.entries],
   );
-  const optionIndex = chosenOption ?? entry?.main ?? 0;
+  // An option saved in the history may no longer be in the Lectionary.
+  const optionIndex =
+    chosenOption !== null && entry?.options[chosenOption] ? chosenOption : (entry?.main ?? 0);
   const reading = entry?.options[optionIndex] ?? null;
 
   // The Gospel on the page: the chosen one, or the day's reading.
@@ -458,11 +463,17 @@ function App() {
     }
   }, []);
 
+  useEffect(() => {
+    if (reading) {
+      rememberDailyReading(shownDate, optionIndex);
+    }
+  }, [reading, shownDate, optionIndex]);
+
   // An address edited by hand, or back/forward between shared links, or a
   // link on the page ("Read it in context").
   useEffect(() => {
     const onHashChange = () => {
-      const place = parseLocation(window.location.hash);
+      const place = readerLocation(window.location.hash, history.state);
       if (!place) {
         return;
       }
@@ -480,7 +491,7 @@ function App() {
         }
         setView("daily");
         setDailyDate(place.date);
-        setChosenOption(null);
+        setChosenOption(place.option ?? null);
         setTarget(null);
         return;
       }

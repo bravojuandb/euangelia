@@ -6,7 +6,7 @@ import {
   GOSPEL_IDS,
   VERNACULARS,
 } from "./config.js";
-import { parseISODate } from "./liturgy.js";
+import { parseISODate, todayISO } from "./liturgy.js";
 
 // The two ways of reading: a whole Gospel, or the Gospel of the day.
 export const VIEWS = ["reader", "daily"];
@@ -135,6 +135,24 @@ function parsePlace(text) {
     chapter: chapterNumber,
     verse: chapterNumber ? number(verse) : null,
   };
+}
+
+// Keep the day's reading in this history entry. "Read it in context" opens
+// a new entry, so Back can restore the choice without changing shared links.
+export function rememberDailyReading(date, index) {
+  history.replaceState({ ...history.state, dailyReading: { date, index } }, "");
+}
+
+export function readerLocation(hash, state, today = todayISO()) {
+  const saved = state?.dailyReading;
+  // The reader can open on today's Gospel from the saved view, with no hash.
+  const place = !hash && isDailyDate(saved?.date) ? { daily: true, date: null } : parseLocation(hash);
+  // Today may have changed while the reader was in the full Gospel.
+  if (!place?.daily || saved?.date !== (place.date ?? today)) {
+    return place;
+  }
+  const { index } = saved;
+  return Number.isInteger(index) && index >= 0 ? { ...place, option: index } : place;
 }
 
 // Sent on the window when the page writes its own address. replaceState,
