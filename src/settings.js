@@ -45,14 +45,21 @@ function browserVernacular() {
   return FALLBACK_VERNACULAR;
 }
 
-// Stored settings are validated: an old or hand-edited value falls back to the default.
 export function loadSettings() {
-  const stored = readStorage();
-  const columns = COLUMN_IDS.filter((id) => stored.columns?.includes(id));
-  const vernacular = FORMER_VERNACULAR_IDS[stored.vernacular] ?? stored.vernacular;
+  return readerSettings(readStorage(), browserVernacular());
+}
+
+// Check each setting separately so that an old or hand-edited value leaves
+// the reader's other choices intact.
+export function readerSettings(stored, defaultVernacular) {
+  const columns = Array.isArray(stored.columns)
+    ? COLUMN_IDS.filter((id) => stored.columns.includes(id))
+    : [];
+  const id = stored.vernacular;
+  const vernacular = typeof id === "string" ? (FORMER_VERNACULAR_IDS[id] ?? id) : null;
   return {
     gospel: GOSPEL_IDS.includes(stored.gospel) ? stored.gospel : "john",
-    vernacular: VERNACULARS.some((v) => v.id === vernacular) ? vernacular : browserVernacular(),
+    vernacular: VERNACULARS.some((v) => v.id === vernacular) ? vernacular : defaultVernacular,
     columns: columns.length ? columns : COLUMN_IDS,
     fontScale: FONT_SCALES.includes(stored.fontScale) ? stored.fontScale : 1,
     welcomed: stored.welcomed === true,
