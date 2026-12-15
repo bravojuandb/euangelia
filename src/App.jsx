@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { version } from "../package.json";
 import "./App.css";
@@ -23,8 +23,9 @@ import IMITATIO from "./imitatio.json";
 import { useCatena, useGospelData, useLectionary } from "./data.js";
 import ParallelReader from "./ParallelReader.jsx";
 import { ScrollArrows } from "./ScrollArrows.jsx";
+import { useReaderNav } from "./useReaderNav.js";
+import { useReadingPosition } from "./useReadingPosition.js";
 import { useToday } from "./useToday.js";
-import { useTuckingNav } from "./useTuckingNav.js";
 import { useWidth } from "./useWidth.js";
 import { WelcomeDialog } from "./WelcomeDialog.jsx";
 import { UI } from "./i18n.js";
@@ -37,7 +38,6 @@ import {
   parseLocation,
   readerLocation,
   rememberDailyReading,
-  saveReadingPlace,
   saveSettings,
   vernacularInLanguage,
   writeDailyLocation,
@@ -54,179 +54,6 @@ function inSegments(row, segments) {
       (row.chapter > c1 || (row.chapter === c1 && row.verse >= v1)) &&
       (row.chapter < c2 || (row.chapter === c2 && row.verse <= v2)),
   );
-}
-
-function scrollBehavior() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-}
-
-// Scrolls to a chapter heading or a verse row; false if it is not on the page.
-function scrollToPlace(chapter, verse, behavior = scrollBehavior()) {
-  const element = document.getElementById(
-    verse ? `verse-${chapter}-${verse}` : `chapter-${chapter}`,
-  );
-  if (!element) {
-    return false;
-  }
-  element.scrollIntoView({ behavior, block: verse ? "center" : "start" });
-  return true;
-}
-
-// How far down the window the sticky nav and column headers reach, where
-// they show.
-function coveredTop(nav) {
-  return Math.max(
-    0,
-    ...[nav, document.querySelector(".parallel-header")]
-      .filter((element) => element && getComputedStyle(element).display !== "none")
-      .map((element) => element.getBoundingClientRect().bottom),
-  );
-}
-
-// The room left over the verse the reader comes back to.
-const RESUME_GAP = 8;
-
-// Back where the reader left off: the verse at the top of the text, just
-// under the sticky nav and column headers; the chapter's heading over it,
-// when it opens the chapter.
-function resumeAt(place, nav) {
-  const row = document.getElementById(`verse-${place.chapter}-${place.verse}`);
-  if (!row) {
-    return;
-  }
-  const divider = row.previousElementSibling;
-  const target = divider?.matches(".chapter-divider") ? divider : row;
-  window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top, behavior: "auto" });
-  // The nav and headers now stick to the top of the window: clear them.
-  window.scrollBy({ top: -(coveredTop(nav) + RESUME_GAP), behavior: "auto" });
-}
-
-// The verse at the top of the text: the first whose foot lies below the
-// sticky nav and column headers. Null at the head of the page, before the
-// text reaches them.
-function placeAtTop(nav) {
-  const rows = document.querySelectorAll(".reader .parallel-verse-row");
-  const line = coveredTop(nav) + RESUME_GAP + 1;
-  if (!rows.length || rows[0].getBoundingClientRect().top > line) {
-    return null;
-  }
-  let low = 0;
-  let high = rows.length - 1;
-  while (low < high) {
-    const middle = Math.floor((low + high) / 2);
-    if (rows[middle].getBoundingClientRect().bottom > line) {
-      high = middle;
-    } else {
-      low = middle + 1;
-    }
-  }
-  const [, chapter, verse] = rows[low].id.split("-");
-  return { chapter: Number(chapter), verse: Number(verse) };
-}
-
-// What the reader's place is measured on: the verses, and the lines of a
-// commentary open between them.
-const READING_BLOCKS = ".reader .parallel-verse-row, .reader .commentary-excerpt > *";
-
-// The point of the text at the top of the window, just under the sticky nav
-// and column headers: the block there, and how far into it the line falls
-// (or, in the space between two, how far over the next). The line is kept
-// as it was, in the window, so that a nav that grows or tucks away later
-// does not move the place. Null at the head of the page, before the text
-// reaches the line, and at its foot, past the text.
-function readingAnchor(nav) {
-  const blocks = document.querySelectorAll(READING_BLOCKS);
-  const line = coveredTop(nav) + RESUME_GAP + 1;
-  if (!blocks.length || blocks[0].getBoundingClientRect().top > line) {
-    return null;
-  }
-  let low = 0;
-  let high = blocks.length - 1;
-  while (low < high) {
-    const middle = Math.floor((low + high) / 2);
-    if (blocks[middle].getBoundingClientRect().bottom > line) {
-      high = middle;
-    } else {
-      low = middle + 1;
-    }
-  }
-  const block = blocks[low];
-  const { top, bottom, height } = block.getBoundingClientRect();
-  if (bottom <= line) {
-    return null;
-  }
-  return top < line
-    ? { block, line, gap: 0, into: (line - top) / height }
-    : { block, line, gap: top - line, into: 0 };
-}
-
-// The same point of the text back on the same line, once the text has been
-// laid out anew.
-function keepAnchor({ block, line, gap, into }) {
-  const { top, height } = block.getBoundingClientRect();
-  const shift = top - (line + gap - into * height);
-  if (Math.abs(shift) >= 1) {
-    window.scrollBy({ top: shift, behavior: "instant" });
-  }
-}
-
-// How long after the page last moved it is taken to be still moving: in a
-// smooth scroll to a chapter, or carried on by a finger.
-const STILL_AFTER = 150;
-
-// Keeps the reader's place when the text is laid out anew: at another size
-// (A−/A+), with texts shown or hidden, with its columns side by side or
-// stacked, in a window resized or a phone turned. The place is taken as the
-// reader scrolls, and put back once the new layout is in, before it is
-// painted. `layout` names the layout; `text`, what is being read: a place
-// taken in one text is not put back in another. A page on its way somewhere
-// is let be: a new layout then (another Gospel's texts arriving as the page
-// glides up to its head) must not stop it.
-function useKeepPlace(navRef, layout, text) {
-  const anchorRef = useRef(null);
-  const movedAtRef = useRef(-Infinity);
-  // Where putting the place back left the page. That scroll is not the
-  // reader's: the place stays as the reader left it, on its line, until the
-  // reader moves on. Taken anew, it would slip to the line of the new
-  // layout (stacked, the column headers are gone and the line is higher).
-  const keptAtRef = useRef(null);
-
-  useEffect(() => {
-    let frame = 0;
-    const take = () => {
-      frame = 0;
-      if (window.scrollY === keptAtRef.current) {
-        return;
-      }
-      keptAtRef.current = null;
-      const anchor = readingAnchor(navRef.current);
-      anchorRef.current = anchor && { ...anchor, text };
-    };
-    const schedule = () => {
-      if (window.scrollY !== keptAtRef.current) {
-        movedAtRef.current = performance.now();
-      }
-      if (!frame) {
-        frame = requestAnimationFrame(take);
-      }
-    };
-    window.addEventListener("scroll", schedule, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      cancelAnimationFrame(frame);
-    };
-  }, [navRef, text]);
-
-  useLayoutEffect(() => {
-    const anchor = anchorRef.current;
-    const still = performance.now() - movedAtRef.current > STILL_AFTER;
-    if (still && anchor?.text === text && anchor.block.isConnected) {
-      keepAnchor(anchor);
-      keptAtRef.current = window.scrollY;
-    }
-    // Only a new layout moves the text; `text` is read, not watched.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [layout]);
 }
 
 // An address that names a language, "#de/john/3", has done its work once the
@@ -270,48 +97,6 @@ function initialState() {
   };
 }
 
-// The chapter whose divider has scrolled past the bottom of the sticky nav.
-function useCurrentChapter(chapters, navRef) {
-  const [current, setCurrent] = useState(null);
-
-  useEffect(() => {
-    if (!chapters.length) {
-      return undefined;
-    }
-
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const line = (navRef.current?.getBoundingClientRect().bottom ?? 0) + 100;
-      let found = chapters[0];
-      for (const chapter of chapters) {
-        const divider = document.getElementById(`chapter-${chapter}`);
-        if (!divider || divider.getBoundingClientRect().top > line) {
-          break;
-        }
-        found = chapter;
-      }
-      setCurrent(found);
-    };
-    const schedule = () => {
-      if (!frame) {
-        frame = requestAnimationFrame(update);
-      }
-    };
-
-    schedule();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    };
-  }, [chapters, navRef]);
-
-  return chapters.includes(current) ? current : (chapters[0] ?? null);
-}
-
 // A link to another site, opened in a new tab so the reader keeps their place.
 function ExternalLink({ href, children }) {
   return (
@@ -348,20 +133,10 @@ function App() {
   const [dailyDate, setDailyDate] = useState(initial.date);
   // Which of the day's Gospels is shown; null is the one the Lectionary puts first.
   const [chosenOption, setChosenOption] = useState(initial.option);
-  const navRef = useRef(null);
-  const chipsRef = useRef(null);
   const guideRef = useRef(null);
   const settingsSheetRef = useRef(null);
-  const dailyHeadingRef = useRef(null);
   // The reader's width, which decides whether its texts fit side by side.
   const [readerRef, readerWidth] = useWidth();
-  // A place to scroll to once its Gospel has loaded: from the address, or
-  // where the reader left off (`resume`).
-  const pendingPlaceRef = useRef(
-    initial.view !== "reader"
-      ? null
-      : (initial.place ?? (initial.resume && { ...initial.resume, resume: true })),
-  );
 
   const currentVernacular = VERNACULARS.find(
     (vernacular) => vernacular.id === selectedVernacular,
@@ -406,55 +181,6 @@ function App() {
     : VERNACULARS.find((vernacular) => data.text(vernacular.id));
   const allTextsShown = Boolean(data.verses) && textNames.every((name) => data.text(name));
 
-  // Jump to the place named in the address, or back to where the reader
-  // left off, once its text is on the page.
-  useEffect(() => {
-    const place = pendingPlaceRef.current;
-    if (!allTextsShown || !place) {
-      return;
-    }
-    pendingPlaceRef.current = null;
-    if (place.resume) {
-      resumeAt(place, navRef.current);
-    } else {
-      scrollToPlace(place.chapter, place.verse, "auto");
-    }
-    // The Gospel and the view are dependencies too: a Gospel already loaded
-    // is ready at once.
-  }, [allTextsShown, selectedGospel, view]);
-
-  // Where the reader is in the Gospel, kept as they read: a moment after
-  // the page stops scrolling, and when it is left. Only in the reader:
-  // the Gospel of the day is read from its start.
-  useEffect(() => {
-    if (isDaily || !allTextsShown) {
-      return undefined;
-    }
-    let timer = 0;
-    const save = () => {
-      timer = 0;
-      const place = placeAtTop(navRef.current);
-      saveReadingPlace(place && { gospel: selectedGospel, ...place });
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      timer = setTimeout(save, 500);
-    };
-    const onHide = () => {
-      if (document.visibilityState === "hidden") {
-        clearTimeout(timer);
-        save();
-      }
-    };
-    window.addEventListener("scroll", schedule, { passive: true });
-    document.addEventListener("visibilitychange", onHide);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("scroll", schedule);
-      document.removeEventListener("visibilitychange", onHide);
-    };
-  }, [isDaily, allTextsShown, selectedGospel]);
-
   // The language of the opening address is already applied (initialState).
   useEffect(() => {
     const place = parseLocation(window.location.hash);
@@ -468,49 +194,6 @@ function App() {
       rememberDailyReading(shownDate, optionIndex);
     }
   }, [reading, shownDate, optionIndex]);
-
-  // An address edited by hand, or back/forward between shared links, or a
-  // link on the page ("Read it in context").
-  useEffect(() => {
-    const onHashChange = () => {
-      const place = readerLocation(window.location.hash, history.state);
-      if (!place) {
-        return;
-      }
-      // A new address supersedes any jump still waiting for the text,
-      // even within the same Gospel or when leaving the reader.
-      pendingPlaceRef.current = null;
-      if (place.lang) {
-        setSelectedVernacular((current) => vernacularInLanguage(place.lang, current));
-        setColumns(withVernacular);
-        dropLanguageFromAddress(place);
-      }
-      if (place.daily) {
-        if (view !== "daily") {
-          window.scrollTo({ top: 0 });
-        }
-        setView("daily");
-        setDailyDate(place.date);
-        setChosenOption(place.option ?? null);
-        setTarget(null);
-        return;
-      }
-      setView("reader");
-      setSelectedGospel(place.gospel);
-      setTarget(place.verse ? { chapter: place.chapter, verse: place.verse } : null);
-      setReferenceDraft(null);
-      setReferenceError("");
-      if (!place.chapter) {
-        window.scrollTo({ top: 0 });
-      } else if (view === "reader" && place.gospel === selectedGospel && allTextsShown) {
-        scrollToPlace(place.chapter, place.verse);
-      } else {
-        pendingPlaceRef.current = place;
-      }
-    };
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
-  }, [selectedGospel, view, allTextsShown]);
 
   useEffect(() => {
     saveSettings({
@@ -530,40 +213,6 @@ function App() {
     document.title = `${pageTitle} · EUANGELIA`;
   }, [currentVernacular.lang, pageTitle]);
 
-  // Sticky column headers and scroll targets sit below the sticky nav.
-  useEffect(() => {
-    const nav = navRef.current;
-    const observer = new ResizeObserver(() => {
-      document.documentElement.style.setProperty("--nav-height", `${nav.offsetHeight}px`);
-    });
-    observer.observe(nav);
-    return () => observer.disconnect();
-  }, []);
-
-  // The nav is marked with `data-stuck` while it sticks to the top of the
-  // screen: App.css then makes it solid, so what scrolls under its faded
-  // ends (the top of the frame) stays hidden. With the root's top edge a
-  // pixel lower, the stuck nav is no longer wholly inside it.
-  useEffect(() => {
-    const nav = navRef.current;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const stuck = entry.intersectionRatio < 1 && entry.boundingClientRect.top <= 0;
-        if (stuck) {
-          nav.dataset.stuck = "";
-        } else {
-          delete nav.dataset.stuck;
-        }
-      },
-      { rootMargin: "-1px 0px 0px 0px", threshold: 1 },
-    );
-    observer.observe(nav);
-    return () => observer.disconnect();
-  }, []);
-
-  // Phones: the nav slides away while reading down and returns on the way up.
-  useTuckingNav(navRef);
-
   const rows = useMemo(
     () =>
       (data.verses ?? NO_VERSES).map(([chapter, verse], index) => ({ chapter, verse, index })),
@@ -572,17 +221,7 @@ function App() {
 
   // Each chapter once, in reading order.
   const chapters = useMemo(() => [...new Set(rows.map((row) => row.chapter))], [rows]);
-  const currentChapter = useCurrentChapter(chapters, navRef);
-
-  // Keep the current chapter chip in view when the chips overflow.
-  useEffect(() => {
-    const list = chipsRef.current;
-    const chip = list?.querySelector('[aria-current="true"]');
-    if (!list || !chip) {
-      return;
-    }
-    list.scrollTo({ left: chip.offsetLeft - (list.clientWidth - chip.offsetWidth) / 2 });
-  }, [currentChapter]);
+  const { navRef, chipsRef, currentChapter } = useReaderNav(chapters);
 
   const columnDefs = {
     vernacular: {
@@ -617,13 +256,49 @@ function App() {
   // another, verse by verse (App.css).
   const stacked =
     readerWidth !== null && !fitsSideBySide(readerWidth, visibleColumns.length, fontScale);
-  // On phones, switching the commentary on or off also changes the width
-  // of the text: the margin makes room for the asterisks.
-  useKeepPlace(
+  const { dailyHeadingRef, ...position } = useReadingPosition({
     navRef,
-    `${readerWidth} ${fontScale} ${showCatena} ${visibleColumns.map((column) => column.id).join()}`,
-    isDaily ? `daily ${shownDate} ${chosenOption}` : `reader ${selectedGospel}`,
-  );
+    initial,
+    gospel: selectedGospel,
+    isDaily,
+    allTextsShown,
+    // On phones, switching the commentary on or off also changes the width
+    // of the text. The margin makes room for the asterisks.
+    layout: `${readerWidth} ${fontScale} ${showCatena} ${visibleColumns.map((column) => column.id).join()}`,
+    text: isDaily ? `daily ${shownDate} ${chosenOption}` : `reader ${selectedGospel}`,
+  });
+
+  // An address edited by hand, or back/forward between shared links, or a
+  // link on the page ("Read it in context").
+  const onHashChange = useEffectEvent(() => {
+    const place = readerLocation(window.location.hash, history.state);
+    if (!place) {
+      return;
+    }
+    if (place.lang) {
+      setSelectedVernacular((current) => vernacularInLanguage(place.lang, current));
+      setColumns(withVernacular);
+      dropLanguageFromAddress(place);
+    }
+    position.followAddress(place);
+    if (place.daily) {
+      setView("daily");
+      setDailyDate(place.date);
+      setChosenOption(place.option ?? null);
+      setTarget(null);
+      return;
+    }
+    setView("reader");
+    setSelectedGospel(place.gospel);
+    setTarget(place.verse ? { chapter: place.chapter, verse: place.verse } : null);
+    setReferenceDraft(null);
+    setReferenceError("");
+  });
+  useEffect(() => {
+    const listener = () => onHashChange();
+    window.addEventListener("hashchange", listener);
+    return () => window.removeEventListener("hashchange", listener);
+  }, []);
 
   // The Gospel's name at the head of the text, in the languages of the columns
   // shown: the translation's in red, then the Greek and the Latin under it.
@@ -703,15 +378,7 @@ function App() {
   // sticky nav or column headers).
   function closeNote(row) {
     flushSync(() => setOpenNote(null));
-    const marker = document.querySelector(`#verse-${row.chapter}-${row.verse} .note-marker`);
-    if (!marker) {
-      return;
-    }
-    const { top, bottom } = marker.getBoundingClientRect();
-    if (top < coveredTop(navRef.current) || bottom > window.innerHeight) {
-      scrollToPlace(row.chapter, row.verse, "auto");
-    }
-    marker.focus({ preventScroll: true });
+    position.focusNoteMarker(row);
   }
 
   // Escape closes the commentary open, as its buttons do; but not from a
@@ -783,10 +450,9 @@ function App() {
   const referenceExample = ui.fieldReference(...currentGospel.example);
 
   function goTo(chapter, verse = null) {
-    if (!scrollToPlace(chapter, verse)) {
+    if (!position.goTo(chapter, verse)) {
       return false;
     }
-    pendingPlaceRef.current = null;
     setTarget(verse ? { chapter, verse } : null);
     setReferenceDraft(null);
     setReferenceError("");
@@ -817,9 +483,8 @@ function App() {
     setTarget(null);
     setReferenceDraft(null);
     setReferenceError("");
-    pendingPlaceRef.current = null;
     writeLocation(id);
-    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+    position.startGospel();
   }
 
   function selectVernacular(id) {
@@ -839,20 +504,12 @@ function App() {
   // The Gospel of a day; null is today.
   function openDay(date) {
     const next = date === today ? null : date;
-    pendingPlaceRef.current = null;
     setView("daily");
     setDailyDate(next);
     setChosenOption(null);
     setTarget(null);
     writeDailyLocation(next);
-    // From a Gospel, the day opens at the top; from another day, back to the
-    // top of the reading if the reader had scrolled into it.
-    const heading = dailyHeadingRef.current;
-    if (!isDaily) {
-      window.scrollTo({ top: 0 });
-    } else if (heading && heading.getBoundingClientRect().top < 0) {
-      heading.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
-    }
+    position.startDay();
   }
 
   function toggleVerse(verse) {
@@ -866,7 +523,7 @@ function App() {
     setReferenceError("");
     // The address of the day's Gospel names the day, not a verse.
     if (!isDaily) {
-      pendingPlaceRef.current = null;
+      position.cancelJump();
       writeLocation(selectedGospel, verse.chapter, isTarget ? null : verse.verse);
     }
   }
