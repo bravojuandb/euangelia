@@ -1,0 +1,127 @@
+import { expect, test } from "@playwright/test";
+
+// Keep one file pending until the reader has reached the point under test.
+async function openWhileLoading(page, address, file) {
+  const { promise, resolve } = Promise.withResolvers();
+  await page.route(file, async (route) => {
+    await promise;
+    await route.continue();
+  });
+  const requested = page.waitForRequest(file);
+  await page.goto(address);
+  await requested;
+  return resolve;
+}
+
+test("the last verse asked for wins while the Gospel loads", async ({ page }) => {
+  const release = await openWhileLoading(page, "/#en/john/3/16", "/data/john/verses.json");
+  await expect(page).toHaveURL(/#john\/3\/16$/);
+  await page.goto("/#john/20/5");
+  await expect(page.locator("#reference")).toHaveValue("20:5");
+  release();
+  await expect(page.locator("#verse-20-5.is-target")).toBeInViewport();
+
+  await page.goto("/#john");
+  await expect(page.locator("h1")).toBeInViewport();
+  await expect(page.locator("#reference")).toHaveValue("");
+});
+
+test("the commentary leaves the verse in place on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 780 });
+  await page.addInitScript(() => {
+    localStorage.setItem("euangelia:settings", JSON.stringify({ catena: true }));
+  });
+  const release = await openWhileLoading(page, "/#es/matthew/26/65", "/data/matthew/catena.es.json");
+  const verse = page.locator("#verse-26-65");
+  await expect(verse).toBeInViewport();
+  await page.evaluate(() => document.fonts.ready);
+  const before = await verse.boundingBox();
+  release();
+  await expect(page.locator(".note-marker").first()).toBeVisible();
+  expect((await verse.boundingBox()).y).toBeCloseTo(before.y, 0);
+});
+
+test("the reader resumes where it left off, even with the three texts stacked", async ({ page }) => {
+  await page.goto("/#en/john/6/51");
+  await expect(page.locator("#verse-6-51")).toBeInViewport();
+  // The reader saves the verse at the top once scrolling has stopped.
+  const place = () => page.evaluate(() => JSON.parse(localStorage.getItem("euangelia:place")));
+  await expect.poll(place).toMatchObject({ gospel: "john", chapter: 6 });
+  const row = `#verse-6-${(await place()).verse}`;
+
+  await page.setViewportSize({ width: 375, height: 780 });
+  await expect(page.locator(".parallel-header").first()).toBeHidden();
+  await expect(page.locator(row)).toBeInViewport();
+
+  const visit = await page.context().newPage();
+  await visit.setViewportSize({ width: 375, height: 780 });
+  await visit.goto("/");
+  await expect(visit.locator(row)).toBeInViewport();
+});
+
+test("Back from the full Gospel restores the Mass chosen for Christmas", async ({ page }) => {
+  await page.goto("/#en/2026-12-25");
+  const dawn = page.getByRole("button", { name: /Mass at Dawn/ });
+  const context = page.getByRole("link", { name: "Read it in context" });
+  await dawn.click();
+  await expect(context).toHaveAttribute("href", "#luke/2/15");
+  await context.click();
+  await expect(page.locator("#verse-2-15.is-target")).toBeInViewport();
+
+  await page.goBack();
+  await expect(page).toHaveURL(/#2026-12-25$/);
+  await expect(dawn).toHaveAttribute("aria-pressed", "true");
+  await expect(context).toHaveAttribute("href", "#luke/2/15");
+});
+
+test("today's Gospel changes at local midnight", async ({ page }) => {
+  await page.clock.install({ time: new Date("2026-12-25T23:55:00+01:00") });
+  await page.goto("/#en/today");
+  const date = page.getByLabel("Date", { exact: true });
+  await expect(date).toHaveValue("2026-12-25");
+  await page.getByRole("button", { name: /Mass at Dawn/ }).click();
+  await expect(page.locator("#verse-2-15")).toBeVisible();
+
+  await page.clock.fastForward(6 * 60 * 1000);
+  await expect(date).toHaveValue("2026-12-26");
+  await expect(page.locator(".daily-context")).toHaveAttribute("href", "#matthew/10/17");
+  await expect(page.locator("#verse-10-17")).toBeVisible();
+  await expect(page).toHaveURL(/#today$/);
+});
+
+test("a verse link on a chapter page clears the column headings", async ({ page }) => {
+  await page.goto("/juan/3/#v7");
+  await page.evaluate(() => document.fonts.ready);
+  const verse = page.locator("#v7");
+  await expect(verse).toBeInViewport();
+  const header = await page.locator(".parallel-header").first().boundingBox();
+  expect((await verse.boundingBox()).y).toBeGreaterThanOrEqual(header.y + header.height);
+
+  await page.getByRole("link", { name: /Abrir en el lector/ }).first().click();
+  await expect(page).toHaveURL(/#john\/3$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.locator("#chapter-3")).toBeInViewport();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the reader recovers from invalid settings and keeps a new choice of columns", async ({ page }) => {
+  await page.goto("/juan/3/");
+  await page.evaluate(() => {
+    const settings = { welcomed: true, columns: false, vernacular: { toString: null } };
+    localStorage.setItem("euangelia:settings", JSON.stringify(settings));
+  });
+  await page.goto("/");
+  const verse = page.locator("#verse-3-16");
+  await expect(verse.locator("article")).toHaveCount(3);
+  await page.getByRole("button", { name: "Greek", exact: true }).click();
+  const reference = page.getByRole("textbox", { name: /Go to a chapter and verse/ });
+  await reference.fill("3:16");
+  await reference.press("Enter");
+  await expect(page).toHaveURL(/#john\/3\/16$/);
+  await expect(verse).toBeInViewport();
+
+  await page.reload();
+  await expect(verse).toBeInViewport();
+  await expect(verse.locator("article")).toHaveCount(2);
+  await expect(verse.locator(".greek-text")).toHaveCount(0);
+});
