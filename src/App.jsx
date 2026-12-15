@@ -12,16 +12,16 @@ import {
   FONT_SCALES,
   GOSPELS,
   LANG,
-  VERNACULAR_LANGUAGES,
   VERNACULARS,
   catenaLanguage,
   gospelPagePath,
 } from "./config.js";
 import { CommentaryPanel } from "./Commentary.jsx";
 import { DailyHeading, DailyNav } from "./DailyGospel.jsx";
-import IMITATIO from "./imitatio.json";
 import { useCatena, useGospelData, useLectionary } from "./data.js";
+import { GospelNav } from "./GospelNav.jsx";
 import ParallelReader from "./ParallelReader.jsx";
+import { ReaderHeader, ReadingToggles } from "./ReaderControls.jsx";
 import { ScrollArrows } from "./ScrollArrows.jsx";
 import { useReaderNav } from "./useReaderNav.js";
 import { useReadingPosition } from "./useReadingPosition.js";
@@ -43,7 +43,7 @@ import {
   writeDailyLocation,
   writeLocation,
 } from "./settings.js";
-import { parseReference, toGreekNumeral, toRomanNumeral } from "./text.js";
+import { toGreekNumeral, toRomanNumeral } from "./text.js";
 
 const NO_VERSES = [];
 
@@ -108,21 +108,14 @@ function ExternalLink({ href, children }) {
 
 function App() {
   const [initial] = useState(initialState);
-  // A sentence of the Imitation of Christ under the title, new on each visit.
-  const [motto] = useState(() => IMITATIO[Math.floor(Math.random() * IMITATIO.length)]);
   const [selectedGospel, setSelectedGospel] = useState(initial.gospel);
   const [selectedVernacular, setSelectedVernacular] = useState(initial.vernacular);
   const [columns, setColumns] = useState(initial.columns);
   const [fontScale, setFontScale] = useState(initial.fontScale);
   const [welcomed, setWelcomed] = useState(initial.welcomed);
   const [target, setTarget] = useState(initial.place?.verse ? initial.place : null);
-  // What the reader is typing in the reference field; null when not typing,
-  // and the field shows the verse marked.
-  const [referenceDraft, setReferenceDraft] = useState(null);
-  // A click into the reference field: its mouseup must not undo the
-  // selection made on focus.
-  const keepSelectionRef = useRef(false);
-  const [referenceError, setReferenceError] = useState("");
+  // A draft and any error in it. Without a draft the field shows the marked verse.
+  const [reference, setReference] = useState(null);
   // "reader": a whole Gospel; "daily": the Gospel of a day.
   const [view, setView] = useState(initial.view);
   // The commentary of the Fathers (the Catena Aurea) beside the verses.
@@ -134,7 +127,6 @@ function App() {
   // Which of the day's Gospels is shown; null is the one the Lectionary puts first.
   const [chosenOption, setChosenOption] = useState(initial.option);
   const guideRef = useRef(null);
-  const settingsSheetRef = useRef(null);
   // The reader's width, which decides whether its texts fit side by side.
   const [readerRef, readerWidth] = useWidth();
 
@@ -291,8 +283,7 @@ function App() {
     setView("reader");
     setSelectedGospel(place.gospel);
     setTarget(place.verse ? { chapter: place.chapter, verse: place.verse } : null);
-    setReferenceDraft(null);
-    setReferenceError("");
+    setReference(null);
   });
   useEffect(() => {
     const listener = () => onHashChange();
@@ -440,38 +431,14 @@ function App() {
     !loadError &&
     (visibleColumns.length === 0 || (isDaily && (!reading || dailyRows.length === 0)));
 
-  // The reference field shows the verse marked, by a click or by a jump to
-  // it, so the reader sees where it is and can come back to it ("Go");
-  // empty, with its example, when no verse is. What the reader types stays
-  // until they go to it or mark another verse.
-  const reference =
-    referenceDraft ?? (target ? ui.fieldReference(target.chapter, target.verse) : "");
-  // A verse of the Gospel being read, as an example of what to type.
-  const referenceExample = ui.fieldReference(...currentGospel.example);
-
   function goTo(chapter, verse = null) {
     if (!position.goTo(chapter, verse)) {
       return false;
     }
     setTarget(verse ? { chapter, verse } : null);
-    setReferenceDraft(null);
-    setReferenceError("");
+    setReference(null);
     writeLocation(selectedGospel, chapter, verse);
     return true;
-  }
-
-  function handleReferenceSubmit(event) {
-    event.preventDefault();
-    const text = reference.trim();
-    if (!text) {
-      return;
-    }
-    const parsed = parseReference(text);
-    if (!parsed) {
-      setReferenceError(ui.badReference(referenceExample));
-    } else if (!goTo(parsed.chapter, parsed.verse)) {
-      setReferenceError(ui.notFound(gospelName.short, text));
-    }
   }
 
   function selectGospel(id) {
@@ -481,8 +448,7 @@ function App() {
     setView("reader");
     setSelectedGospel(id);
     setTarget(null);
-    setReferenceDraft(null);
-    setReferenceError("");
+    setReference(null);
     writeLocation(id);
     position.startGospel();
   }
@@ -490,7 +456,8 @@ function App() {
   function selectVernacular(id) {
     setSelectedVernacular(id);
     setColumns(withVernacular);
-    setReferenceError("");
+    // Keep what the reader typed, but clear any message in the old language.
+    setReference((current) => current?.error ? { draft: current.draft } : current);
   }
 
   function toggleColumn(id) {
@@ -519,8 +486,7 @@ function App() {
     }
     const isTarget = target?.chapter === verse.chapter && target?.verse === verse.verse;
     setTarget(isTarget ? null : { chapter: verse.chapter, verse: verse.verse });
-    setReferenceDraft(null);
-    setReferenceError("");
+    setReference(null);
     // The address of the day's Gospel names the day, not a verse.
     if (!isDaily) {
       position.cancelJump();
@@ -540,321 +506,29 @@ function App() {
     guideRef.current?.showModal();
   }
 
-  const fontIndex = FONT_SCALES.indexOf(fontScale);
-
-  // The columns and the commentary: a row of the nav on wide screens, a
-  // sheet on phones. `prefix` keeps the ids of the two copies apart.
-  function readingToggles(prefix, labelClass) {
-    return (
-      <>
-        <span id={`${prefix}columns-label`} className={labelClass}>
-          {ui.columnsGroup}
-        </span>
-        <div
-          className="segmented column-toggles"
-          role="group"
-          aria-labelledby={`${prefix}columns-label`}
-        >
-          {COLUMN_IDS.map((id) => {
-            const shown = columns.includes(id);
-            return (
-              <button
-                key={id}
-                type="button"
-                className="segment"
-                aria-pressed={shown}
-                disabled={shown && columns.length === 1}
-                onClick={() => toggleColumn(id)}
-              >
-                {ui.columns[id].label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* One entry for the commentary, named by the work it draws on. */}
-        <div className="segmented column-toggles commentary-toggle">
-          <button
-            type="button"
-            className="segment"
-            aria-pressed={showCatena}
-            title={ui.catena.title}
-            onClick={() => {
-              setShowCatena((shown) => !shown);
-              setOpenNote(null);
-            }}
-          >
-            <span lang={LANG.latin}>Catena Aurea</span>
-          </button>
-        </div>
-      </>
-    );
-  }
+  const readingOptions = {
+    columns,
+    showCatena,
+    onToggleColumn: toggleColumn,
+    onToggleCatena() {
+      setShowCatena((shown) => !shown);
+      setOpenNote(null);
+    },
+  };
 
   return (
     <div className="app-shell" style={{ "--reader-font-scale": fontScale }}>
-      <header className="masthead">
-        <h1>Euangelia</h1>
-        {/* The Latin gives way to a translation on hover, or on a tap or
-            keyboard focus, where there is no pointer to hover with. */}
-        <figure className="motto" tabIndex={0}>
-          <blockquote>
-            <span className="motto-latin" lang={LANG.latin}>
-              {motto.text}
-            </span>
-            <span className="motto-translation" lang={currentVernacular.lang}>
-              {motto[currentVernacular.lang]}
-            </span>
-          </blockquote>
-          <figcaption>
-            <cite>{ui.imitatio}</cite>, {toRomanNumeral(motto.ref[0])}, {motto.ref[1]}, {motto.ref[2]}
-          </figcaption>
-        </figure>
-
-        <div className="settings">
-          {/* Named on wide screens, like the rows of chapters and columns under it. */}
-          <span className="nav-label settings-label" aria-hidden="true">
-            {ui.textRow}
-          </span>
-          <div className="setting setting-daily">
-            <span id="daily-label" className="setting-label">
-              {words.title}
-            </span>
-            <div className="segmented" role="group" aria-labelledby="daily-label">
-              <button
-                type="button"
-                className="segment"
-                aria-pressed={isDaily}
-                title={words.title}
-                onClick={() => openDay(today)}
-              >
-                {words.today}
-              </button>
-            </div>
-          </div>
-
-          <div className="setting setting-gospels">
-            <span id="gospel-label" className="setting-label">
-              {ui.gospelGroup}
-            </span>
-            <div className="segmented" role="group" aria-labelledby="gospel-label">
-              {GOSPELS.map((gospel) => (
-                <button
-                  key={gospel.id}
-                  type="button"
-                  className="segment"
-                  aria-pressed={!isDaily && selectedGospel === gospel.id}
-                  onClick={() => selectGospel(gospel.id)}
-                >
-                  {ui.gospels[gospel.id].short}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="setting setting-vernacular">
-            <span id="language-label" className="setting-label">
-              {ui.languageGroup}
-            </span>
-            <div className="segmented" role="group" aria-labelledby="language-label">
-              {VERNACULAR_LANGUAGES.map(({ lang, label, translations }) => {
-                if (translations.length === 1) {
-                  const [vernacular] = translations;
-                  return (
-                    <button
-                      key={lang}
-                      type="button"
-                      className="segment"
-                      lang={lang}
-                      aria-pressed={selectedVernacular === vernacular.id}
-                      onClick={() => selectVernacular(vernacular.id)}
-                    >
-                      {label}
-                    </button>
-                  );
-                }
-                // While another language is chosen the menu shows no choice,
-                // so that picking any translation counts as a change.
-                const isCurrent = currentVernacular.lang === lang;
-                return (
-                  <label
-                    key={lang}
-                    className={`segment segment-menu${isCurrent ? " is-current" : ""}`}
-                    lang={lang}
-                  >
-                    <span>
-                      {label}
-                      <span className="segment-arrow" aria-hidden="true">
-                        ▾
-                      </span>
-                    </span>
-                    {isCurrent && (
-                      <span className="segment-edition">{currentVernacular.edition}</span>
-                    )}
-                    <select
-                      aria-label={label}
-                      value={isCurrent ? currentVernacular.id : ""}
-                      onChange={(event) => selectVernacular(event.target.value)}
-                    >
-                      {!isCurrent && <option value="" disabled hidden />}
-                      {translations.map((vernacular) => (
-                        <option key={vernacular.id} value={vernacular.id}>
-                          {vernacular.note}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Text size and the reading guide: tools, with no label of their own. */}
-          <div className="setting setting-tools">
-            <div className="segmented text-size" role="group" aria-label={ui.textSize}>
-              <button
-                type="button"
-                className="segment"
-                aria-label={ui.smaller}
-                title={ui.smaller}
-                disabled={fontIndex <= 0}
-                onClick={() => changeFontScale(-1)}
-              >
-                A−
-              </button>
-              <button
-                type="button"
-                className="segment"
-                aria-label={ui.larger}
-                title={ui.larger}
-                disabled={fontIndex >= FONT_SCALES.length - 1}
-                onClick={() => changeFontScale(1)}
-              >
-                A+
-              </button>
-              <button
-                type="button"
-                className="segment guide-button"
-                aria-label={ui.guide}
-                title={ui.guide}
-                onClick={openGuide}
-              >
-                ?
-              </button>
-            </div>
-          </div>
-
-          {/* Phones: the translation as a menu; the reading options and the
-              settings open as sheets from the foot of the screen. */}
-          <div className="mobile-bar">
-            <label className="visually-hidden" htmlFor="vernacular-select">
-              {ui.languageGroup}
-            </label>
-            <span className="mobile-select">
-              <select
-                id="vernacular-select"
-                value={selectedVernacular}
-                onChange={(event) => selectVernacular(event.target.value)}
-              >
-                {VERNACULAR_LANGUAGES.flatMap(({ label, translations }) =>
-                  translations.map((vernacular) => (
-                    <option key={vernacular.id} value={vernacular.id} lang={vernacular.lang}>
-                      {translations.length > 1 ? `${label} · ${vernacular.edition}` : label}
-                    </option>
-                  )),
-                )}
-              </select>
-            </span>
-            <button type="button" className="segment sheet-button" popoverTarget="reading-sheet">
-              {ui.readingOptions}
-            </button>
-            <button
-              type="button"
-              className="segment sheet-button"
-              popoverTarget="settings-sheet"
-              aria-label={ui.settings}
-              title={ui.settings}
-            >
-              Aa
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <div
-        id="reading-sheet"
-        className="sheet"
-        popover="auto"
-        role="dialog"
-        aria-labelledby="reading-sheet-title"
-      >
-        <p id="reading-sheet-title" className="sheet-title">
-          {ui.readingOptions}
-        </p>
-        {readingToggles("sheet-", "sheet-label")}
-        <button
-          type="button"
-          className="text-button sheet-close"
-          popoverTarget="reading-sheet"
-          popoverTargetAction="hide"
-        >
-          {ui.close}
-        </button>
-      </div>
-
-      <div
-        ref={settingsSheetRef}
-        id="settings-sheet"
-        className="sheet"
-        popover="auto"
-        role="dialog"
-        aria-labelledby="settings-sheet-title"
-      >
-        <p id="settings-sheet-title" className="sheet-title">
-          {ui.settings}
-        </p>
-        <span id="sheet-text-size-label" className="sheet-label">
-          {ui.textSize}
-        </span>
-        <div className="segmented" role="group" aria-labelledby="sheet-text-size-label">
-          <button
-            type="button"
-            className="segment"
-            aria-label={ui.smaller}
-            disabled={fontIndex <= 0}
-            onClick={() => changeFontScale(-1)}
-          >
-            A−
-          </button>
-          <button
-            type="button"
-            className="segment"
-            aria-label={ui.larger}
-            disabled={fontIndex >= FONT_SCALES.length - 1}
-            onClick={() => changeFontScale(1)}
-          >
-            A+
-          </button>
-        </div>
-        <button
-          type="button"
-          className="text-button sheet-guide"
-          onClick={() => {
-            settingsSheetRef.current?.hidePopover();
-            openGuide();
-          }}
-        >
-          {ui.guide}
-        </button>
-        <button
-          type="button"
-          className="text-button sheet-close"
-          popoverTarget="settings-sheet"
-          popoverTargetAction="hide"
-        >
-          {ui.close}
-        </button>
-      </div>
+      <ReaderHeader
+        selectedGospel={isDaily ? null : selectedGospel}
+        currentVernacular={currentVernacular}
+        fontScale={fontScale}
+        readingOptions={readingOptions}
+        onToday={() => openDay(today)}
+        onSelectGospel={selectGospel}
+        onSelectVernacular={selectVernacular}
+        onChangeFontScale={changeFontScale}
+        onGuide={openGuide}
+      />
 
       {!welcomed && (
         <WelcomeDialog
@@ -868,69 +542,21 @@ function App() {
         {isDaily ? (
           <DailyNav lang={currentVernacular.lang} date={shownDate} today={today} onGoTo={openDay} />
         ) : (
-          <div className="reader-nav-row">
-            <span className="nav-label" aria-hidden="true">
-              {ui.chapter}
-            </span>
-            <div ref={chipsRef} className="chapter-chips">
-              {chapters.map((chapter) => (
-                <button
-                  key={chapter}
-                  type="button"
-                  className="chapter-chip"
-                  aria-label={`${ui.chapter} ${chapter}`}
-                  aria-current={chapter === currentChapter ? "true" : undefined}
-                  onClick={() => goTo(chapter)}
-                >
-                  {chapter}
-                </button>
-              ))}
-            </div>
-
-            <form className="reference-form" role="search" onSubmit={handleReferenceSubmit}>
-              <label className="visually-hidden" htmlFor="reference">
-                {ui.referenceLabel(referenceExample)}
-              </label>
-              <input
-                id="reference"
-                className="reference-input"
-                type="text"
-                inputMode="decimal"
-                autoComplete="off"
-                placeholder={referenceExample}
-                value={reference}
-                aria-invalid={Boolean(referenceError)}
-                aria-describedby="reference-error"
-                onChange={(event) => {
-                  setReferenceDraft(event.target.value);
-                  setReferenceError("");
-                }}
-                // The verse shown is selected on entering the field, by a
-                // click as by the keyboard, so what is typed replaces it;
-                // once in, a click places the caret as usual.
-                onFocus={(event) => event.target.setSelectionRange(0, event.target.value.length)}
-                onMouseDown={(event) => {
-                  keepSelectionRef.current = document.activeElement !== event.currentTarget;
-                }}
-                onMouseUp={(event) => {
-                  if (keepSelectionRef.current) {
-                    keepSelectionRef.current = false;
-                    event.preventDefault();
-                  }
-                }}
-              />
-              <button type="submit" className="reference-submit">
-                {ui.go}
-              </button>
-              <p id="reference-error" className="reference-error" aria-live="polite">
-                {referenceError}
-              </p>
-            </form>
-          </div>
+          <GospelNav
+            ui={ui}
+            gospel={currentGospel}
+            chapters={chapters}
+            currentChapter={currentChapter}
+            chipsRef={chipsRef}
+            target={target}
+            reference={reference}
+            onEdit={setReference}
+            onGoTo={goTo}
+          />
         )}
 
         <div className="reader-nav-row reader-tools">
-          {readingToggles("", "nav-label")}
+          <ReadingToggles ui={ui} {...readingOptions} />
         </div>
       </nav>
 
