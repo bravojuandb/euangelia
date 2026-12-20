@@ -60,7 +60,7 @@ The *Catena Aurea* of Saint Thomas Aquinas: for each verse, a chain of passages 
 
 The SBLGNT is © 2010 Society of Biblical Literature and Logos Bible Software. The [notes on each text](docs/data.md#changes-to-each-text) list every change made here to the sources. The [source manifest](scripts/sources.lock.json) records a fingerprint of each downloaded file and the Wikisource revision used.
 
-The German digital text is the work of the Family of the Sacred Hearts of Jesus and Mary (*Familie der Heiligen Herzen Jesu und Mariens*, FJM), a Catholic community, and of K-Bibel.de. A sister of the community typed the 1914 Fraktur printing by hand over seven years; she and Michael Ullinger of K-Bibel.de then corrected it and checked it against the independent digitization of the St. Ulrich Verlag. Euangelia uses it with K-Bibel.de's permission.
+The German digital text is the work of the Family of the Sacred Hearts of Jesus and Mary (*Familie der Heiligen Herzen Jesu und Mariens*, FJM), a Catholic community, and of K-Bibel.de. The 1914 Fraktur printing was typed by hand within the community over seven years, then corrected with Michael Ullinger of K-Bibel.de and checked against the independent digitization of the St. Ulrich Verlag. Euangelia uses it with K-Bibel.de's permission.
 
 ## Privacy
 
