@@ -2,7 +2,7 @@ import { Fragment, useEffect, useEffectEvent, useMemo, useRef, useState } from "
 import { flushSync } from "react-dom";
 import { version } from "../package.json";
 import "./App.css";
-import ldvm from "./assets/ldvm.webp";
+import ldvm from "./assets/ldvm.svg";
 import sello from "./assets/sello.webp";
 import {
   AUTHOR,
@@ -614,7 +614,7 @@ function App() {
           summary that opens them. */}
       <footer className="credits">
         {/* Laus Deo Virginique Matri: praise to God and to the Virgin Mother. */}
-        <img className="emblem" src={ldvm} alt="L.D.V.M" lang={LANG.latin} width="150" height="20" />
+        <img className="emblem" src={ldvm} alt="L.D.V.M." lang={LANG.latin} width="150" height="20" />
         <img className="colophon" src={sello} alt="JB" width="64" height="64" />
         <p className="maker-name">{AUTHOR}</p>
         {/* The address in full, so a reader without a mail program can copy it. */}
