@@ -2,6 +2,30 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
+## 1.9.1 — 2026-12-22
+
+### The reader
+
+- On phones, switching on the commentary of the Fathers no longer moves the text away from the verse being read: the margin makes room for the asterisks at once, instead of when they arrive, and the reader keeps its place.
+- A verse link opened while a Gospel is still loading takes the reader to that verse, and the last link followed wins: an earlier one no longer pulls the reader back.
+- The Gospel of the day changes at midnight, in the reader's own time, even in a page left open past it.
+- Back, after "Read it in context", returns to the reading chosen for the day, such as one of the Masses of Christmas, instead of the first one.
+- An old or damaged setting no longer resets the others: the columns and the translation are checked one by one, and only the one that is not valid returns to its default.
+
+### The pages of each chapter
+
+- A verse link such as `/juan/3/#v16` shows the verse below the column headers, not hidden under them.
+
+### The texts
+
+- The German text credits the Family of the Sacred Hearts of Jesus and Mary (FJM), which digitized it, beside K-Bibel.de, which serves it: in the reader's sources in every language, on the German pages and in their Markdown. The README tells how the community typed the 1914 printing by hand and checked it with K-Bibel.de, and thanks them both.
+
+### The site
+
+- The L.D.V.M. emblem at the foot of the reader has its final stop, and is drawn as a vector, sharp at any size.
+- The reader's code is split: the reading position and the scrolling, and the controls, have their own files, and `App.jsx` is half as long. Nothing changes for readers.
+- Tests in a real browser, with Playwright, follow the reader's navigation: the cases above, the reference field, a change of language and the menus on phones. `npm run test:browser` runs them after a build.
+
 ## 1.9.0 — 2026-12-11
 
 ### The site
