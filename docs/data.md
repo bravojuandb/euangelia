@@ -8,6 +8,7 @@ The texts live in `public/data/<gospel>/`, one file per text, so the reader down
 
 - `verses.json`: the verses in reading order, as `[chapter, verse]` pairs: `[[1, 1], [1, 2], …]`
 - `greek.json`, `latin.json`, and one file per translation, named by its id in [src/config.js](../src/config.js) (`torres-amat.json`, `arndt.json`, `wujek.json`, `crampon.json`, `martini.json`, `douay-rheims.json`): one string per verse, in the same order; `""` where that text lacks the verse
+- `words.json`: the headword and the parsing of each Greek word (see [The Greek words](#the-greek-words)); the reader does not use it yet
 - `catena.json`: the Catena Aurea on that Gospel (see [catena.md](catena.md)), downloaded only when the commentary is switched on
 - `catena.es.json`: the same in a Spanish version from Newman's English (see [catena.md](catena.md#the-spanish-version)), which the reader loads instead with the Spanish translation: the same excerpts in the same order, with the Fathers' names in Spanish
 - `public/data/lectionary.json`: the Gospel of each liturgical day, built from [scripts/lectionary.tsv](../scripts/lectionary.tsv) (see [gospel-of-the-day.md](gospel-of-the-day.md))
@@ -23,12 +24,13 @@ python3 scripts/fetch_sources.py        # download into scripts/sources/ (not co
 python3 scripts/fetch_sources.py --check # verify local source files against the manifest
 python3 scripts/build_data.py --check   # report: renumbering, gaps, length outliers
 python3 scripts/build_data.py           # write public/data/<gospel>/*.json
+python3 scripts/build_words.py          # write public/data/<gospel>/words.json, from greek.json and MACULA
 python3 scripts/build_catena.py         # write public/data/<gospel>/catena.json (Python 3.11+)
 ```
 
-`fetch_sources.py --only texts`, `--only fathers` or `--only lexicon` downloads one part. The lexicon is not used by the site yet: `lexicon/macula.tsv`, the analysis of each word of the SBLGNT, from [MACULA Greek](https://github.com/Clear-Bible/macula-greek) (CC BY 4.0), and `lexicon/ubs-<language>.json`, the [UBS Dictionary of the Greek New Testament](https://github.com/ubsicap/ubs-open-license/tree/HEAD/dictionaries/greek) in English, Spanish and French (CC BY-SA 4.0).
+`fetch_sources.py --only texts`, `--only fathers` or `--only lexicon` downloads one part. The lexicon is `lexicon/macula.tsv`, the analysis of each word of the SBLGNT, from [MACULA Greek](https://github.com/Clear-Bible/macula-greek) (CC BY 4.0), and, not used yet, `lexicon/ubs-<language>.json`, the [UBS Dictionary of the Greek New Testament](https://github.com/ubsicap/ubs-open-license/tree/HEAD/dictionaries/greek) in English, Spanish and French (CC BY-SA 4.0).
 
-`npm test` checks the files the scripts wrote, with [src/corpus.test.js](../src/corpus.test.js), and the deployment publishes nothing if it fails. Each Gospel has its `verses.json` and the eight texts, all valid JSON, each with one entry per verse; the Gospels have 1071, 678, 1151 and 879 verses in 28, 16, 24 and 21 chapters; no verse appears twice or out of order; no text has a U+FFFD replacement character or a control character; and the commentary and the Lectionary point only to verses that exist. Each version of the commentary has every excerpt of the English, with the same author, verses and work, and as many paragraphs. The test also lists the twelve verses that are empty: the eleven the SBLGNT omits and Matthew 14:12 in Torres Amat (see [Changes to each text](#changes-to-each-text)). A verse that becomes empty after a rebuild, or one of these that gains a text, makes it fail, and the list is changed by hand once the change is checked.
+`npm test` checks the files the scripts wrote, with [src/corpus.test.js](../src/corpus.test.js), and the deployment publishes nothing if it fails. Each Gospel has its `verses.json` and the eight texts, all valid JSON, each with one entry per verse; the Gospels have 1071, 678, 1151 and 879 verses in 28, 16, 24 and 21 chapters; no verse appears twice or out of order; no text has a U+FFFD replacement character or a control character; and the commentary and the Lectionary point only to verses that exist. Each version of the commentary has every excerpt of the English, with the same author, verses and work, and as many paragraphs. Each Greek word has its headword and a complete parsing. The test also lists the twelve verses that are empty: the eleven the SBLGNT omits and Matthew 14:12 in Torres Amat (see [Changes to each text](#changes-to-each-text)). A verse that becomes empty after a rebuild, or one of these that gains a text, makes it fail, and the list is changed by hand once the change is checked.
 
 The [source manifest](../scripts/sources.lock.json) records fingerprints for the inputs used to generate the published data. GitHub downloads use commit hashes and Wikisource downloads use revision IDs. eBible.org, Parola Viva, K-Bibel.de and CCEL supply files at live URLs. If those files change or a transcluded Wikisource page changes, an archived copy of the matching inputs is needed for an exact rebuild. To review a source update, download the current editions to a separate directory with `python3 scripts/fetch_sources.py --latest --dest /path/to/review`.
 
@@ -69,6 +71,18 @@ The Italian text is Parola Viva's digital edition of Martini, which follows the 
 ### English
 
 The English text is the eBible.org USFM edition of the Douay-Rheims. Strong's numbers and paragraph signs (¶) are removed. The Douay-Rheims follows the Latin Vulgate. In Luke 17:35–36, `keft` in the digital source is corrected to `left`. [Douay-Rheims, Luke 17](https://drbo.org/chapter/49017.htm)
+
+## The Greek words
+
+`words.json` gives the headword (lemma) and the parsing of each of the 64,686 Greek words, from [MACULA Greek](https://github.com/Clear-Bible/macula-greek) (CC BY 4.0), which analyses the SBLGNT itself. [scripts/build_words.py](../scripts/build_words.py) describes the format, ties the words to `greek.json` and stops if the two texts differ: they have the same words in the same order, apart from accents, capitals and the spelling of Moses in John 8:5 (*Μωσῆς* here, *Μωϋσῆς* in MACULA).
+
+The analysis was compared with [MorphGNT](https://github.com/morphgnt/sblgnt), an independent one, which is not used in the site, and John 7:53–8:11, which MorphGNT lacks, was read word by word. These are the corrections:
+
+- **Headwords:** 286 forms of *αὐτός* ("him, her, them") filed under *ἑαυτοῦ* ("himself"); *δεῖ* ("it is necessary", 33 words) and *δέομαι* ("to beg", 6) filed under *δέω* ("to bind"); *ἐρρέθη* ("it was said", 6) under *ῥέω* ("to flow"); *ἤρχοντο* and *ἤρχετο* ("were coming", John 4:30, 6:17, 8:2) under *ἄρχω*; *ἀπολελυμένην* (Matthew 5:32, Luke 16:18) under *ἀπολείπω*, and *καταβιβασθήσῃ* (Luke 10:15) under *καταβαίνω*. *Θαρσέω*, *ἐλαία* and *ἱερόν* have one headword each, where MACULA uses two.
+- **Parsings:** seven words, in Matthew 25:43 and 26:69; Mark 8:25 and 14:67; Luke 10:42; John 8:4 and 8:9.
+- **Left out:** the case MACULA gives to some adverbs, and the tense it gives to *ἰδού* and other particles.
+
+Where a form has two readings, the file keeps MACULA's. In Matthew 6:13, *τοῦ πονηροῦ* is parsed as neuter ("evil"), though the form can also be masculine ("the Evil One").
 
 ## The Imitation of Christ
 
