@@ -28,6 +28,9 @@ const EDITIONS = [
   "douay-rheims",
 ];
 
+// The languages of the Greek dictionary (scripts/build_lexicon.py).
+const LEXICON_LANGUAGES = ["en", "es", "fr"];
+
 const SIZES = {
   matthew: { verses: 1071, chapters: 28 },
   mark: { verses: 678, chapters: 16 },
@@ -90,6 +93,7 @@ const gospels = Object.fromEntries(
       verses: readJSON(`${gospel}/verses.json`),
       editions: Object.fromEntries(EDITIONS.map((edition) => [edition, readJSON(`${gospel}/${edition}.json`)])),
       words: readJSON(`${gospel}/words.json`),
+      senses: readJSON(`${gospel}/senses.json`),
       catena: readJSON(`${gospel}/catena.json`),
       catenaVersions: Object.fromEntries(
         CATENA_LANGUAGES.map((lang) => [lang, readJSON(`${gospel}/catena.${lang}.json`)]),
@@ -97,6 +101,8 @@ const gospels = Object.fromEntries(
     },
   ]),
 );
+
+const lexicon = Object.fromEntries(LEXICON_LANGUAGES.map((lang) => [lang, readJSON(`lexicon/${lang}.json`)]));
 
 const verseKeys = Object.fromEntries(
   GOSPEL_IDS.map((gospel) => [gospel, new Set(gospels[gospel].verses.map(([c, v]) => `${c}:${v}`))]),
@@ -194,6 +200,9 @@ test("no text has a replacement or control character", () => {
     }
   }
   assertCleanText(readJSON("lectionary.json"), "lectionary.json");
+  for (const lang of LEXICON_LANGUAGES) {
+    assertCleanText(lexicon[lang], `lexicon/${lang}.json`);
+  }
 });
 
 // The analysis of the Greek, word by word (scripts/build_words.py).
@@ -268,11 +277,73 @@ test("known words have the right headword and parsing", () => {
   assert.deepEqual(wordsOf("matthew", 1, 19)[10].slice(1), ["αὐτός", "pronoun personal accusative singular feminine"]);
   assert.deepEqual(wordsOf("matthew", 5, 21)[2].slice(1), ["λέγω", "verb aorist indicative passive third singular"]);
   assert.equal(wordsOf("john", 3, 7)[5][1], "δεῖ");
+  assert.equal(wordsOf("john", 13, 1)[6][1], "οἶδα");
   // The woman taken in adultery, which other analyses of the SBLGNT leave out.
   assert.deepEqual(wordsOf("john", 8, 9)[8].slice(1), [
     "ἐξέρχομαι",
     "verb imperfect indicative middle third plural",
   ]);
+});
+
+test("the dictionary has every headword, with the same senses in each language", () => {
+  const headwords = new Set(GOSPEL_IDS.flatMap((gospel) => gospels[gospel].words.lemmas));
+  for (const lang of LEXICON_LANGUAGES) {
+    const file = `lexicon/${lang}.json`;
+    assert.deepEqual(new Set(Object.keys(lexicon[lang])), headwords, `${file}: headwords`);
+    for (const [headword, senses] of Object.entries(lexicon[lang])) {
+      assert.ok(senses.length > 0, `${file}: ${headword} has no senses`);
+      assert.equal(senses.length, lexicon.en[headword].length, `${file}: ${headword}: senses`);
+      for (const [i, [glosses, definition, ...own]] of senses.entries()) {
+        const where = `${file}: ${headword} ${i + 1}`;
+        assert.ok(glosses || definition, `${where} is empty`);
+        assert.ok(own.length === 0 || (own.length === 1 && own[0] === 1), where);
+        for (const text of [glosses, definition]) {
+          assert.equal(typeof text, "string", where);
+          // What is left of the source's own markup, or of a bracket.
+          assert.doesNotMatch(text, /[{}<>|]|\[Glosses/, where);
+          assert.equal(text.split("(").length, text.split(")").length, `${where}: brackets`);
+        }
+      }
+    }
+  }
+});
+
+test("each Greek word points to senses of its headword", () => {
+  let known = 0;
+  let total = 0;
+  for (const gospel of GOSPEL_IDS) {
+    const { verses, words, senses } = gospels[gospel];
+    assert.equal(senses.length, verses.length, `${gospel}/senses.json: verses`);
+    for (const [i, verse] of senses.entries()) {
+      const where = `${gospel}/senses.json: ${verses[i].join(":")}`;
+      assert.equal(2 * verse.length, words.verses[i].length, `${where}: words`);
+      for (const [w, entry] of verse.entries()) {
+        const { length } = lexicon.en[words.lemmas[words.verses[i][2 * w]]];
+        assert.ok(!Array.isArray(entry) || new Set(entry).size === entry.length, where);
+        for (const sense of [entry].flat()) {
+          assert.ok(Number.isInteger(sense) && sense >= 0 && sense <= length, `${where}: sense ${sense}`);
+        }
+        known += entry === 0 ? 0 : 1;
+        total += 1;
+      }
+    }
+  }
+  // 95.6% of the words have their sense: far fewer would mean that the
+  // dictionary and the text no longer match.
+  assert.ok(known / total > 0.95, `${known} of ${total} words have a sense`);
+});
+
+test("known words have the right sense", () => {
+  const sense = (gospel, chapter, verse, w) => {
+    const i = gospels[gospel].verses.findIndex(([c, v]) => c === chapter && v === verse);
+    const headword = wordsOf(gospel, chapter, verse)[w][1];
+    return [gospels[gospel].senses[i][w]].flat().map((n) => lexicon.en[headword][n - 1][0]);
+  };
+  // "The Word", and "this saying went out among the brethren".
+  assert.deepEqual(sense("john", 1, 1, 4), ["Word, Message"]);
+  assert.notDeepEqual(sense("john", 21, 23, 3), ["Word, Message"]);
+  // "Born again", or "from above": the dictionary gives both.
+  assert.ok(sense("john", 3, 3, 13).length > 1);
 });
 
 test("the commentary names its Fathers and points only to verses that exist", () => {
