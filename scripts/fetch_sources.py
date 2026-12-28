@@ -1,6 +1,6 @@
 """Download the source texts of the four Gospels.
 
-Usage: python3 scripts/fetch_sources.py [--dest DIR] [--only texts|fathers]
+Usage: python3 scripts/fetch_sources.py [--dest DIR] [--only texts|fathers|lexicon]
                                        [--check | --latest]
 
 Files are written to scripts/sources/ (not committed) as
@@ -8,7 +8,9 @@ gr/<gospel>.txt, la/<gospel>.lat, es/<gospel>.json, pl/<gospel>.json,
 fr/<gospel>.json, it/<gospel>.json, de/<gospel>.xml and dra/<gospel>.usfm;
 and, for the commentary of the Fathers, catena/<gospel>/<chapter>.html (the
 Catena Aurea, one file per chapter) and catena/matthew.txt (CCEL's text of
-the Catena on Matthew, which supplies the one chapter the others lack).
+the Catena on Matthew, which supplies the one chapter the others lack);
+and, for the words of the Greek, lexicon/macula.tsv (the lemma and parsing of
+each word) and lexicon/ubs-<language>.json (the dictionary).
 GitHub files are pinned to commits and Wikisource pages to revisions. The
 source manifest checks downloads against the inputs used to build the data.
 """
@@ -71,6 +73,26 @@ MARTINI = "https://parolaviva.art/api/v1/bibbia/{}/{}.json"
 # The Allioli-Arndt translation (1914) as K-Bibel.de serves it to its reader:
 # one XML file per chapter, German verses beside the Latin, with notes.
 ARNDT = "https://k-bibel.de/BibleAppXmlData/Arndt_1914/{}{}.xml?ver=2.1.000"
+
+# The analysis of each word of the SBLGNT (lemma, part of speech, case, tense…)
+# from Clear Bible's MACULA Greek (CC BY 4.0): one table for the whole New
+# Testament, at a fixed commit.
+MACULA = (
+    "https://raw.githubusercontent.com/Clear-Bible/macula-greek/"
+    "8423afe47b9e8f24b7772e808af45c7159a6fe7e/SBLGNT/tsv/macula-greek-SBLGNT.tsv"
+)
+
+# The UBS Dictionary of the Greek New Testament, version 1.1, of the United
+# Bible Societies (CC BY-SA 4.0): one file per language, at a fixed commit.
+UBS = (
+    "https://raw.githubusercontent.com/ubsicap/ubs-open-license/"
+    "cead258c2b143966d9890bbe8e38d375b5fff6a7/dictionaries/greek/JSON/UBSGreekNTDic-v1.1-{}.JSON"
+)
+UBS_LANGUAGES = ("en", "es", "fr")
+
+# The parts --only can choose, by the folder of their files; every other
+# folder holds a text of the Gospels.
+PARTS = {"catena": "fathers", "lexicon": "lexicon"}
 
 SOURCES = {
     "matthew": {
@@ -194,11 +216,18 @@ def catena_files(save):
     save("catena/matthew.txt", get(CATENA_MATTHEW_TEXT))
 
 
+def lexicon_files(save):
+    """The analysis of each Greek word, and the dictionary in each language."""
+    save("lexicon/macula.tsv", get(MACULA))
+    for language in UBS_LANGUAGES:
+        save(f"lexicon/ubs-{language}.json", get(UBS.format(language)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dest", type=pathlib.Path, default=SCRIPT_DIR / "sources")
-    parser.add_argument("--only", choices=("texts", "fathers"),
-                        help="download only the Gospel texts, or only the commentary")
+    parser.add_argument("--only", choices=("texts", "fathers", "lexicon"),
+                        help="download only the Gospel texts, the commentary or the Greek lexicon")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true",
                       help="verify existing local inputs without downloading")
@@ -209,8 +238,8 @@ def main():
     fingerprints = manifest["sha256"]
     if args.check:
         for relative in fingerprints:
-            group = "fathers" if relative.startswith("catena/") else "texts"
-            if args.only not in (None, group):
+            part = PARTS.get(relative.split("/", 1)[0], "texts")
+            if args.only not in (None, part):
                 continue
             path = args.dest / relative
             try:
@@ -228,10 +257,13 @@ def main():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(body)
 
-    if args.only != "texts":
+    if args.only in (None, "fathers"):
         print("Commentary of the Fathers: the Catena Aurea")
         catena_files(save)
-    if args.only == "fathers":
+    if args.only in (None, "lexicon"):
+        print("Greek lexicon: MACULA Greek and the UBS dictionary")
+        lexicon_files(save)
+    if args.only in ("fathers", "lexicon"):
         print(f"sources written to {args.dest}")
         return
 

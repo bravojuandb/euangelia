@@ -26,7 +26,7 @@ python3 scripts/build_data.py           # write public/data/<gospel>/*.json
 python3 scripts/build_catena.py         # write public/data/<gospel>/catena.json (Python 3.11+)
 ```
 
-`fetch_sources.py --only texts` or `--only fathers` downloads one part.
+`fetch_sources.py --only texts`, `--only fathers` or `--only lexicon` downloads one part. The lexicon is not used by the site yet: `lexicon/macula.tsv`, the analysis of each word of the SBLGNT, from [MACULA Greek](https://github.com/Clear-Bible/macula-greek) (CC BY 4.0), and `lexicon/ubs-<language>.json`, the [UBS Dictionary of the Greek New Testament](https://github.com/ubsicap/ubs-open-license/tree/HEAD/dictionaries/greek) in English, Spanish and French (CC BY-SA 4.0).
 
 `npm test` checks the files the scripts wrote, with [src/corpus.test.js](../src/corpus.test.js), and the deployment publishes nothing if it fails. Each Gospel has its `verses.json` and the eight texts, all valid JSON, each with one entry per verse; the Gospels have 1071, 678, 1151 and 879 verses in 28, 16, 24 and 21 chapters; no verse appears twice or out of order; no text has a U+FFFD replacement character or a control character; and the commentary and the Lectionary point only to verses that exist. Each version of the commentary has every excerpt of the English, with the same author, verses and work, and as many paragraphs. The test also lists the twelve verses that are empty: the eleven the SBLGNT omits and Matthew 14:12 in Torres Amat (see [Changes to each text](#changes-to-each-text)). A verse that becomes empty after a rebuild, or one of these that gains a text, makes it fail, and the list is changed by hand once the change is checked.
 
