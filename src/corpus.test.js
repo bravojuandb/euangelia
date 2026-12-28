@@ -89,6 +89,7 @@ const gospels = Object.fromEntries(
     {
       verses: readJSON(`${gospel}/verses.json`),
       editions: Object.fromEntries(EDITIONS.map((edition) => [edition, readJSON(`${gospel}/${edition}.json`)])),
+      words: readJSON(`${gospel}/words.json`),
       catena: readJSON(`${gospel}/catena.json`),
       catenaVersions: Object.fromEntries(
         CATENA_LANGUAGES.map((lang) => [lang, readJSON(`${gospel}/catena.${lang}.json`)]),
@@ -181,17 +182,97 @@ test("only the known verses are empty", () => {
 
 test("no text has a replacement or control character", () => {
   for (const gospel of GOSPEL_IDS) {
-    const { verses, editions, catena, catenaVersions } = gospels[gospel];
+    const { verses, editions, words, catena, catenaVersions } = gospels[gospel];
     assertCleanText(verses, `${gospel}/verses.json`);
     for (const edition of EDITIONS) {
       assertCleanText(editions[edition], `${gospel}/${edition}.json`);
     }
+    assertCleanText(words, `${gospel}/words.json`);
     assertCleanText(catena, `${gospel}/catena.json`);
     for (const [lang, version] of Object.entries(catenaVersions)) {
       assertCleanText(version, `${gospel}/catena.${lang}.json`);
     }
   }
   assertCleanText(readJSON("lectionary.json"), "lectionary.json");
+});
+
+// The analysis of the Greek, word by word (scripts/build_words.py).
+
+const wordsOf = (gospel, chapter, verse) => {
+  const { verses, editions, words } = gospels[gospel];
+  const i = verses.findIndex(([c, v]) => c === chapter && v === verse);
+  return editions.greek[i].split(" ").map((word, w) => [
+    word,
+    words.lemmas[words.verses[i][2 * w]],
+    words.parsings[words.verses[i][2 * w + 1]],
+  ]);
+};
+
+test("each Greek word has its headword and its parsing", () => {
+  for (const gospel of GOSPEL_IDS) {
+    const { verses, editions, words } = gospels[gospel];
+    const file = `${gospel}/words.json`;
+    assert.equal(words.verses.length, verses.length, `${file}: verses`);
+    const used = { lemmas: new Set(), parsings: new Set() };
+    for (const [i, numbers] of words.verses.entries()) {
+      const where = `${file}: ${verses[i].join(":")}`;
+      const count = editions.greek[i].split(" ").filter(Boolean).length;
+      assert.equal(numbers.length, 2 * count, `${where}: words`);
+      for (const [n, number] of numbers.entries()) {
+        const list = n % 2 ? "parsings" : "lemmas";
+        assert.ok(Number.isInteger(number) && words[list][number], `${where}: no ${list}[${number}]`);
+        used[list].add(number);
+      }
+    }
+    for (const list of ["lemmas", "parsings"]) {
+      assert.equal(new Set(words[list]).size, words[list].length, `${file}: ${list} repeats an entry`);
+      assert.equal(used[list].size, words[list].length, `${file}: ${list} has an entry no word uses`);
+    }
+  }
+});
+
+test("each parsing is complete, in a fixed order", () => {
+  const declined = "(nominative|genitive|dative|accusative|vocative) (singular|plural) (masculine|feminine|neuter)";
+  const tense = "(present|imperfect|future|aorist|perfect|pluperfect)";
+  const voice = "(active|middle|passive)";
+  const person = "(first|second|third)";
+  const shapes = [
+    `(noun|noun proper|article|adjective|adjective possessive) ${declined}`,
+    `adjective (comparative|superlative) ${declined}`,
+    `pronoun (personal|demonstrative|relative|interrogative|indefinite|reciprocal) ${declined}`,
+    "pronoun personal (first|second) (nominative|genitive|dative|accusative) (singular|plural)",
+    `pronoun reflexive ${person} ${declined}`,
+    `verb ${tense} (indicative|subjunctive|optative|imperative) ${voice} ${person} (singular|plural)`,
+    `verb ${tense} infinitive ${voice}`,
+    `verb ${tense} participle ${voice} ${declined}`,
+    "verb", // The Aramaic verbs, as in "Talitha koum"
+    "adverb( comparative| superlative)?",
+    "numeral|preposition|conjunction|particle|interjection",
+  ];
+  const shape = new RegExp(`^(${shapes.join("|")})$`);
+  for (const gospel of GOSPEL_IDS) {
+    for (const parsing of gospels[gospel].words.parsings) {
+      assert.match(parsing, shape, `${gospel}/words.json`);
+    }
+  }
+});
+
+test("known words have the right headword and parsing", () => {
+  assert.deepEqual(wordsOf("john", 1, 1)[4], ["λόγος,", "λόγος", "noun nominative singular masculine"]);
+  assert.deepEqual(wordsOf("luke", 1, 28)[6], [
+    "κεχαριτωμένη,",
+    "χαριτόω",
+    "verb perfect participle passive vocative singular feminine",
+  ]);
+  // Corrected in build_words.py: MACULA files these under other words.
+  assert.deepEqual(wordsOf("matthew", 1, 19)[10].slice(1), ["αὐτός", "pronoun personal accusative singular feminine"]);
+  assert.deepEqual(wordsOf("matthew", 5, 21)[2].slice(1), ["λέγω", "verb aorist indicative passive third singular"]);
+  assert.equal(wordsOf("john", 3, 7)[5][1], "δεῖ");
+  // The woman taken in adultery, which other analyses of the SBLGNT leave out.
+  assert.deepEqual(wordsOf("john", 8, 9)[8].slice(1), [
+    "ἐξέρχομαι",
+    "verb imperfect indicative middle third plural",
+  ]);
 });
 
 test("the commentary names its Fathers and points only to verses that exist", () => {
