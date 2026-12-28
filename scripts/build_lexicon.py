@@ -1,0 +1,447 @@
+"""Build the Greek dictionary of the reader from that of the UBS.
+
+Usage: python3 scripts/build_lexicon.py [--sources DIR] [--out DIR] [--check]
+
+Run scripts/fetch_sources.py and scripts/build_words.py first. The source is
+the UBS Dictionary of the Greek New Testament (CC BY-SA 4.0), and so the files
+written here are under that license too:
+
+  public/data/lexicon/<language>.json
+      {headword: [[glosses, definition], …]}: the senses of each headword of
+      words.json, in the same order in every language; a third item, 1, marks
+      those written for this site
+  public/data/<gospel>/senses.json
+      one list per verse, in the order of verses.json, with one entry per
+      Greek word: the number of its sense there, counted from 1; a list of
+      them where the dictionary gives several; or 0 where it does not say
+
+The dictionary lists the words of the New Testament that have each sense, by
+their place in the verse, but follows an edition that is not the SBLGNT. A
+word takes the sense given for its place. If there is none, it takes the one
+the dictionary gives to the same headword elsewhere in the verse, when no
+other word has taken it and there is only one. --check writes nothing.
+"""
+
+import argparse
+import collections
+import json
+import pathlib
+import re
+
+from build_words import BOOKS, ROOT, letters, nfc
+
+LANGUAGES = ("en", "es", "fr")
+BOOK_NUMBERS = {"matthew": 40, "mark": 41, "luke": 42, "john": 43}
+
+# Headwords of words.json that the dictionary files under another one, and
+# does not list among its alternates. The places it gives confirm each.
+HEADWORDS = {
+    "ἀνέχομαι": "ἀνέχω",
+    "ἅλα": "ἅλς",
+    "Βηθσαϊδάν": "Βηθσαϊδά",
+    "δεσμόν": "δεσμός",
+    "ἐκτενέστερον": "ἐκτενής",
+    "ἔσθω": "ἐσθίω",
+    "εὐκοπώτερος": "εὔκοπος",
+    "Ζηλωτής": "ζηλωτής",
+    "Ἰωβήλ": "Ἰωβήδ",
+    "Κορβᾶν": "κορβᾶν",
+    "λεμά": "λαμά",
+    "Μαριάμ": "Μαρία",
+    "μόνον": "μόνος",
+    "Ναζαρέθ": "Ναζαρά",
+    "Ναζαρέτ": "Ναζαρά",
+    "οὔ": "οὐ",
+    "περισσότερον": "περισσός",
+    "πετρῶδες": "πετρώδης",
+    "πυκνά": "πυκνός",
+    "τάχιον": "ταχύς",
+    "τοὔνομα": "ὄνομα",
+    "τρίτον": "τρίτος",
+    "ὕστερον": "ὕστερος",
+    "Φαρές": "Φάρες",
+}
+# The dictionary has εἶπον, "I said", apart from λέγω.
+ALSO = {"λέγω": "εἶπον"}
+# "Behold!" is filed under "to see": only its own senses are kept.
+ONLY_USED = {"ἰδού", "ἴδε"}
+
+# Entries written for this site. The dictionary has εἰμί and μήτι with no
+# senses at all, and lacks ὁμοιάζω, a reading of the SBLGNT in Mark 14:70.
+OWN_ENTRIES = {
+    "εἰμί": {
+        "en": [
+            ("to be", "to have a quality or an identity, as in “X is Y”"),
+            ("to be, to be found", "to be in a place or in a situation"),
+            ("to exist, there is", "to have existence"),
+            ("to happen, to take place", "to come about, said of events"),
+            ("to mean", "to be the same as, or to stand for, something else"),
+            ("to belong to, to be of", "to be someone's, or to come from somewhere"),
+        ],
+        "es": [
+            ("ser", "tener una cualidad o una identidad, como en «X es Y»"),
+            ("estar, encontrarse", "hallarse en un lugar o en una situación"),
+            ("existir, haber", "tener existencia"),
+            ("suceder, tener lugar", "producirse, dicho de un hecho"),
+            ("significar, querer decir", "equivaler a otra cosa o representarla"),
+            ("pertenecer a, ser de", "ser propio de alguien o proceder de un lugar"),
+        ],
+        "fr": [
+            ("être", "avoir une qualité ou une identité, comme dans « X est Y »"),
+            ("être, se trouver", "être dans un lieu ou dans une situation"),
+            ("exister, il y a", "avoir l'existence"),
+            ("arriver, avoir lieu", "se produire, en parlant d'un fait"),
+            ("signifier, vouloir dire", "équivaloir à autre chose ou le représenter"),
+            ("appartenir à, être de", "être à quelqu'un ou provenir d'un lieu"),
+        ],
+    },
+    "μήτι": {
+        "en": [("surely not?, can it be?", "a word that opens a question expecting the answer “no”, or in doubt")],
+        "es": [("¿acaso?, ¿será que…?", "partícula que abre una pregunta que espera un «no», o que expresa duda")],
+        "fr": [("est-ce que… ?, serait-ce… ?", "particule ouvrant une question qui attend « non », ou qui exprime un doute")],
+    },
+    "ὁμοιάζω": {
+        "en": [("to be like, to resemble", "to have a likeness to someone or something")],
+        "es": [("parecerse, ser semejante", "tener semejanza con alguien o con algo")],
+        "fr": [("ressembler, être semblable", "avoir une ressemblance avec quelqu'un ou quelque chose")],
+    },
+}
+
+# Texts supplied or corrected here: {language: {sense: (glosses, definition)}};
+# None keeps the dictionary's. The first four lack a translation in the source.
+TEXTS = {
+    "en": {
+        "003345001004000": (["only if"], None),
+        "003345001005000": (["but only"], None),
+    },
+    "es": {
+        "003345001003000": (
+            ["solo", "solamente", "excepto"],
+            "partícula que señala que un elemento representa un número limitado de entidades",
+        ),
+        "003345001004000": (
+            ["solo si"],
+            "partícula que señala una proposición como condición, y así limita el alcance de lo dicho antes al "
+            "hacerlo depender de otro hecho",
+        ),
+        "003345001005000": (
+            ["pero solo"],
+            "partícula que señala una proposición como contraste, y así limita el alcance de lo dicho antes",
+        ),
+        "003601001003000": (
+            ["después de"],
+            "marcador de un punto en el tiempo estrechamente asociado con otro anterior",
+        ),
+    },
+    "fr": {
+        "003345001003000": (
+            ["seulement", "seul", "excepté"],
+            "particule indiquant qu'un élément représente un nombre limité d'entités",
+        ),
+        "003345001004000": (
+            ["seulement si"],
+            "particule indiquant qu'une proposition est une condition, et limitant ainsi la portée de ce qui "
+            "précède en le faisant dépendre d'un autre événement",
+        ),
+        "003345001005000": (
+            ["mais seulement"],
+            "particule indiquant qu'une proposition fait contraste, et limitant ainsi la portée de ce qui précède",
+        ),
+        "003601001003000": (
+            ["après"],
+            "marqueur d'un moment étroitement associé à un moment antérieur",
+        ),
+        "002934001006000": (["juger coupable", "condamner", "condamnation"], None),
+        "003661001003000": (["non"], None),
+        "003661001004000": (["en aucun cas", "certainement pas"], None),
+    },
+}
+
+# Slips of the source, corrected wherever they appear: (wrong, right). Those
+# of its brackets that follow a rule are mended by balance().
+SLIPS = {
+    "en": [
+        ("(shortened form of [c] literally, forty days)", "(literally: forty days)"),
+    ],
+    "es": [
+        ("τοῦ ἀέρος - título para un poder", "τοῦ ἀέρος - título para fuerzas y poderes sobrenaturales) un poder"),
+        ("con el fin de atacar', ἐνέδρα, ἐνεδρεύω planear", "con el fin de atacar', ἐνέδρα) planear"),
+        ("'víbora' una persona", "'víbora') una persona"),
+        ("'asombro' experimentar", "'asombro') experimentar"),
+        ("ver Καρυῶτος el traidor", "ver Καρυῶτος), el traidor"),
+        ("'heredar, κληρονομέω)", "'heredar')"),
+        ("(derivado de Μαγδαλά, una mujer de Magdala", "(derivado de Μαγδαλά) una mujer de Magdala"),
+        ("'espada', μάχαιρα", "'espada')"),
+        ("desde el cuerpo' expresiones", "desde el cuerpo') expresiones"),
+        ("([forma abreviada de (3)] literalmente, 'cuarenta días')", "(literalmente: 'cuarenta días')"),
+        ("'malo') κακός, κακῶς)", "'malo')"),
+        ("peñasco rocosos", "peñascos rocosos"),
+        ("en lengua griego", "en lengua griega"),
+        ("Μaría", "María"),
+        ("Samαμάρεια", "Σαμάρεια"),
+        (" πορεύεσ θε οπν ἐπὶ τὰς διεξόδους τῶν ὁδῶν ir a donde las principales calles finalizan al salir de "
+         "la ciudad |sMAT.22 9|s*", ""),
+    ],
+    "fr": [
+        ("comparerυἱός", "comparer υἱός"),
+        ("le NTconcerne", "le NT concerne"),
+        ("(dérivé de Μαγδαλά, femme de Magdala", "(dérivé de Μαγδαλά) femme de Magdala"),
+        ("\"salaire d’un soldat\" le résultat", "\"salaire d’un soldat\") le résultat"),
+        ("([forme abrégée de (3)] littéralement", "(littéralement"),
+        ("((", "("),
+        ("ἐκκεντέω>} \"piquer\", ἐκκεντέω", "ἐκκεντέω \"piquer\""),
+        (" τὰ ἐνόντα δότε ἐλεημοσύνην donnez en aumône ce qui est à l'intérieur (de vos assiettes et coupes) "
+         "|sLUK.11:41|s*", ""),
+        (" πορεύεσ θε οὖν ἐπὶ τὰς διεξόδους τῶν ὁδῶν Allez donc là où les rues principales sortent de la ville", ""),
+        ("[verbe au conditionnel]", "(marque le conditionnel)"),
+    ],
+}
+
+# References inside the definitions: the books they name, and how each
+# language joins chapter and verse.
+ABBREVIATIONS = {
+    "en": {4: "Num", 5: "Deut", 40: "Matt", 41: "Mark", 42: "Luke", 43: "John", 44: "Acts", 45: "Rom",
+           56: "Titus", 58: "Heb", 59: "Jas", 66: "Rev"},
+    "es": {4: "Nm", 5: "Dt", 40: "Mt", 41: "Mc", 42: "Lc", 43: "Jn", 44: "Hch", 45: "Rm",
+           56: "Tt", 58: "Hb", 59: "St", 66: "Ap"},
+    "fr": {4: "Nb", 5: "Dt", 40: "Mt", 41: "Mc", 42: "Lc", 43: "Jn", 44: "Ac", 45: "Rm",
+           56: "Tt", 58: "He", 59: "Jc", 66: "Ap"},
+}
+SEPARATORS = {"en": ":", "es": ":", "fr": ","}
+
+# The dictionary's own markup: {L:word<…>}[a], a link to a sense; {D:…}, to a
+# domain; {N:…}, to a note; {S:…}, a reference.
+LINK = r"\{[LD]:[^}]*\}(?:\[[a-z]\])?"
+LINKS = rf"(?:\s*(?:[,;]|\by\b|\band\b|\bet\b)?\s*{LINK})+"
+CLEANING = [
+    (r"\{N:\d+\}", ""),
+    # "(derived from X 'to love', X, Y)": the links after the meaning only
+    # repeat where to look, as do those alone between brackets.
+    (rf"\s*\({LINKS}\s*\)", ""),
+    (rf"(?<=['’\"”»]){LINKS}\s*(?=\))", ""),
+    (r",?\s*\{D:[^}]*\}", ""),
+    (r"\{L:([^<}]*)(?:<[^>]*>)?\}", r"\1"),
+    (r"\{([^{}:]*)\}", r"\1"),
+    (r"(?<=\w)\[[a-z]\]", ""),
+]
+
+
+def reference(match, language):
+    """{S:04000100300042} is Matthew 1:3. Two codes are two verses, or a range."""
+    named = []
+    for code in re.findall(r"\d{14}", match[1]):
+        book, chapter, verse = int(code[:3]), int(code[3:6]), int(code[6:9])
+        named.append(f"{ABBREVIATIONS[language][book]} {chapter}{SEPARATORS[language]}{verse}")
+    if "-" in match[1]:
+        return f"{named[0]}–{verse}"
+    return "; ".join(named)
+
+
+def balance(text):
+    """Mends a bracket left open at the end, or never opened at the start."""
+    opened = []
+    for i, char in enumerate(text):
+        if char == "(":
+            opened.append(i)
+        elif char == ")" and opened:
+            opened.pop()
+        elif char == ")":
+            return text[:-1] if i == len(text) - 1 else balance(f"({text}")
+    if opened and opened[0] > 0:
+        return text + ")" * len(opened)
+    return text
+
+
+used_slips = set()
+
+
+def clean(text, language):
+    text = nfc(text or "")
+    if text.startswith("[Glosses"):  # a gloss never written
+        return ""
+    for pattern, replacement in CLEANING:
+        text = re.sub(pattern, replacement, text)
+    text = re.sub(r"\{S:([\d -]+)\}", lambda match: reference(match, language), text)
+    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r" ([,.)])", r"\1", text).replace("( ", "(").replace(",,", ",")
+    text = re.sub(r",(?=[’”])", "", text)  # ‘sword,’
+    for wrong, right in SLIPS[language]:
+        if wrong in text:
+            used_slips.add((language, wrong))
+            text = text.replace(wrong, right)
+    return balance(text.strip().rstrip(".,"))
+
+
+def read_dictionary(path):
+    """{headword: [meaning, …]} and {alternate form: headword}."""
+    entries, alternates = {}, {}
+    for entry in json.loads(path.read_text(encoding="utf-8")):
+        headword = nfc(entry["Lemma"])
+        entries[headword] = [m for base in entry["BaseForms"] for m in base["LEXMeanings"]]
+        for forms in entry["AlternateLemmas"]:
+            for form in forms.split("|"):
+                alternates[nfc(form.strip())] = headword
+    return entries, alternates
+
+
+def text_of(meaning, language):
+    """The glosses, as one string, and the definition of a sense."""
+    senses = meaning["LEXSenses"]
+    glosses = senses[0]["Glosses"] or [] if senses else []
+    definition = senses[0]["DefinitionShort"] if senses else ""
+    given = TEXTS[language].get(meaning["LEXID"], (None, None))
+    glosses = [clean(gloss, language) for gloss in given[0] or glosses]
+    return [", ".join(filter(None, glosses)), clean(given[1] or definition, language)]
+
+
+def places(meaning):
+    """Where a sense is used in the Gospels, as (book, chapter, verse, word)."""
+    for code in meaning["LEXReferences"] or []:
+        if int(code[:3]) in BOOK_NUMBERS.values():
+            # The words of a verse are numbered 2, 4, 6…
+            yield int(code[:3]), int(code[3:6]), int(code[6:9]), int(code[9:14]) / 2
+
+
+def senses_of(lemma, entries, alternates):
+    """The meanings of a headword, each with the places that have it."""
+    headword = lemma if lemma in entries else HEADWORDS.get(lemma) or alternates.get(lemma)
+    if lemma in OWN_ENTRIES:
+        return [[None, set()] for _ in OWN_ENTRIES[lemma]["en"]]
+    senses = []  # [meaning, its places]
+    texts, articles = {}, {}
+    for meaning in entries.get(headword, []):
+        # A few senses repeat another's words: they are one for the reader.
+        text = tuple(text_of(meaning, "en"))
+        if text not in texts:
+            texts[text] = len(senses)
+            articles.setdefault(meaning["LEXEntryCode"], len(senses))
+            senses.append([meaning, set()])
+        senses[texts[text]][1].update(places(meaning))
+    for meaning in entries.get(ALSO.get(lemma), []):
+        # The same article of the lexicon under the two headwords.
+        code = meaning["LEXEntryCode"]
+        if code not in articles:
+            articles[code] = len(senses)
+            senses.append([meaning, set()])
+        senses[articles[code]][1].update(places(meaning))
+    return senses
+
+
+def number(found):
+    """One entry of senses.json: 0, a sense from 1, or a list of them."""
+    if len(found) == 1:
+        return found[0] + 1
+    return [sense + 1 for sense in found] or 0
+
+
+def place_senses(words, lexicon, tally):
+    """The senses of the words of a verse. `words`: [(headword, place), …]."""
+    exact = [
+        [i for i, (_, places_) in enumerate(lexicon[lemma]) if place in places_] for lemma, place in words
+    ]
+    result = []
+    for (lemma, place), found in zip(words, exact):
+        if found:
+            tally["in its place"] += 1
+        else:
+            # Senses given to this headword in the verse, at a place where the
+            # reader's text has another word.
+            taken = {other for (name, other), senses in zip(words, exact) if name == lemma and senses}
+            found = [
+                i
+                for i, (_, places_) in enumerate(lexicon[lemma])
+                if any(other[:3] == place[:3] and other not in taken for other in places_)
+            ]
+            if len(found) == 1:
+                tally["elsewhere in the verse"] += 1
+            elif len(lexicon[lemma]) == 1:
+                found = [0]
+                tally["its only sense"] += 1
+            else:
+                found = []
+                tally["not given"] += 1
+        result.append(number(found))
+    return result
+
+
+def keep_used(senses, lemma, uses):
+    return [sense for sense in senses if sense[1] & uses[lemma]] if lemma in ONLY_USED else senses
+
+
+def dump(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    here = pathlib.Path(__file__).resolve().parent
+    parser.add_argument("--sources", type=pathlib.Path, default=here / "sources")
+    parser.add_argument("--out", type=pathlib.Path, default=ROOT / "public" / "data")
+    parser.add_argument("--check", action="store_true", help="report only, do not write files")
+    args = parser.parse_args()
+
+    # The words of the Gospels: {gospel: [[(headword, place), …] per verse]}.
+    gospels, uses = {}, collections.defaultdict(set)
+    for gospel in BOOKS:
+        folder = args.out / gospel
+        verses = json.loads((folder / "verses.json").read_text(encoding="utf-8"))
+        words = json.loads((folder / "words.json").read_text(encoding="utf-8"))
+        gospels[gospel] = [
+            [
+                (words["lemmas"][lemma], (BOOK_NUMBERS[gospel], chapter, verse, i))
+                for i, lemma in enumerate(numbers[::2], start=1)
+            ]
+            for (chapter, verse), numbers in zip(verses, words["verses"], strict=True)
+        ]
+        for verse in gospels[gospel]:
+            for lemma, place in verse:
+                uses[lemma].add(place)
+
+    dictionaries = {
+        language: read_dictionary(args.sources / "lexicon" / f"ubs-{language}.json") for language in LANGUAGES
+    }
+    lemmas = sorted(uses, key=lambda word: (letters(word), word))
+    lexicon = {
+        lemma: keep_used(senses_of(lemma, *dictionaries["en"]), lemma, uses) for lemma in lemmas
+    }
+    missing = [lemma for lemma in lemmas if not lexicon[lemma]]
+    if missing:
+        raise SystemExit(f"headwords without senses: {missing}")
+
+    tally = collections.Counter()
+    senses = {
+        gospel: [place_senses(verse, lexicon, tally) for verse in verses] for gospel, verses in gospels.items()
+    }
+    total = sum(tally.values())
+    for rule, count in tally.most_common():
+        print(f"{rule}: {count} words ({count / total:.1%})")
+
+    # The same senses in the same order in every language.
+    for language, (entries, _) in dictionaries.items():
+        by_id = {meaning["LEXID"]: meaning for meanings in entries.values() for meaning in meanings}
+        texts = {
+            lemma: [[*texts, 1] for texts in OWN_ENTRIES[lemma][language]]
+            if lemma in OWN_ENTRIES
+            else [text_of(by_id[meaning["LEXID"]], language) for meaning, _ in lexicon[lemma]]
+            for lemma in lemmas
+        }
+        empty = [lemma for lemma, listed in texts.items() if not all(any(text[:2]) for text in listed)]
+        if empty:
+            raise SystemExit(f"{language}: senses with no text: {empty}")
+        unused = [wrong for wrong, _ in SLIPS[language] if (language, wrong) not in used_slips]
+        if unused:
+            raise SystemExit(f"{language}: slips to correct not found: {unused}")
+        print(f"{language}: {len(texts)} headwords, {sum(map(len, texts.values()))} senses")
+        if not args.check:
+            path = args.out / "lexicon" / f"{language}.json"
+            path.parent.mkdir(exist_ok=True)
+            lines = ",\n".join(f"{dump(lemma)}:{dump(listed)}" for lemma, listed in texts.items())
+            path.write_text(f"{{\n{lines}\n}}\n", encoding="utf-8")
+    if not args.check:
+        for gospel, verses in senses.items():
+            lines = ",\n".join(dump(verse) for verse in verses)
+            (args.out / gospel / "senses.json").write_text(f"[\n{lines}\n]\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

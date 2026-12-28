@@ -89,7 +89,15 @@ LEMMA_FIXES = [
     ("καταβαίνω", "καταβιβάζω", 1, lambda form, code: form == "καταβιβασθήσῃ"),
     # "They were coming" (John 4:30, 6:17, 8:2), not "they were beginning".
     ("ἄρχω", "ἔρχομαι", 3, lambda form, code: form in ("ἤρχοντο", "ἤρχετο")),
+    # "Knowing", not "seeing"; "crumbs"; "offerings", not "a curse"; "to
+    # neglect", not "to be present": the UBS dictionary tells them apart.
+    ("ὁράω", "οἶδα", 12, lambda form, code: form == "εἰδὼς"),
+    ("ψίξ", "ψιχίον", 2, lambda form, code: True),
+    ("ἀνάθεμα", "ἀνάθημα", 1, lambda form, code: True),
+    ("πάρειμι", "παρίημι", 1, lambda form, code: form == "παρεῖναι"),
     # One headword where MACULA uses two for the same word.
+    ("ἐλεάω", "ἐλεέω", 15, lambda form, code: True),
+    ("μακρός", "μακράν", 2, lambda form, code: code == "ADV"),
     ("θαρρέω", "θαρσέω", 2, lambda form, code: True),
     ("Ἐλαιῶν", "ἐλαία", 2, lambda form, code: True),
     ("ἱερός", "ἱερόν", 27, lambda form, code: code.startswith("N-")),
