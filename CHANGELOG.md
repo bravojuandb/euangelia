@@ -2,6 +2,25 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
+## 1.10.0 — 2026-12-29
+
+### The Greek words
+
+- A click or a tap on a word of the Greek text opens its card, beside the word or at the foot of a phone's screen. It gives the word's dictionary form, its parsing, what it means in that verse, its other senses in the New Testament, and a link to it in the great dictionary of ancient Greek, Liddell-Scott-Jones, at Logeion. Another word opens its own card, and the same one closes it. From the keyboard, Tab enters the Greek text, the arrows go from word to word and Enter opens the card.
+- The parsing, of all 64,686 words, is in the six languages of the interface. The dictionary is in Spanish, English and French; the German, Italian and Polish readers see the English one, and the card says so. Where the dictionary does not tell which sense a verse has, the card says that too, and lists them all.
+- In Spanish, 22 notes tell how the Church reads some words that matter to the faith, with links to the Catechism. They show in 74 places of the Gospels.
+- The data load when the first word is opened, not before: some 250 to 300 kB, compressed.
+
+### The dictionary
+
+- The definitions are those of the _UBS Dictionary of the Greek New Testament_, and the parsing is that of MACULA Greek, compared with other sources and corrected where it erred.
+- Part of the dictionary is reworded for this site: 806 senses in Spanish, 502 in English and 567 in French. The reworded senses are marked on the card. Many had a gloss of another kind of word than the Greek: the noun _μαρτυρία_ was given as "to witness", and is now "testimony, witness". The Clementine Vulgate helped to choose among the possible translations. The rewordings were drafted with the help of Claude and reviewed by Juan Bravo; no native speaker has checked the English and the French.
+- `docs/data.md` lists every change made to the two sources.
+
+### Licenses
+
+- The dictionary, and the files made from it, are under CC BY-SA 4.0, not under the MIT license of the code; the parsing is under CC BY 4.0. The README, the third-party notices and the reader's own sources credit both.
+
 ## 1.9.1 — 2026-12-22
 
 ### The reader
