@@ -202,7 +202,6 @@ TEXTS = {
             "marqueur d'un moment étroitement associé à un moment antérieur",
         ),
         "000898001005000": (["puissances d'en bas"], None),
-        "002934001006000": (["juger coupable", "condamner", "condamnation"], None),
         "003661001003000": (["non"], None),
         "003661001004000": (["en aucun cas", "certainement pas"], None),
     },
