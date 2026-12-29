@@ -215,7 +215,6 @@ SLIPS = {
         ("(shortened form of [c] literally, forty days)", "(literally: forty days)"),
     ],
     "es": [
-        ("τοῦ ἀέρος - título para un poder", "τοῦ ἀέρος - título para fuerzas y poderes sobrenaturales) un poder"),
         ("con el fin de atacar', ἐνέδρα, ἐνεδρεύω planear", "con el fin de atacar', ἐνέδρα) planear"),
         ("'víbora' una persona", "'víbora') una persona"),
         ("'asombro' experimentar", "'asombro') experimentar"),
