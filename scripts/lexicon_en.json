@@ -1,0 +1,112 @@
+{
+"ἀδελφή": {
+  "000079001001000": [null, "a female having the same father (and, usually, mother) as the reference person"]
+},
+"ᾅδης": {
+  "000086001003000": ["(the gates of) Hades, the power of death", "(an idiom, literally: “the gates of Hades”) the power of death"]
+},
+"ἀνάμνησις": {
+  "000365001001000": ["remembrance, commemoration, memorial", "(derivative of ἀναμιμνῄσκω “to cause to remember”) an act by which something is remembered; in worship, an offering or celebration that serves as a memorial before God"]
+},
+"ἀφίημι": {
+  "000861001014000": ["to give up the spirit, to die", "(an idiom, literally: “to let the spirit go”) to die"]
+},
+"βάλλω": {
+  "000905001012000": ["to cast fire, to set fire", "(a figurative expression) to bring about something that spreads like fire; two verses later, Jesus speaks of division (Luke 12:51)"]
+},
+"βαπτίζω": {
+  "000906001002000": ["to baptize", "(literally: “to immerse”) to immerse in water, or to wash with it, in a religious rite of conversion, purification and initiation"]
+},
+"βάπτισμα": {
+  "000907001001000": ["baptism", "(literally: “immersion”) a religious rite with water, of conversion, purification and initiation"]
+},
+"γινώσκω": {
+  "001110001006000": ["to know, to have marital relations", "(figurative sense of “to know”) to unite as husband and wife"]
+},
+"δέω": {
+  "001225001005000": ["to bind, to forbid, to oblige", "(figurative sense of “to bind”) to declare with authority that something is forbidden or obligatory"]
+},
+"δούλη": {
+  "001420001001000": ["handmaid, servant, slave woman", null]
+},
+"ἐκκλησία": {
+  "001589001001000": ["church, community, assembly", "the community of the believers in Christ in one place"],
+  "001589001002000": ["Church", "the community of all believers in Christ"]
+},
+"ἐκχέω": {
+  "001645001005000": ["to be poured out, to flow out, to be shed", "to flow out of a container; of blood, to be shed"]
+},
+"ἐπιούσιος": {
+  "001984001001000": ["daily, of each day", "a very rare word, of disputed meaning: “of each day”, “of the coming day” or “necessary for life”"]
+},
+"εὐλογέω": {
+  "002139001001000": ["to bless, to praise, to say the blessing", "to speak well of God, to praise him; at table, to bless him for the food"]
+},
+"ἕως": {
+  "002206001001000": ["until, till", "the continuous extent of time up to a point; by itself it does not say what happens afterwards"]
+},
+"λόγος": {
+  "003076001005000": ["Word", "a title of Jesus Christ in the Gospel of John, as the revelation of God; it recalls the word by which God creates in Genesis 1 and speaks through the prophets"]
+},
+"λύω": {
+  "003107001006000": ["to loose, to permit, to forgive", "(figurative sense of “to loose”) to declare with authority that something is permitted, or to release from an obligation; of sins, to forgive"]
+},
+"μετανοέω": {
+  "003256001001000": ["to repent, to be converted", "to change one's way of thinking and living, turning away from sin"]
+},
+"μετάνοια": {
+  "003257001001000": ["repentance, conversion", "a change in one's way of thinking and living, turning away from sin"]
+},
+"μή": {
+  "003278001002000": ["surely not…?, can it be…?", "opens a question that expects a “no”"]
+},
+"μονογενής": {
+  "003344001001000": ["only, only begotten", "who is the only child; the only one of its kind"]
+},
+"οἶκος": {
+  "003528001007000": ["house, dwelling", null]
+},
+"οὐ": {
+  "003661001002000": ["not…?, is it not…?", "opens a question that expects a “yes”"],
+  "003661001005000": ["surely…?", "opens a question that expects, very strongly, a “yes”"]
+},
+"οὐκοῦν": {
+  "003671001001000": ["so then…?, then…?", "opens a question that draws a conclusion and expects a “yes”"]
+},
+"οὐχί": {
+  "003685001002000": ["is it not…?, surely…?", "opens a question that expects a “yes”, more strongly than οὐ"]
+},
+"ὀφείλημα": {
+  "003688001003000": ["debt, offense, sin", null]
+},
+"παράκλητος": {
+  "003775001001000": ["Paraclete, Advocate, Defender, Comforter", "one called to someone's side to help, like an advocate in court; in John, the Holy Spirit"]
+},
+"παρθένος": {
+  "003835001001000": ["virgin, maiden", "a young unmarried woman, normally a virgin, though the word does not always stress it; it is the word of the Greek Bible in Isa 7:14, quoted in Matt 1:23"]
+},
+"Πέτρος": {
+  "003978001001000": [null, "the name Jesus gave to Simon, the first in the lists of the twelve apostles; it means “stone, rock” (compare πέτρα) and translates the Aramaic Cephas (Matt 16:18; John 1:42)"]
+},
+"πονηρός": {
+  "004093001005000": ["the Evil One", "(a title, literally: “the evil one”) the devil"]
+},
+"πρεσβύτερος": {
+  "004146001002000": ["ancient, ancestor, elder", "a person of past times, normally respected"]
+},
+"πρωτότοκος": {
+  "004317001001000": [null, "the first child born, whether or not others follow"]
+},
+"σάρξ": {
+  "004463001003000": ["flesh, human being", "(figurative sense of “flesh”) the human being in its bodily and mortal condition"]
+},
+"χάρις": {
+  "005372001001000": ["grace, favor, kindness", "favor freely given; kindness shown to someone"]
+},
+"χαριτόω": {
+  "005374001001000": ["to grace, to fill with grace, to favor", "to give someone grace or favor; in Luke 1:28, κεχαριτωμένη (a perfect passive participle) is the one who has received this favor and remains in it"]
+},
+"ψυχή": {
+  "005475001001000": ["soul, inner self, heart, being", "the inner self of a person, with which one thinks, wills and feels"]
+}
+}

@@ -1,0 +1,122 @@
+{
+"ἀδελφή": {
+  "000079001001000": [null, "femme qui a le même père et, normalement, la même mère que la personne de référence"]
+},
+"ἀδελφός": {
+  "000080001001000": [null, "homme qui a le même père et, normalement, la même mère que la personne de référence"]
+},
+"ᾅδης": {
+  "000086001003000": ["(les portes de) l'Hadès, la puissance de la mort", "(locution, littéralement : « les portes de l'Hadès ») la puissance de la mort"]
+},
+"ἀνάμνησις": {
+  "000365001001000": ["mémoire, commémoration, mémorial", "(dérivé de ἀναμιμνῄσκω « faire se rappeler ») acte par lequel on se souvient de quelque chose ; dans le culte, offrande ou célébration qui sert de mémorial devant Dieu"]
+},
+"ἀφίημι": {
+  "000861001014000": ["rendre l'esprit, mourir", "(locution, littéralement : « laisser aller l'esprit ») mourir"]
+},
+"βάλλω": {
+  "000905001012000": ["jeter le feu, mettre le feu", "(expression figurée) provoquer quelque chose qui se répand comme le feu ; deux versets plus loin, Jésus parle de division (Lc 12,51)"]
+},
+"βαπτίζω": {
+  "000906001002000": ["baptiser", "(littéralement : « plonger ») plonger dans l'eau, ou laver avec elle, dans un rite religieux de conversion, de purification et d'initiation"]
+},
+"βάπτισμα": {
+  "000907001001000": ["baptême", "(littéralement : « immersion ») rite religieux avec de l'eau, de conversion, de purification et d'initiation"]
+},
+"γινώσκω": {
+  "001110001006000": ["connaître, avoir des relations conjugales", "(sens figuré de « connaître ») s'unir comme mari et femme"]
+},
+"δέω": {
+  "001225001005000": ["lier, interdire, obliger", "(sens figuré de « lier ») déclarer avec autorité qu'une chose est interdite ou obligatoire"]
+},
+"δούλη": {
+  "001420001001000": ["servante, esclave", null]
+},
+"ἐκκλησία": {
+  "001589001001000": ["Église, communauté, assemblée", "la communauté des croyants au Christ en un lieu"],
+  "001589001002000": [null, "la communauté de tous les croyants au Christ"]
+},
+"ἐκχέω": {
+  "001645001005000": ["se répandre, être versé", "s'écouler d'un récipient ; en parlant du sang, être répandu"]
+},
+"ἐπιούσιος": {
+  "001984001001000": ["quotidien, de chaque jour", "mot très rare, de sens discuté : « de chaque jour », « du jour qui vient » ou « nécessaire pour vivre »"]
+},
+"εὐλογέω": {
+  "002139001001000": ["bénir, louer, prononcer la bénédiction", "dire du bien de Dieu, le louer ; à table, le bénir pour la nourriture"]
+},
+"ἕως": {
+  "002206001001000": ["jusqu'à, jusqu'à ce que", "durée ininterrompue qui s'étend jusqu'à un certain point ; à lui seul, le mot ne dit pas ce qui se passe ensuite"]
+},
+"λόγος": {
+  "003076001005000": ["Verbe, Parole", "titre de Jésus-Christ dans l'Évangile de Jean, comme révélation de Dieu ; il rappelle la parole par laquelle Dieu crée en Genèse 1 et parle par les prophètes"]
+},
+"λύω": {
+  "003107001006000": ["délier, permettre, pardonner", "(sens figuré de « délier ») déclarer avec autorité qu'une chose est permise, ou libérer d'une obligation ; en parlant des péchés, pardonner"]
+},
+"μετανοέω": {
+  "003256001001000": ["se convertir, se repentir", "changer sa manière de penser et de vivre, en se détournant du péché"]
+},
+"μετάνοια": {
+  "003257001001000": ["conversion, repentir", "changement de la manière de penser et de vivre, en se détournant du péché"]
+},
+"μή": {
+  "003278001002000": ["est-ce que par hasard… ?", "ouvre une question qui attend un « non »"]
+},
+"μονογενής": {
+  "003344001001000": ["unique, unique engendré", "qui est l'enfant unique ; seul en son genre"]
+},
+"οἶκος": {
+  "003528001001000": [null, "bâtiment composé d'une ou plusieurs pièces, servant normalement de résidence (οἶκος englobe aussi certains bâtiments publics, comme un temple par exemple. Que les temples soient appelés par extension οἶκος peut venir du fait qu'on parlait de demeure de la divinité)"],
+  "003528001007000": ["maison, demeure", "bâtiment composé d'une ou plusieurs pièces et servant de demeure"]
+},
+"οὐ": {
+  "003661001002000": ["ne… pas… ?", "ouvre une question qui attend un « oui »"],
+  "003661001005000": ["n'est-il pas vrai que… ?", "ouvre une question qui attend, avec beaucoup de force, un « oui »"]
+},
+"οὐκοῦν": {
+  "003671001001000": ["donc… ?, alors… ?", "ouvre une question qui tire une conclusion et attend un « oui »"]
+},
+"οὐχί": {
+  "003685001002000": ["ne… pas… ?, n'est-ce pas… ?", "ouvre une question qui attend un « oui », avec plus de force que οὐ"]
+},
+"ὀφείλημα": {
+  "003688001003000": ["dette, offense, péché", null]
+},
+"παράκλητος": {
+  "003775001001000": ["Paraclet, Avocat, Défenseur, Consolateur", "celui qu'on appelle auprès de quelqu'un pour l'aider, comme un avocat dans un procès ; chez Jean, l'Esprit Saint"]
+},
+"παρθένος": {
+  "003835001001000": [null, "jeune femme non mariée, normalement vierge, bien que le mot n'y insiste pas toujours ; c'est le mot de la Bible grecque en Is 7,14, cité en Mt 1,23"]
+},
+"πέτρα": {
+  "003977001001000": ["roc, rocher, pierre", "roc ferme, rocher ; à la différence de λίθος, la pierre détachée"]
+},
+"Πέτρος": {
+  "003978001001000": [null, "nom que Jésus donna à Simon, le premier dans les listes des douze apôtres ; il signifie « pierre, roc » (comparer πέτρα) et traduit l'araméen Céphas (Mt 16,18 ; Jn 1,42)"]
+},
+"πονηρός": {
+  "004093001005000": ["le Malin, le Mauvais", "(titre, littéralement : « le mauvais ») le diable"]
+},
+"πρεσβύτερος": {
+  "004146001002000": ["ancien, ancêtre", "personne des temps passés, normalement respectée"]
+},
+"πρωτότοκος": {
+  "004317001001000": [null, "le premier enfant né, qu'il ait ensuite des frères ou non"]
+},
+"σάρξ": {
+  "004463001003000": ["chair, être humain", "(sens figuré de « chair ») l'être humain dans sa condition corporelle et mortelle"]
+},
+"ὑποδείκνυμι": {
+  "005152001001000": [null, "faire connaître la nature ou la signification d'une chose par des moyens visuels, auditifs, gestuels ou linguistiques"]
+},
+"χάρις": {
+  "005372001001000": ["grâce, faveur, bonté", "faveur donnée gratuitement ; bonté avec laquelle on traite quelqu'un"]
+},
+"χαριτόω": {
+  "005374001001000": ["gratifier, combler de grâce, favoriser", "donner à quelqu'un grâce ou faveur ; en Lc 1,28, κεχαριτωμένη (participe parfait passif) est celle qui a reçu cette faveur et y demeure"]
+},
+"ψυχή": {
+  "005475001001000": ["âme, for intérieur, cœur, être", "l'intérieur de la personne, par lequel elle pense, veut et ressent"]
+}
+}
