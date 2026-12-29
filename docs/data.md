@@ -13,6 +13,7 @@ The texts live in `public/data/<gospel>/`, one file per text, so the reader down
 - `catena.json`: the Catena Aurea on that Gospel (see [catena.md](catena.md)), downloaded only when the commentary is switched on
 - `catena.es.json`: the same in a Spanish version from Newman's English (see [catena.md](catena.md#the-spanish-version)), which the reader loads instead with the Spanish translation: the same excerpts in the same order, with the Fathers' names in Spanish
 - `public/data/lexicon/<language>.json`: the dictionary of the Greek words, in English, Spanish and French (see [The dictionary](#the-dictionary))
+- `public/data/lexicon/notes.es.json`: the Catholic notes on some of those words, in Spanish (see [The dictionary](#the-dictionary))
 - `public/data/lectionary.json`: the Gospel of each liturgical day, built from [scripts/lectionary.tsv](../scripts/lectionary.tsv) (see [gospel-of-the-day.md](gospel-of-the-day.md))
 
 A language can have several translations: each is an entry in `VERNACULARS` in [src/config.js](../src/config.js), and its description for the reading guide goes under `about` in [src/i18n.js](../src/i18n.js).
@@ -82,21 +83,25 @@ The English text is the eBible.org USFM edition of the Douay-Rheims. Strong's nu
 The analysis was compared with [MorphGNT](https://github.com/morphgnt/sblgnt), an independent one, which is not used in the site, and John 7:53–8:11, which MorphGNT lacks, was read word by word. The UBS dictionary, which lists its words by verse, was a third check on the headwords. These are the corrections:
 
 - **Headwords:** 286 forms of *αὐτός* ("him, her, them") filed under *ἑαυτοῦ* ("himself"); *δεῖ* ("it is necessary", 33 words) and *δέομαι* ("to beg", 6) filed under *δέω* ("to bind"); *ἐρρέθη* ("it was said", 6) under *ῥέω* ("to flow"); *ἤρχοντο* and *ἤρχετο* ("were coming", John 4:30, 6:17, 8:2) under *ἄρχω*; *ἀπολελυμένην* (Matthew 5:32, Luke 16:18) under *ἀπολείπω*, and *καταβιβασθήσῃ* (Luke 10:15) under *καταβαίνω*. *εἰδώς* ("knowing", 12) under *ὁράω* ("to see"); *παρεῖναι* ("to neglect", Luke 11:42) under *πάρειμι* ("to be present"); *ἀναθήμασιν* ("offerings", Luke 21:5) under *ἀνάθεμα* ("curse"); and *ψιχίων* ("crumbs", 2) under *ψίξ*. *Θαρσέω*, *ἐλεέω*, *ἐλαία*, *μακράν* and *ἱερόν* have one headword each, where MACULA uses two.
-- **Parsings:** seven words, in Matthew 25:43 and 26:69; Mark 8:25 and 14:67; Luke 10:42; John 8:4 and 8:9.
+- **Parsings:** seven words, in Matthew 25:43 and 26:69; Mark 8:25 and 14:67; Luke 10:42; John 8:4 and 8:9. *Τοῦ πονηροῦ* ("from evil", or "from the Evil One") is "masculine or neuter" in Matthew 5:37 and 6:13 and John 17:15, where the form does not tell.
 - **Left out:** the case MACULA gives to some adverbs, and the tense it gives to *ἰδού* and other particles.
 
-Where a form has two readings, the file keeps MACULA's. In Matthew 6:13, *τοῦ πονηροῦ* is parsed as neuter ("evil"), though the form can also be masculine ("the Evil One").
+Where another form has two readings, the file keeps MACULA's.
 
 ## The dictionary
 
 The dictionary is the [UBS Dictionary of the Greek New Testament](https://github.com/ubsicap/ubs-open-license/tree/HEAD/dictionaries/greek), © United Bible Societies, 2023, adapted from the *Semantic Dictionary of Biblical Greek* and from Louw and Nida's *Greek-English Lexicon of the New Testament Based on Semantic Domains*. It is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and so are the files made from it, `public/data/lexicon/*.json` and `public/data/<gospel>/senses.json`; the rest of the repository keeps its own licenses. [scripts/build_lexicon.py](../scripts/build_lexicon.py) describes the format and holds every change:
 
 - **What is kept:** the glosses and the definition of each sense of the 2,940 headwords of the Gospels, with their senses elsewhere in the New Testament. The notes, the semantic domains and the links between entries are left out. Senses with the same words are joined, and so are *λέγω* and *εἶπον*. Of the entry *ὁράω*, *ἰδού* and *ἴδε* keep only the senses they have.
-- **Written for this site**, and marked with a 1: *εἰμί* and *μήτι*, which the source has without any sense, and *ὁμοιάζω* (Mark 14:70), which it lacks.
-- **Supplied:** in Spanish and French, three senses of *μόνος* and one of *ὀπίσω*, which the source leaves untranslated; in French, the glosses of one sense of *κρίνω* and two of *οὐ*.
-- **Corrected:** brackets left open, remains of the source's markup and a few misprints. The wording of the translations is otherwise that of the source.
+- **Written for this site**, and marked with a 1: *εἰμί* and *μήτι*, which the source has without any sense; *ὁμοιάζω* (Mark 14:70), which it lacks; and a sense "brother, relative" of *ἀδελφός* and "sister, relative" of *ἀδελφή*, for the brothers and sisters of Jesus (and Mary's sister, John 19:25), since the word alone does not tell the degree.
+- **Reworded in Spanish**, and marked with a 2: 292 senses of 120 headwords, reviewed one by one for this site and kept in [scripts/lexicon_es.json](../scripts/lexicon_es.json). They come from the 100 most frequent words and from those that touch on the faith or were badly translated. In every other definition, "pertinente a" becomes "relativo a" and "marcador de", "indica"; these carry no mark.
+- **Given another sense than the source's:** besides those of *ἀδελφός* and *ἀδελφή*, *λύω* in Matthew 16:19, *πονηρός* in Matthew 5:37, 6:13, 13:19 and 20:15 and John 17:15, and *πρεσβύτερος* in Matthew 15:2 and Mark 7:3 and 7:5. `MOVED` in the script gives the reasons.
+- **Supplied**, and marked with a 2: in Spanish and French, three senses of *μόνος* and one of *ὀπίσω*, which the source leaves untranslated; in French, the glosses of one sense of *κρίνω* and two of *οὐ*, and one of *βάθος*, left in English.
+- **Corrected:** brackets left open, remains of the source's markup and a few misprints. The wording is otherwise that of the source.
 
-The dictionary also lists the words of the New Testament that have each sense, by their place in the verse. It follows another critical edition, so the places do not always match the SBLGNT. A word takes the sense given for its place (93.1% of the words) or, failing that, the only one given to the same headword elsewhere in the verse (2.4%). In 572 places the dictionary gives more than one sense, as in *ἄνωθεν* ("from above", "again") in John 3:3, and the file keeps them all. The other 4.4% have none, nearly half of them forms of *εἰμί*.
+`public/data/lexicon/notes.es.json` holds 22 **Catholic notes**, in Spanish: how the Church reads a word in certain verses, with a link to the number of the Catechism on vatican.va. They are kept apart from the definitions, which say only what the Greek means. They were written for this site in [scripts/lexicon_notes_es.json](../scripts/lexicon_notes_es.json), do not come from the UBS dictionary and are not under its license.
+
+The dictionary also lists the words of the New Testament that have each sense, by their place in the verse. It follows another critical edition, so the places do not always match the SBLGNT. A word takes the sense given for its place (93.1% of the words) or, failing that, the only one given to the same headword elsewhere in the verse (2.4%). In 575 places a word has more than one sense, as in *ἄνωθεν* ("from above", "again") in John 3:3, and the file keeps them all. The other 4.4% have none, nearly half of them forms of *εἰμί*.
 
 ## The Imitation of Christ
 

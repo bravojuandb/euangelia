@@ -112,6 +112,13 @@ PARSING_FIXES = {
     ("LUK 10:42!1", "ὀλίγων"): {"number": "plural"},
     ("JHN 8:4!5", "αὕτη"): {"type": "demonstrative"},
     ("JHN 8:9!9", "ἐξήρχοντο"): {"voice": "middle"},
+    # "From evil", or "from the Evil One": the form does not say.
+    ("MAT 5:37!15", "τοῦ"): {"gender": "masculine or neuter"},
+    ("MAT 5:37!16", "πονηροῦ"): {"gender": "masculine or neuter"},
+    ("MAT 6:13!11", "τοῦ"): {"gender": "masculine or neuter"},
+    ("MAT 6:13!12", "πονηροῦ"): {"gender": "masculine or neuter"},
+    ("JHN 17:15!14", "τοῦ"): {"gender": "masculine or neuter"},
+    ("JHN 17:15!15", "πονηροῦ"): {"gender": "masculine or neuter"},
 }
 
 # Words the two texts spell differently: the reader's and MACULA's.

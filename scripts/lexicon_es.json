@@ -1,0 +1,534 @@
+{
+"ἀδελφή": {
+  "000079001001000": [null, "mujer que tiene el mismo padre y, normalmente, la misma madre que la persona de referencia"]
+},
+"ἀδελφός": {
+  "000080001001000": [null, "hombre que tiene el mismo padre y, normalmente, la misma madre que la persona de referencia"]
+},
+"ᾅδης": {
+  "000086001003000": ["(las puertas del) Hades, el poder de la muerte", "(expresión, literalmente: «puertas del Hades») el poder de la muerte"]
+},
+"αἴρω": {
+  "000143001001000": ["tomar, levantar, llevarse, quitar", null],
+  "000143001005000": ["quitar", null],
+  "000143001006000": ["tener en vilo, tener en suspenso", null]
+},
+"ἀκούω": {
+  "000188001001000": ["oír, escuchar", "percibir con el oído"],
+  "000188001003000": ["oír decir, enterarse de", null],
+  "000188001004000": ["escuchar, hacer caso, acoger", null],
+  "000188001005000": ["obedecer, hacer caso", null]
+},
+"ἀλλά": {
+  "000230001001000": ["sino, pero, al contrario", null],
+  "000230001003000": ["pero, y con todo", null]
+},
+"ἀμήν": {
+  "000279001001000": ["en verdad, amén", null]
+},
+"ἄν": {
+  "000303001001000": ["(da valor condicional: «sería», «haría»)", null],
+  "000303001002000": ["quienquiera que, lo que, dondequiera que", null]
+},
+"ἀνάμνησις": {
+  "000365001001000": ["memoria, conmemoración, memorial", "(derivado de ἀναμιμνῄσκω «hacer recordar») acto con el que se recuerda algo; en el culto, ofrenda o celebración que sirve de memorial ante Dios"]
+},
+"ἄνθρωπος": {
+  "000447001001000": ["ser humano, persona, hombre; (en plural) gente", null],
+  "000447001002000": ["hombre, varón", "varón adulto"],
+  "000447001008000": ["el Hijo del hombre", null]
+},
+"ἀπέρχομαι": {
+  "000563001002000": ["desaparecer, irse, cesar", null]
+},
+"ἀπό": {
+  "000571001004000": ["uno de, de entre, parte de", null],
+  "000571001005000": ["de, hecho de", null],
+  "000571001008000": ["desde", null],
+  "000571001009000": ["por, a causa de", null],
+  "000571001010000": ["por, de", null]
+},
+"ἀποκρίνομαι": {
+  "000607001001000": ["responder, contestar", null],
+  "000607001002000": ["tomar la palabra, decir", null]
+},
+"ἀποστέλλω": {
+  "000643001002000": ["mandar recado, enviar a decir", null],
+  "000643001003000": ["meter la hoz, empezar la siega", null]
+},
+"αὐτός": {
+  "000842002001000": ["él, ella, ello, ellos, ellas; su", null],
+  "000842002002000": ["yo mismo, tú mismo, él mismo, nosotros mismos, vosotros mismos, ellos mismos", null]
+},
+"ἀφίημι": {
+  "000861001008000": ["descuidar, abandonar", null],
+  "000861001012000": ["dar, lanzar (un grito)", null],
+  "000861001013000": ["deja que los muertos entierren a sus muertos", "(dicho, quizá un refrán) no es eso lo que ahora importa"],
+  "000861001014000": ["exhalar el espíritu, morir", "(expresión, literalmente: «dejar ir el espíritu») morir"]
+},
+"βάλλω": {
+  "000905001001000": ["echar, arrojar, lanzar", "lanzar algo"],
+  "000905001005000": ["poner, echar, meter", null],
+  "000905001010000": ["inspirar, meter en el corazón", null],
+  "000905001012000": ["echar fuego, prender fuego", "(expresión figurada) provocar algo que se extiende como el fuego; dos versículos después, Jesús habla de división (Lc 12,51)"]
+},
+"βαπτίζω": {
+  "000906001002000": ["bautizar", "(literalmente: «sumergir») sumergir en agua o lavar con ella en un rito religioso de conversión, purificación e iniciación"]
+},
+"βάπτισμα": {
+  "000907001001000": ["bautismo", "(literalmente: «inmersión») rito religioso con agua, de conversión, purificación e iniciación"]
+},
+"βασιλεία": {
+  "000930001001000": ["reino, reinado", null]
+},
+"γάρ": {
+  "001073001001000": ["pues, porque", null],
+  "001073001002000": ["pues, y, entonces", null]
+},
+"γῆ": {
+  "001106001004000": ["región, territorio, tierra", null]
+},
+"γίνομαι": {
+  "001109001001000": ["llegar a existir, ser hecho", null],
+  "001109001003000": ["llegar a ser, hacerse", null],
+  "001109001004000": ["suceder, ocurrir, hacerse", null],
+  "001109001005000": ["venir, ir, llegar", null],
+  "001109001010000": ["hubo, y sucedió que", null]
+},
+"γινώσκω": {
+  "001110001001000": ["conocer, saber", "poseer información sobre algo"],
+  "001110001002000": ["saber, enterarse", null],
+  "001110001003000": ["conocer, llegar a conocer", null],
+  "001110001004000": ["comprender, darse cuenta", "llegar a entender algo, como fruto de la experiencia y del aprendizaje"],
+  "001110001006000": ["conocer, tener relaciones conyugales", "(sentido figurado de «conocer») unirse como marido y mujer"]
+},
+"γυνή": {
+  "001149001004000": ["casarse, tomar mujer", null],
+  "001149001005000": ["estar casado, tener mujer", null]
+},
+"δέ": {
+  "001176001003000": ["pero, en cambio", null],
+  "001176001004000": ["unos… otros, primero… luego", null],
+  "001176001005000": ["por una parte… por otra", null]
+},
+"δέω": {
+  "001225001005000": ["atar, prohibir, obligar", "(sentido figurado de «atar») declarar con autoridad que algo está prohibido o es obligatorio"]
+},
+"διά": {
+  "001238001001000": ["por, por medio de", null],
+  "001238001004000": ["por, en favor de", null],
+  "001238001005000": ["por, a causa de", null],
+  "001238001006000": ["por, a causa de, porque", null],
+  "001238001007000": ["por, a través de", null],
+  "001238001009000": ["durante, en", null],
+  "001238001010000": ["durante todo", null]
+},
+"δίδωμι": {
+  "001340001001000": ["dar, entregar", null],
+  "001340001005000": ["dar, entregar, conceder (en favor de)", "dar a alguien, o dar un encargo o un poder, para bien de otros"]
+},
+"δούλη": {
+  "001420001001000": ["sierva, esclava", null]
+},
+"δοῦλος": {
+  "001421002001000": ["siervo, esclavo", null]
+},
+"ἐάν": {
+  "001459001002000": ["cuando", null],
+  "001459001003000": ["quienquiera que, lo que, dondequiera que", null]
+},
+"ἑαυτοῦ": {
+  "001461001001000": ["sí mismo; mí mismo, ti mismo, nosotros mismos, vosotros mismos", null],
+  "001461001002000": ["unos a otros, entre sí", null]
+},
+"ἐγείρω": {
+  "001475001004000": ["suscitar, hacer surgir", null],
+  "001475001005000": ["resucitar", null],
+  "001475001006000": ["levantar, reconstruir, restaurar", null],
+  "001475001009000": ["alzarse contra", null]
+},
+"ἐγώ": {
+  "001498001001000": ["yo; me, mí, mi", null],
+  "001498001002000": ["nosotros; nos, nuestro", null]
+},
+"εἰ": {
+  "001511001002000": ["ya que, puesto que", null],
+  "001511001003000": ["si", null],
+  "001511001004000": ["sino, excepto, a no ser", null]
+},
+"εἰς": {
+  "001533001001000": ["a, hacia", null],
+  "001533001002000": ["a, en, hacia dentro de", null],
+  "001533001003000": ["en, sobre", null],
+  "001533001004000": ["en, dentro de", null],
+  "001533001006000": ["para, a fin de", null],
+  "001533001007000": ["de modo que, hasta el punto de", null],
+  "001533001009000": ["en, acerca de, con respecto a", null],
+  "001533001011000": ["en, para", null],
+  "001533001013000": ["para, en favor de", null],
+  "001533001017000": ["hasta, hasta el final", null]
+},
+"εἷς": {
+  "001534001002000": ["uno, un, cierto", null]
+},
+"εἰσέρχομαι": {
+  "001539001001000": ["entrar", null],
+  "001539001004000": ["entrar en, llegar a, alcanzar", null]
+},
+"ἐκ": {
+  "001549001002000": ["a causa de", null],
+  "001549001009000": ["uno de, de entre, parte de", null],
+  "001549001012000": ["desde", null],
+  "001549001014000": ["de, hecho de", null],
+  "001549001022000": ["enfrente de, delante de", null]
+},
+"ἐκεῖνος": {
+  "001576001001000": ["aquel, ese, aquello", null]
+},
+"ἐκκλησία": {
+  "001589001001000": ["Iglesia, comunidad, asamblea", "la comunidad de los creyentes en Cristo de un lugar"],
+  "001589001002000": ["Iglesia", "la comunidad de todos los creyentes en Cristo"]
+},
+"ἐκχέω": {
+  "001645001005000": ["derramarse, verterse", "salir de un recipiente; dicho de la sangre, ser derramada"]
+},
+"ἐν": {
+  "001735001001000": ["en, dentro de", null],
+  "001735001002000": ["entre, en medio de", null],
+  "001735001004000": ["junto a, en", null],
+  "001735001006000": ["en, a, hacia dentro de", null],
+  "001735001008000": ["con, al tiempo que", null],
+  "001735001013000": ["para, con respecto a", null],
+  "001735001014000": ["por, por obra de", null],
+  "001735001017000": ["por, a causa de", "marcador de causa o razón, con enfoque en la instrumentalidad, ya sea de objetos o de hechos"],
+  "001735001019000": ["cuando, al, en el momento de", null],
+  "001735001020000": ["durante, en el transcurso de, en", null],
+  "001735001031000": ["pronto, en breve", null]
+},
+"ἐξέρχομαι": {
+  "001845001001000": ["salir", null]
+},
+"ἐπί": {
+  "001926001002000": ["junto a, a", null],
+  "001926001004000": ["ante", null],
+  "001926001008000": ["sobre, a", null],
+  "001926001010000": ["contra", null],
+  "001926001012000": ["además de, sobre", null],
+  "001926001013000": ["sobre, al cargo de", null],
+  "001926001014000": ["por, a causa de", null],
+  "001926001015000": ["para, a fin de", null],
+  "001926001016000": ["acerca de, sobre, de", null],
+  "001926001019000": ["en tiempo de, cuando", null],
+  "001926001020000": ["durante, en", null]
+},
+"ἐπιούσιος": {
+  "001984001001000": ["de cada día, cotidiano", "palabra muy rara, de sentido discutido: «de cada día», «del día que viene» o «necesario para vivir»"],
+  "001984001002000": ["de hoy, para hoy", "relativo al mismo día en que se habla"]
+},
+"ἔρχομαι": {
+  "002080001002000": ["venir, llegar", null],
+  "002080001003000": ["llegar a, pasar a", null],
+  "002080001004000": ["sobrevenir, llegar, suceder", "suceder, con la implicación de que el hecho se dirige a alguien o a algo"]
+},
+"ἐσθίω": {
+  "002083001001000": ["comer", null]
+},
+"εὐλογέω": {
+  "002139001001000": ["bendecir, alabar, pronunciar la bendición", "hablar bien de Dios, alabarlo; en la mesa, bendecirlo por el alimento"]
+},
+"εὑρίσκω": {
+  "002161001001000": ["encontrar, hallar", null],
+  "002161001002000": ["averiguar, descubrir, hallar", null]
+},
+"ἔχω": {
+  "002205001003000": ["tener por, considerar", null],
+  "002205001004000": ["llevar puesto", null],
+  "002205001006000": ["tener, padecer", null],
+  "002205001007000": ["estar, hallarse", null],
+  "002205001013000": ["tener oídos, poder oír", null]
+},
+"ἕως": {
+  "002206001001000": ["hasta, hasta que", "extensión continua de tiempo hasta un punto; por sí sola no dice qué pasa después"],
+  "002206001002000": ["mientras", null],
+  "002206001003000": ["hasta", null]
+},
+"ἤ": {
+  "002241001003000": ["o… o", null]
+},
+"ἡμέρα": {
+  "002259001003000": ["tiempo, días", null],
+  "002259001006000": ["día tras día, cada día", null]
+},
+"θέλω": {
+  "002315001001000": ["querer, proponerse", "proponerse algo, generalmente por preferencia o deseo"],
+  "002315001003000": ["querer, desear", null],
+  "002315001004000": ["gustar de, complacerse en", null]
+},
+"ἰδού": {
+  "003615001008000": ["mira, mirad, he aquí", "llama la atención del que oye y da fuerza a lo que sigue"]
+},
+"ἵνα": {
+  "002445001001000": ["para que, a fin de que", null],
+  "002445001002000": ["de modo que", null]
+},
+"Ἰουδαῖος": {
+  "002454002001000": ["judío", null]
+},
+"καί": {
+  "002539001003000": ["y, también, además, incluso", null],
+  "002539001004000": ["entonces, de verdad, y aun así", null],
+  "002539001006000": ["tanto… como, y… y", null]
+},
+"κατά": {
+  "002601001010000": ["contra", null],
+  "002601001011000": ["según, conforme a", null],
+  "002601001012000": ["cada, por, de… en…", null],
+  "002601001016000": ["en privado, aparte", null],
+  "002601001017000": ["ante, delante de", null],
+  "002601001022000": ["a solas", null]
+},
+"κόσμος": {
+  "002905001001000": ["universo, mundo", null],
+  "002905001003000": ["el mundo, los criterios del mundo", null],
+  "002905001004000": ["el mundo, la gente del mundo", null]
+},
+"κύριος": {
+  "002979001001000": ["Señor", null],
+  "002979001002000": ["amo, dueño, señor", null],
+  "002979001003000": ["soberano, señor", null]
+},
+"λαμβάνω": {
+  "003001001001000": ["tomar, agarrar", null],
+  "003001001003000": ["recibir, aceptar", null]
+},
+"λέγω": {
+  "003022001006000": ["pensar para sí, decirse a uno mismo", null]
+},
+"λόγος": {
+  "003076001001000": ["palabra, dicho, mensaje", null],
+  "003076001003000": ["la palabra, el Evangelio, lo que se predica", null],
+  "003076001005000": ["Verbo, Palabra", "título de Jesucristo en el Evangelio de Juan, como revelación de Dios; recuerda la palabra con que Dios crea en Génesis 1 y habla por los profetas"],
+  "003076001006000": ["cuenta, cuentas", null],
+  "003076001007000": ["razón, motivo", null]
+},
+"λύω": {
+  "003107001006000": ["desatar, permitir, perdonar", "(sentido figurado de «desatar») declarar con autoridad que algo está permitido, o librar de una obligación; dicho de pecados, perdonar"]
+},
+"μέγας": {
+  "003193001002000": ["grande, intenso, fuerte", null],
+  "003193001004000": ["grande, importante", null],
+  "003193001006000": ["más, mayor", null],
+  "003193001007000": ["mayor, más importante", null]
+},
+"μετά": {
+  "003242001002000": ["con, llevando", null],
+  "003242001006000": ["contra, con", null],
+  "003242001007000": ["después de, tras", null]
+},
+"μετανοέω": {
+  "003256001001000": ["convertirse, arrepentirse", "cambiar de manera de pensar y de vivir, apartándose del pecado"]
+},
+"μετάνοια": {
+  "003257001001000": ["conversión, arrepentimiento", "cambio de manera de pensar y de vivir, apartándose del pecado"]
+},
+"μή": {
+  "003278001002000": ["¿acaso…?", "abre una pregunta que espera un «no»"],
+  "003278001003000": ["para que no, no sea que", null]
+},
+"μονογενής": {
+  "003344001001000": [null, "que es el único hijo; único en su género"]
+},
+"ὁ": {
+  "003491001001000": ["el, la, lo", "artículo determinado; a veces hace de pronombre: «él», «ella», «ellos»"]
+},
+"οἶδα": {
+  "003511001001000": ["saber, conocer", null],
+  "003511001002000": ["saber cómo, saber hacer", null]
+},
+"οἶκος": {
+  "003528001001000": ["casa, templo, santuario", null],
+  "003528001007000": ["casa, vivienda, morada", null]
+},
+"ὄνομα": {
+  "003593001004000": ["en calidad de, por ser", null],
+  "003593001006000": ["en nombre de, en el nombre de", "con la autoridad de alguien, o invocándolo"]
+},
+"ὁράω": {
+  "003615001001000": ["ver", "percibir con la vista"],
+  "003615001002000": ["fijarse en, mirar por, atender a", null],
+  "003615001006000": ["enterarse de, averiguar, ver", null],
+  "003615001007000": ["procurar, cuidar de que", null]
+},
+"ὅς": {
+  "003646001001000": ["que, quien, el que, el cual, lo que", null]
+},
+"ὅταν": {
+  "003658001001000": ["cuando, siempre que", null],
+  "003658001003000": ["siempre que, cada vez que", null],
+  "003658001004000": ["mientras", null]
+},
+"ὅτι": {
+  "003660001001000": ["que, el hecho de que", null],
+  "003660001002000": ["porque, ya que, pues", null]
+},
+"οὐ": {
+  "003661001002000": ["¿no…?", "abre una pregunta que espera un «sí»"],
+  "003661001004000": ["de ninguna manera, en modo alguno", null],
+  "003661001005000": ["¿acaso no…?", "abre una pregunta que espera, con mucha fuerza, un «sí»"]
+},
+"οὐδείς": {
+  "003667001001000": ["nadie, ninguno, nada", null]
+},
+"οὐκοῦν": {
+  "003671001001000": ["¿luego…?, ¿así que…?", "abre una pregunta que saca una conclusión y espera un «sí»"]
+},
+"οὖν": {
+  "003672001001000": ["así que, por tanto, entonces, pues", null]
+},
+"οὗτος": {
+  "003683001001000": ["este, esta, esto", null]
+},
+"οὐχί": {
+  "003685001002000": ["¿acaso no…?", "abre una pregunta que espera un «sí», con más fuerza que οὐ"]
+},
+"ὀφείλημα": {
+  "003688001003000": ["deuda, ofensa, pecado", null]
+},
+"ὄχλος": {
+  "003698001001000": ["multitud, gentío, muchedumbre", null]
+},
+"πάλιν": {
+  "003728001001000": ["otra vez, de nuevo", null],
+  "003728001003000": ["en cambio, por otra parte", null]
+},
+"παρά": {
+  "003746001001000": ["junto a, a la orilla de", null],
+  "003746001003000": ["de, de parte de", null],
+  "003746001004000": ["de, de parte de, por", null],
+  "003746001005000": ["para, ante", null],
+  "003746001006000": ["a los ojos de, a juicio de", null],
+  "003746001009000": ["con, junto a, en casa de", null],
+  "003746001013000": ["los suyos, sus parientes", null]
+},
+"παράκλητος": {
+  "003775001001000": ["Paráclito, Abogado, Defensor, Consolador", "el llamado para estar al lado de alguien y ayudarle, como un abogado en un juicio; en Juan, el Espíritu Santo"]
+},
+"παρθένος": {
+  "003835001001000": ["virgen, doncella", "mujer joven y no casada, normalmente virgen, aunque la palabra no siempre insiste en ello"]
+},
+"πᾶς": {
+  "003858001001000": ["todo, cada, entero", null],
+  "003858001002000": ["alguno, cualquiera, cualquier cosa", null]
+},
+"πατήρ": {
+  "003864001001000": [null, "el padre, natural o adoptivo"],
+  "003864001004000": [null, "(título de Dios) el que une la autoridad divina y el cuidado de los suyos"]
+},
+"περί": {
+  "003915001001000": ["alrededor de", null],
+  "003915001002000": ["acerca de, sobre, de", null],
+  "003915001003000": ["hacia, alrededor de", null],
+  "003915001004000": ["por, a causa de", null],
+  "003915001005000": ["por, en favor de", null],
+  "003915001007000": ["acerca de, en cuanto a", null]
+},
+"πέτρα": {
+  "003977001001000": ["roca, piedra", "roca firme, peñasco; a diferencia de λίθος, la piedra suelta"]
+},
+"Πέτρος": {
+  "003978001001000": [null, "nombre que Jesús dio a Simón, el primero en las listas de los doce apóstoles; significa «piedra, roca» (compárese πέτρα) y traduce el arameo Cefas (Mt 16,18; Jn 1,42)"]
+},
+"πιστεύω": {
+  "004007001001000": ["creer, dar crédito", null],
+  "004007001002000": ["creer en, confiar en, tener fe", null],
+  "004007001003000": ["creer, ser creyente", null]
+},
+"πνεῦμα": {
+  "004054001005000": ["espíritu, interior del hombre", null],
+  "004054001007000": ["viento, soplo", null],
+  "004054001012000": ["entregar el espíritu, morir", null],
+  "004054001013000": ["pobre de espíritu, humilde", null]
+},
+"ποιέω": {
+  "004063001001000": ["hacer, practicar", null],
+  "004063001002000": ["hacer, realizar, cumplir", null],
+  "004063001003000": ["hacer, causar, producir", "hacer que exista un estado"],
+  "004063001005000": ["hacer, fabricar", null],
+  "004063001006000": ["hacer a, tratar, portarse con", null]
+},
+"πολύς": {
+  "004086001003000": ["mucho, grande", null],
+  "004086001005000": ["más, mayor", null]
+},
+"πονηρός": {
+  "004093001001000": ["malo, inmoral, perverso, malvado", null],
+  "004093001005000": ["el Maligno", "(título, literalmente: «el malo») el diablo"]
+},
+"πορεύομαι": {
+  "004101001001000": ["ir, marchar", null],
+  "004101001002000": ["viajar, ponerse en camino", null],
+  "004101001004000": ["vivir, andar", null],
+  "004101001005000": ["irse, morir", null]
+},
+"πρεσβύτερος": {
+  "004146001002000": ["antiguo, antepasado, mayor", "persona de tiempos pasados, normalmente respetada"]
+},
+"πρός": {
+  "004214001001000": ["a, hacia", null],
+  "004214001002000": ["contra", null],
+  "004214001003000": ["junto a, a", null],
+  "004214001007000": ["con, ante", null],
+  "004214001008000": ["para, a fin de", null],
+  "004214001009000": ["que lleva a, que acaba en", null],
+  "004214001016000": ["contra", null]
+},
+"προφήτης": {
+  "004299001001000": ["profeta", null]
+},
+"πρωτότοκος": {
+  "004317001001000": [null, "el primer hijo nacido, tenga o no hermanos después"]
+},
+"σάρξ": {
+  "004463001003000": ["carne, ser humano", "(sentido figurado de «carne») el ser humano en su condición corporal y mortal"]
+},
+"σύ": {
+  "004674001001000": ["tú; te, ti, tu", null],
+  "004674001002000": ["vosotros; os, vuestro", "(plural) referencia a los receptores de un mensaje, ya sea oral o escrito (con la característica adicional de énfasis en la forma ὑμεῖς)"]
+},
+"τίς": {
+  "004999001001000": ["¿quién?, ¿qué?, ¿cuál?", null],
+  "004999001002000": ["¿por qué?", null]
+},
+"τις": {
+  "005000001001000": ["alguien, algo, alguno, cierto", null]
+},
+"υἱός": {
+  "005098001003000": ["descendiente, hijo", null]
+},
+"ὑμέτερος": {
+  "005101001001000": ["vuestro, de vosotros", null]
+},
+"ὑποδείκνυμι": {
+  "005152001001000": ["mostrar, enseñar, dar a conocer", null]
+},
+"χάρις": {
+  "005372001001000": ["gracia, favor, bondad", "favor que se da gratis; bondad con que se trata a alguien"]
+},
+"χαριτόω": {
+  "005374001001000": ["agraciar, colmar de gracia, favorecer", "dar a alguien gracia o favor; en Lc 1,28, κεχαριτωμένη (participio perfecto pasivo) es la que ha recibido ese favor y permanece en él"]
+},
+"χείρ": {
+  "005382001004000": ["estar en manos de, estar en poder de", null],
+  "005382001005000": ["entregar en manos de", null],
+  "005382001008000": ["echar mano a, prender, detener", null]
+},
+"ψυχή": {
+  "005475001001000": ["alma, interior, corazón, ser", "el interior de la persona, con el que piensa, quiere y siente"]
+},
+"ὡς": {
+  "005495001001000": ["como", null],
+  "005495001005000": ["mientras", null],
+  "005495001007000": ["para, de modo que", null],
+  "005495001009000": ["unos, alrededor de, como", null]
+}
+}

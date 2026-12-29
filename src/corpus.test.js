@@ -203,6 +203,7 @@ test("no text has a replacement or control character", () => {
   for (const lang of LEXICON_LANGUAGES) {
     assertCleanText(lexicon[lang], `lexicon/${lang}.json`);
   }
+  assertCleanText(readJSON("lexicon/notes.es.json"), "lexicon/notes.es.json");
 });
 
 // The analysis of the Greek, word by word (scripts/build_words.py).
@@ -241,7 +242,7 @@ test("each Greek word has its headword and its parsing", () => {
 });
 
 test("each parsing is complete, in a fixed order", () => {
-  const declined = "(nominative|genitive|dative|accusative|vocative) (singular|plural) (masculine|feminine|neuter)";
+  const declined = "(nominative|genitive|dative|accusative|vocative) (singular|plural) (masculine|feminine|neuter|masculine or neuter)";
   const tense = "(present|imperfect|future|aorist|perfect|pluperfect)";
   const voice = "(active|middle|passive)";
   const person = "(first|second|third)";
@@ -296,7 +297,8 @@ test("the dictionary has every headword, with the same senses in each language",
       for (const [i, [glosses, definition, ...own]] of senses.entries()) {
         const where = `${file}: ${headword} ${i + 1}`;
         assert.ok(glosses || definition, `${where} is empty`);
-        assert.ok(own.length === 0 || (own.length === 1 && own[0] === 1), where);
+        // 1, written for this site; 2, reworded here.
+        assert.ok(own.length === 0 || (own.length === 1 && [1, 2].includes(own[0])), where);
         for (const text of [glosses, definition]) {
           assert.equal(typeof text, "string", where);
           // What is left of the source's own markup, or of a bracket.
@@ -344,6 +346,32 @@ test("known words have the right sense", () => {
   assert.notDeepEqual(sense("john", 21, 23, 3), ["Word, Message"]);
   // "Born again", or "from above": the dictionary gives both.
   assert.ok(sense("john", 3, 3, 13).length > 1);
+  // Moved in build_lexicon.py: the brothers of Jesus, but not Peter's; and
+  // "deliver us from evil", or "from the Evil One".
+  assert.deepEqual(sense("matthew", 13, 55, 15), ["brother, relative"]);
+  assert.deepEqual(sense("matthew", 4, 18, 9), ["brother"]);
+  assert.equal(sense("matthew", 6, 13, 11).length, 2);
+});
+
+test("each Catholic note belongs to a word of its verse, and its links exist", () => {
+  const { catechism, notes, places } = readJSON("lexicon/notes.es.json");
+  const cited = new Set(notes.flatMap((text) => [...text.matchAll(/\{(\d+)\}/g)].map(([, number]) => number)));
+  assert.deepEqual(new Set(Object.keys(catechism)), cited);
+  for (const link of Object.values(catechism)) {
+    assert.match(link, /^https:\/\/www\.vatican\.va\/archive\/catechism_sp\/\w+_sp\.html$/);
+  }
+  const used = new Set();
+  for (const [gospel, byVerse] of Object.entries(places)) {
+    for (const [key, byHeadword] of Object.entries(byVerse)) {
+      const headwords = wordsOf(gospel, ...key.split(":").map(Number)).map(([, headword]) => headword);
+      for (const [headword, note] of Object.entries(byHeadword)) {
+        assert.ok(headwords.includes(headword), `${gospel} ${key}: no ${headword}`);
+        assert.ok(notes[note], `${gospel} ${key}: no note ${note}`);
+        used.add(note);
+      }
+    }
+  }
+  assert.equal(used.size, notes.length, "a note no verse has");
 });
 
 test("the commentary names its Fathers and points only to verses that exist", () => {

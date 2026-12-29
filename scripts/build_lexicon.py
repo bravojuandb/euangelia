@@ -8,8 +8,15 @@ written here are under that license too:
 
   public/data/lexicon/<language>.json
       {headword: [[glosses, definition], …]}: the senses of each headword of
-      words.json, in the same order in every language; a third item, 1, marks
-      those written for this site
+      words.json, in the same order in every language. A third item tells
+      where a text is not the dictionary's: 1, a sense written for this site;
+      2, one of the dictionary reworded here
+  public/data/lexicon/notes.es.json
+      the Catholic notes, in Spanish, kept apart from the definitions:
+      {catechism: {number: link}, notes: [text, …], places: {gospel:
+      {"chapter:verse": {headword: index in notes}}}}. In a text, {500} is a
+      number of the Catechism, and *…* is in italics. These notes do not come
+      from the dictionary, and are not under its license
   public/data/<gospel>/senses.json
       one list per verse, in the order of verses.json, with one entry per
       Greek word: the number of its sense there, counted from 1; a list of
@@ -19,7 +26,11 @@ The dictionary lists the words of the New Testament that have each sense, by
 their place in the verse, but follows an edition that is not the SBLGNT. A
 word takes the sense given for its place. If there is none, it takes the one
 the dictionary gives to the same headword elsewhere in the verse, when no
-other word has taken it and there is only one. --check writes nothing.
+other word has taken it and there is only one. MOVED has the last word.
+
+The Spanish texts reworded here are in scripts/lexicon_es.json, as {headword:
+{sense: [glosses, definition]}}, where null keeps the dictionary's; the notes
+are in scripts/lexicon_notes_es.json. --check writes nothing.
 """
 
 import argparse
@@ -107,6 +118,45 @@ OWN_ENTRIES = {
     },
 }
 
+# Senses added to an entry of the dictionary, after its own. The word alone
+# does not tell the degree: Lot is Abraham's ἀδελφός, and his nephew (Gen 13:8).
+ADDED_SENSES = {
+    "ἀδελφός": {
+        "en": ("brother, relative", "a man of the same family, a brother or another relative; the word alone "
+               "does not tell the degree"),
+        "es": ("hermano, pariente", "hombre de la misma familia, hermano u otro pariente; la palabra sola no "
+               "dice el grado"),
+        "fr": ("frère, parent", "homme de la même famille, frère ou autre parent ; le mot seul ne dit pas le "
+               "degré"),
+    },
+    "ἀδελφή": {
+        "en": ("sister, relative", "a woman of the same family, a sister or another relative; the word alone "
+               "does not tell the degree"),
+        "es": ("hermana, parienta", "mujer de la misma familia, hermana u otra pariente; la palabra sola no "
+               "dice el grado"),
+        "fr": ("sœur, parente", "femme de la même famille, sœur ou autre parente ; le mot seul ne dit pas le "
+               "degré"),
+    },
+}
+
+# Words given another sense than the dictionary's: (headword, verses, senses),
+# where ADDED is the sense of ADDED_SENSES.
+ADDED = -1
+MOVED = [
+    # The brothers and sisters of Jesus, and Mary's sister.
+    ("ἀδελφός", "matthew 12:46,47; 13:55; mark 3:31,32; 6:3; luke 8:19,20; john 2:12; 7:3,5,10", [ADDED]),
+    ("ἀδελφή", "matthew 13:56; mark 6:3; john 19:25", [ADDED]),
+    # "To loose", twice in the verse, and the first time taken for a knot.
+    ("λύω", "matthew 16:19", [6]),
+    # "From the Evil One", or "from evil"; then the one Mark calls Satan (4:15)
+    # and Luke the devil (8:12); then the "evil eye" of the envious.
+    ("πονηρός", "matthew 5:37; 6:13; john 17:15", [5, 1]),
+    ("πονηρός", "matthew 13:19", [5]),
+    ("πονηρός", "matthew 20:15", [6]),
+    # "The tradition of the elders": those of old.
+    ("πρεσβύτερος", "matthew 15:2; mark 7:3,5", [2]),
+]
+
 # Texts supplied or corrected here: {language: {sense: (glosses, definition)}};
 # None keeps the dictionary's. The first four lack a translation in the source.
 TEXTS = {
@@ -151,6 +201,7 @@ TEXTS = {
             ["après"],
             "marqueur d'un moment étroitement associé à un moment antérieur",
         ),
+        "000898001005000": (["puissances d'en bas"], None),
         "002934001006000": (["juger coupable", "condamner", "condamnation"], None),
         "003661001003000": (["non"], None),
         "003661001004000": (["en aucun cas", "certainement pas"], None),
@@ -175,7 +226,6 @@ SLIPS = {
         ("desde el cuerpo' expresiones", "desde el cuerpo') expresiones"),
         ("([forma abreviada de (3)] literalmente, 'cuarenta días')", "(literalmente: 'cuarenta días')"),
         ("'malo') κακός, κακῶς)", "'malo')"),
-        ("peñasco rocosos", "peñascos rocosos"),
         ("en lengua griego", "en lengua griega"),
         ("Μaría", "María"),
         ("Samαμάρεια", "Σαμάρεια"),
@@ -195,6 +245,20 @@ SLIPS = {
         (" πορεύεσ θε οὖν ἐπὶ τὰς διεξόδους τῶν ὁδῶν Allez donc là où les rues principales sortent de la ville", ""),
         ("[verbe au conditionnel]", "(marque le conditionnel)"),
     ],
+}
+
+# How every Spanish definition is worded: "relativo a" for "pertinente a", and
+# "indica" for "marcador de".
+WORDING = {
+    "en": [],
+    "es": [
+        (r"\bpertinente (?=al?\b)", "relativo "),
+        (r"\bpertinente con\b", "relativo a"),
+        (r"\b(?:un )?marcador de(l?) ", lambda match: "indica el " if match[1] else "indica "),
+        (r"^marcador enfático de ", "indica con énfasis una "),
+        (r"^marcador relativamente débil de ", "indica, sin mucha fuerza, "),
+    ],
+    "fr": [],
 }
 
 # References inside the definitions: the books they name, and how each
@@ -285,13 +349,26 @@ def read_dictionary(path):
 
 
 def text_of(meaning, language):
-    """The glosses, as one string, and the definition of a sense."""
+    """The glosses, as one string, and the definition of a sense; and a 2, if reworded here."""
     senses = meaning["LEXSenses"]
     glosses = senses[0]["Glosses"] or [] if senses else []
     definition = senses[0]["DefinitionShort"] if senses else ""
     given = TEXTS[language].get(meaning["LEXID"], (None, None))
     glosses = [clean(gloss, language) for gloss in given[0] or glosses]
-    return [", ".join(filter(None, glosses)), clean(given[1] or definition, language)]
+    definition = clean(given[1] or definition, language)
+    for pattern, replacement in WORDING[language]:
+        definition = re.sub(pattern, replacement, definition)
+    return [", ".join(filter(None, glosses)), definition, *([2] if any(given) else [])]
+
+
+def verses_in(text):
+    """"matthew 12:46,47; 13:55; mark 3:31" as (gospel, chapter, verse)."""
+    for part in text.split("; "):
+        *named, numbers = part.split(" ")
+        gospel = named[0] if named else gospel
+        chapter, verses = numbers.split(":")
+        for verse in verses.split(","):
+            yield gospel, int(chapter), int(verse)
 
 
 def places(meaning):
@@ -311,7 +388,7 @@ def senses_of(lemma, entries, alternates):
     texts, articles = {}, {}
     for meaning in entries.get(headword, []):
         # A few senses repeat another's words: they are one for the reader.
-        text = tuple(text_of(meaning, "en"))
+        text = tuple(text_of(meaning, "en")[:2])
         if text not in texts:
             texts[text] = len(senses)
             articles.setdefault(meaning["LEXEntryCode"], len(senses))
@@ -324,6 +401,8 @@ def senses_of(lemma, entries, alternates):
             articles[code] = len(senses)
             senses.append([meaning, set()])
         senses[articles[code]][1].update(places(meaning))
+    if lemma in ADDED_SENSES:
+        senses.append([None, set()])
     return senses
 
 
@@ -364,6 +443,44 @@ def place_senses(words, lexicon, tally):
     return result
 
 
+def move_senses(gospels, senses, lexicon):
+    """Applies MOVED to the senses of place_senses()."""
+    for lemma, verses, right in MOVED:
+        new = number([len(lexicon[lemma]) - 1 if sense == ADDED else sense - 1 for sense in right])
+        for gospel, chapter, verse in verses_in(verses):
+            moved = 0
+            for words, found in zip(gospels[gospel], senses[gospel]):
+                for i, (name, place) in enumerate(words):
+                    if name == lemma and place[1:3] == (chapter, verse):
+                        moved += found[i] != new
+                        found[i] = new
+            if not moved:
+                raise SystemExit(f"{lemma}: nothing to move in {gospel} {chapter}:{verse}")
+
+
+def read_notes(path, gospels):
+    """The Catholic notes, by verse and headword."""
+    source = json.loads(path.read_text(encoding="utf-8"))
+    present = {(place[:3], lemma) for verses in gospels.values() for verse in verses for lemma, place in verse}
+    by_place = {gospel: {} for gospel in BOOKS}
+    for index, note in enumerate(source["notes"]):
+        unknown = set(re.findall(r"\{(\d+)\}", note["text"])) - set(source["catechism"])
+        if unknown:
+            raise SystemExit(f"notes: no link to the Catechism, {unknown}")
+        for lemma, verses in note["places"].items():
+            for gospel, chapter, verse in verses_in(verses):
+                if ((BOOK_NUMBERS[gospel], chapter, verse), lemma) not in present:
+                    raise SystemExit(f"notes: no {lemma} in {gospel} {chapter}:{verse}")
+                by_place[gospel].setdefault((chapter, verse), {})[lemma] = index
+    return {
+        "catechism": source["catechism"],
+        "notes": [note["text"] for note in source["notes"]],
+        "places": {
+            gospel: {f"{c}:{v}": found[c, v] for c, v in sorted(found)} for gospel, found in by_place.items()
+        },
+    }
+
+
 def keep_used(senses, lemma, uses):
     return [sense for sense in senses if sense[1] & uses[lemma]] if lemma in ONLY_USED else senses
 
@@ -397,6 +514,12 @@ def main():
             for lemma, place in verse:
                 uses[lemma].add(place)
 
+    # The Spanish texts reworded here join those above.
+    reworded = json.loads((here / "lexicon_es.json").read_text(encoding="utf-8"))
+    for texts in reworded.values():
+        for sense, (glosses, definition) in texts.items():
+            TEXTS["es"][sense] = (glosses and [glosses], definition)
+
     dictionaries = {
         language: read_dictionary(args.sources / "lexicon" / f"ubs-{language}.json") for language in LANGUAGES
     }
@@ -412,6 +535,8 @@ def main():
     senses = {
         gospel: [place_senses(verse, lexicon, tally) for verse in verses] for gospel, verses in gospels.items()
     }
+    move_senses(gospels, senses, lexicon)
+    notes = read_notes(here / "lexicon_notes_es.json", gospels)
     total = sum(tally.values())
     for rule, count in tally.most_common():
         print(f"{rule}: {count} words ({count / total:.1%})")
@@ -419,10 +544,16 @@ def main():
     # The same senses in the same order in every language.
     for language, (entries, _) in dictionaries.items():
         by_id = {meaning["LEXID"]: meaning for meanings in entries.values() for meaning in meanings}
+        lost = [sense for sense in TEXTS[language] if sense not in by_id]
+        if lost:
+            raise SystemExit(f"{language}: senses to reword not found: {lost}")
         texts = {
             lemma: [[*texts, 1] for texts in OWN_ENTRIES[lemma][language]]
             if lemma in OWN_ENTRIES
-            else [text_of(by_id[meaning["LEXID"]], language) for meaning, _ in lexicon[lemma]]
+            else [
+                text_of(by_id[meaning["LEXID"]], language) if meaning else [*ADDED_SENSES[lemma][language], 1]
+                for meaning, _ in lexicon[lemma]
+            ]
             for lemma in lemmas
         }
         empty = [lemma for lemma, listed in texts.items() if not all(any(text[:2]) for text in listed)]
@@ -437,7 +568,10 @@ def main():
             path.parent.mkdir(exist_ok=True)
             lines = ",\n".join(f"{dump(lemma)}:{dump(listed)}" for lemma, listed in texts.items())
             path.write_text(f"{{\n{lines}\n}}\n", encoding="utf-8")
+    print(f"{len(notes['notes'])} notes")
     if not args.check:
+        lines = ",\n".join(f"{dump(key)}:{dump(value)}" for key, value in notes.items())
+        (args.out / "lexicon" / "notes.es.json").write_text(f"{{\n{lines}\n}}\n", encoding="utf-8")
         for gospel, verses in senses.items():
             lines = ",\n".join(dump(verse) for verse in verses)
             (args.out / gospel / "senses.json").write_text(f"[\n{lines}\n]\n", encoding="utf-8")
