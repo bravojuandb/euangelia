@@ -342,8 +342,8 @@ test("known words have the right sense", () => {
     return [gospels[gospel].senses[i][w]].flat().map((n) => lexicon.en[headword][n - 1][0]);
   };
   // "The Word", and "this saying went out among the brethren".
-  assert.deepEqual(sense("john", 1, 1, 4), ["Word, Message"]);
-  assert.notDeepEqual(sense("john", 21, 23, 3), ["Word, Message"]);
+  assert.deepEqual(sense("john", 1, 1, 4), ["Word"]);
+  assert.notDeepEqual(sense("john", 21, 23, 3), ["Word"]);
   // "Born again", or "from above": the dictionary gives both.
   assert.ok(sense("john", 3, 3, 13).length > 1);
   // Moved in build_lexicon.py: the brothers of Jesus, but not Peter's; and

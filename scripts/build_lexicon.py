@@ -28,7 +28,7 @@ word takes the sense given for its place. If there is none, it takes the one
 the dictionary gives to the same headword elsewhere in the verse, when no
 other word has taken it and there is only one. MOVED has the last word.
 
-The Spanish texts reworded here are in scripts/lexicon_es.json, as {headword:
+The texts reworded here are in scripts/lexicon_<language>.json, as {headword:
 {sense: [glosses, definition]}}, where null keeps the dictionary's; the notes
 are in scripts/lexicon_notes_es.json. --check writes nothing.
 """
@@ -348,12 +348,15 @@ def read_dictionary(path):
     return entries, alternates
 
 
-def text_of(meaning, language):
-    """The glosses, as one string, and the definition of a sense; and a 2, if reworded here."""
+def text_of(meaning, language, given=None):
+    """The glosses, as one string, and the definition of a sense; and a 2, if reworded here.
+
+    `given` stands in for TEXTS: (None, None) gives the dictionary's own words.
+    """
     senses = meaning["LEXSenses"]
     glosses = senses[0]["Glosses"] or [] if senses else []
     definition = senses[0]["DefinitionShort"] if senses else ""
-    given = TEXTS[language].get(meaning["LEXID"], (None, None))
+    given = given or TEXTS[language].get(meaning["LEXID"], (None, None))
     glosses = [clean(gloss, language) for gloss in given[0] or glosses]
     definition = clean(given[1] or definition, language)
     for pattern, replacement in WORDING[language]:
@@ -388,7 +391,7 @@ def senses_of(lemma, entries, alternates):
     texts, articles = {}, {}
     for meaning in entries.get(headword, []):
         # A few senses repeat another's words: they are one for the reader.
-        text = tuple(text_of(meaning, "en")[:2])
+        text = tuple(text_of(meaning, "en", (None, None)))
         if text not in texts:
             texts[text] = len(senses)
             articles.setdefault(meaning["LEXEntryCode"], len(senses))
@@ -514,11 +517,12 @@ def main():
             for lemma, place in verse:
                 uses[lemma].add(place)
 
-    # The Spanish texts reworded here join those above.
-    reworded = json.loads((here / "lexicon_es.json").read_text(encoding="utf-8"))
-    for texts in reworded.values():
-        for sense, (glosses, definition) in texts.items():
-            TEXTS["es"][sense] = (glosses and [glosses], definition)
+    # The texts reworded here join those above.
+    for language in LANGUAGES:
+        reworded = json.loads((here / f"lexicon_{language}.json").read_text(encoding="utf-8"))
+        for texts in reworded.values():
+            for sense, (glosses, definition) in texts.items():
+                TEXTS[language][sense] = (glosses and [glosses], definition)
 
     dictionaries = {
         language: read_dictionary(args.sources / "lexicon" / f"ubs-{language}.json") for language in LANGUAGES
