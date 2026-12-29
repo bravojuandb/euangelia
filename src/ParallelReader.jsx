@@ -1,5 +1,7 @@
 import { Fragment, useMemo } from "react";
+import { GreekVerse } from "./GreekVerse.jsx";
 import { bindPunctuation } from "./text.js";
+import { wordAt } from "./wordAt.js";
 
 // Consecutive rows of the same chapter, each group under its divider.
 function groupByChapter(rows) {
@@ -62,7 +64,11 @@ const NOTE_MARK = (
 // without one; `notes.open` is the index of the row whose commentary is
 // shown, under it, by `notes.render(row)`; `notes.onToggle(row)` opens or
 // closes it.
-function ParallelReader({ rows, columns, target, onToggleVerse, missing, heading, title, notes }) {
+// `words` (optional): the cards of the Greek words. `words.cursor` and
+// `words.open`: { index, word }, the word the Tab key goes to and the one
+// whose card is open, or null; `words.onOpen(row, word)` opens or closes a
+// card; `words.onKey(event, row, word)` answers the keyboard on a word.
+function ParallelReader({ rows, columns, target, onToggleVerse, missing, heading, title, notes, words }) {
   const groups = useMemo(() => groupByChapter(rows), [rows]);
   const gaps = useMemo(() => rowsAfterGaps(rows), [rows]);
 
@@ -114,7 +120,21 @@ function ParallelReader({ rows, columns, target, onToggleVerse, missing, heading
                   id={`verse-${row.chapter}-${row.verse}`}
                   className={`parallel-verse-row${isTarget ? " is-target" : ""}${noteOpen ? " has-note-open" : ""}`}
                   data-verse={row.verse}
-                  onClick={() => onToggleVerse(row)}
+                  onClick={(event) => {
+                    // A click on a Greek word is for its card, not for the verse.
+                    const word = words && wordAt(event);
+                    if (word) {
+                      words.onOpen(row, Number(word.dataset.word));
+                    } else {
+                      onToggleVerse(row);
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    const word = words && event.target.closest(".word");
+                    if (word) {
+                      words.onKey(event, row, Number(word.dataset.word));
+                    }
+                  }}
                 >
                   {columns.map((column, c) => {
                     const text = column.texts[row.index];
@@ -140,7 +160,15 @@ function ParallelReader({ rows, columns, target, onToggleVerse, missing, heading
                             {NOTE_MARK}
                           </button>
                         )}
-                        {text ? (
+                        {text && words && column.id === "greek" ? (
+                          <GreekVerse
+                            text={text}
+                            className={`verse ${column.textClass}`}
+                            lang={column.textLang}
+                            cursor={words.cursor?.index === row.index ? words.cursor.word : null}
+                            open={words.open?.index === row.index ? words.open.word : null}
+                          />
+                        ) : text ? (
                           <p className={`verse ${column.textClass}`} lang={column.textLang}>
                             {bindPunctuation(text)}
                           </p>

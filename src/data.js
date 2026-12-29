@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { WORD_NOTE_LANGUAGES, lexiconLanguage } from "./config.js";
 
 // public/data/<gospel>/verses.json lists [chapter, verse] in reading order;
 // <gospel>/<text>.json holds one string per verse in the same order.
@@ -132,4 +133,44 @@ export function useCatena(gospel, wanted, lang) {
   }, [gospel, name, key, wanted, loaded]);
 
   return wanted && gospel ? (loaded[key] ?? null) : null;
+}
+
+// What the card of a Greek word needs, loaded when the first one is opened:
+// the headword, parsing and sense of each word of the Gospel, the dictionary
+// in the reader's language or in English, and the Catholic notes where there
+// are any (docs/data.md). `opened` names the word opened, or is null: opening
+// another retries a download that failed.
+export function useWordData(gospel, lang, opened) {
+  const [loaded, setLoaded] = useState({});
+  const [failed, setFailed] = useState(null);
+  const key = `${gospel} ${lang}`;
+  const data = loaded[key] ?? null;
+  const wanted = gospel && opened && !data ? opened : null;
+
+  useEffect(() => {
+    if (!wanted) {
+      return undefined;
+    }
+    let cancelled = false;
+    const lexiconLang = lexiconLanguage(lang);
+    Promise.all([
+      request(gospel, "words"),
+      request(gospel, "senses"),
+      request("lexicon", lexiconLang),
+      WORD_NOTE_LANGUAGES.includes(lang) ? request("lexicon", `notes.${lang}`) : null,
+    ]).then(
+      ([words, senses, lexicon, notes]) => {
+        if (!cancelled) {
+          setLoaded((previous) => ({ ...previous, [key]: { words, senses, lexicon, lexiconLang, notes } }));
+          setFailed(null);
+        }
+      },
+      () => !cancelled && setFailed(wanted),
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [gospel, lang, key, wanted]);
+
+  return { data, error: wanted !== null && failed === wanted };
 }

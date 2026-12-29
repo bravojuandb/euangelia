@@ -18,7 +18,7 @@ import {
 } from "./config.js";
 import { CommentaryPanel } from "./Commentary.jsx";
 import { DailyHeading, DailyNav } from "./DailyGospel.jsx";
-import { useCatena, useGospelData, useLectionary } from "./data.js";
+import { useCatena, useGospelData, useLectionary, useWordData } from "./data.js";
 import { GospelNav } from "./GospelNav.jsx";
 import ParallelReader from "./ParallelReader.jsx";
 import { ReaderHeader, ReadingToggles } from "./ReaderControls.jsx";
@@ -28,6 +28,7 @@ import { useReadingPosition } from "./useReadingPosition.js";
 import { useToday } from "./useToday.js";
 import { useWidth } from "./useWidth.js";
 import { WelcomeDialog } from "./WelcomeDialog.jsx";
+import { WordCard } from "./WordCard.jsx";
 import { UI } from "./i18n.js";
 import { fitsSideBySide } from "./layout.js";
 import { lectionaryEntry, liturgicalDay } from "./liturgy.js";
@@ -97,6 +98,11 @@ function initialState() {
   };
 }
 
+// A word of the Greek text on the page (GreekVerse.jsx).
+function wordElement(row, word) {
+  return document.querySelector(`#verse-${row.chapter}-${row.verse} [data-word="${word}"]`);
+}
+
 // A link to another site, opened in a new tab so the reader keeps their place.
 function ExternalLink({ href, children }) {
   return (
@@ -122,6 +128,11 @@ function App() {
   const [showCatena, setShowCatena] = useState(initial.catena);
   // The verse whose commentary is open: { gospel, index } of its row.
   const [openNote, setOpenNote] = useState(null);
+  // The Greek word whose card is open: { gospel, index, word }, its verse's
+  // row and its number in the verse.
+  const [openWord, setOpenWord] = useState(null);
+  // Where the keyboard left the Greek text: { place, index, word }.
+  const [wordCursor, setWordCursor] = useState(null);
   // The day whose Gospel is read; null is today.
   const [dailyDate, setDailyDate] = useState(initial.date);
   // Which of the day's Gospels is shown; null is the one the Lectionary puts first.
@@ -273,6 +284,7 @@ function App() {
       dropLanguageFromAddress(place);
     }
     position.followAddress(place);
+    setOpenWord(null);
     if (place.daily) {
       setView("daily");
       setDailyDate(place.date);
@@ -426,6 +438,93 @@ function App() {
     ),
   };
 
+  // The cards of the Greek words. The Tab key enters the Greek at the verse
+  // marked, or else the first; the arrows go from word to word and from verse
+  // to verse. Marking another verse, or opening another text, starts anew.
+  const greekTexts = shownIds.has("greek") ? columnDefs.greek.texts : null;
+  const greekRows = greekTexts ? shownRows.filter((row) => greekTexts[row.index]) : NO_VERSES;
+  const shownWord =
+    openWord?.gospel === shownGospel ? greekRows.find((row) => row.index === openWord.index) : undefined;
+  const wordData = useWordData(
+    shownGospel,
+    currentVernacular.lang,
+    shownWord ? `${openWord.index} ${openWord.word}` : null,
+  );
+  const cursorPlace = [view, shownGospel, isDaily && shownDate, optionIndex, target?.chapter, target?.verse].join();
+  function firstWord() {
+    const marked = target
+      ? greekRows.find(
+          (row) =>
+            row.chapter > target.chapter || (row.chapter === target.chapter && row.verse >= target.verse),
+        )
+      : undefined;
+    const row = marked ?? greekRows[0];
+    return row ? { index: row.index, word: 0 } : null;
+  }
+
+  function toggleWord(row, word) {
+    // A click that ends a text selection is not a request to open a card.
+    if (window.getSelection()?.toString()) {
+      return;
+    }
+    setWordCursor({ place: cursorPlace, index: row.index, word });
+    setOpenWord((open) =>
+      open?.gospel === shownGospel && open.index === row.index && open.word === word
+        ? null
+        : { gospel: shownGospel, index: row.index, word },
+    );
+  }
+
+  function moveWord(event, row, word) {
+    if (event.altKey || event.ctrlKey || event.metaKey) {
+      return;
+    }
+    const last = (verse) => greekTexts[verse.index].split(" ").length - 1;
+    const i = greekRows.indexOf(row);
+    const before = greekRows[i - 1];
+    const after = greekRows[i + 1];
+    let next = null;
+    switch (event.key) {
+      case "Enter":
+      case " ":
+        event.preventDefault();
+        toggleWord(row, word);
+        return;
+      case "ArrowRight":
+        next = word < last(row) ? [row, word + 1] : after && [after, 0];
+        break;
+      case "ArrowLeft":
+        next = word > 0 ? [row, word - 1] : before && [before, last(before)];
+        break;
+      case "ArrowDown":
+        next = after && [after, Math.min(word, last(after))];
+        break;
+      case "ArrowUp":
+        next = before && [before, Math.min(word, last(before))];
+        break;
+      case "Home":
+        next = [row, 0];
+        break;
+      case "End":
+        next = [row, last(row)];
+        break;
+      default:
+        return;
+    }
+    event.preventDefault();
+    if (next) {
+      flushSync(() => setWordCursor({ place: cursorPlace, index: next[0].index, word: next[1] }));
+      wordElement(next[0], next[1])?.focus();
+    }
+  }
+
+  const wordCards = greekTexts && {
+    cursor: wordCursor?.place === cursorPlace ? wordCursor : firstWord(),
+    open: shownWord ? openWord : null,
+    onOpen: toggleWord,
+    onKey: moveWord,
+  };
+
   const loadError = data.error || (isDaily && lectionary.error);
   const isLoading =
     !loadError &&
@@ -480,8 +579,9 @@ function App() {
   }
 
   function toggleVerse(verse) {
-    // A click that ends a text selection is not a request to highlight.
-    if (window.getSelection()?.toString()) {
+    // A click that ends a text selection is not a request to highlight; nor
+    // one that closes the card of a word (WordCard.jsx).
+    if (window.getSelection()?.toString() || shownWord) {
       return;
     }
     const isTarget = target?.chapter === verse.chapter && target?.verse === verse.verse;
@@ -592,6 +692,7 @@ function App() {
               missing={ui.missing}
               heading={pericopeHeading}
               notes={notes}
+              words={wordCards}
             />
           </>
         ) : (
@@ -603,9 +704,34 @@ function App() {
             missing={ui.missing}
             title={gospelHeading}
             notes={notes}
+            words={wordCards}
           />
         )}
       </main>
+
+      {shownWord && (
+        <WordCard
+          key={`${shownGospel} ${openWord.index} ${openWord.word}`}
+          row={{ ...shownWord, gospel: shownGospel }}
+          word={openWord.word}
+          text={greekTexts[openWord.index].split(" ")[openWord.word]}
+          reference={passageReference(
+            [shownWord.chapter, shownWord.verse],
+            [shownWord.chapter, shownWord.verse],
+          )}
+          lang={currentVernacular.lang}
+          data={wordData.data}
+          error={wordData.error}
+          words={ui.word}
+          coveredTop={position.coveredTop}
+          onClose={(back) => {
+            setOpenWord(null);
+            if (back) {
+              wordElement(shownWord, openWord.word)?.focus({ preventScroll: true });
+            }
+          }}
+        />
+      )}
 
       <ScrollArrows words={ui.scroll} />
 
@@ -724,6 +850,30 @@ function App() {
                 {ui.credits.semicolon}
                 {/* The only place that says how the Spanish version was made. */}
                 {ui.credits.catenaSpanish}
+              </dd>
+            </div>
+            <div>
+              <dt>{ui.credits.dictionary}</dt>
+              <dd>
+                <ExternalLink href="https://github.com/ubsicap/ubs-open-license/tree/HEAD/dictionaries/greek">
+                  UBS Dictionary of the Greek New Testament
+                </ExternalLink>
+                , © 2023 United Bible Societies,{" "}
+                <ExternalLink href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</ExternalLink>
+                {ui.credits.semicolon}
+                {ui.credits.dictionaryNote}
+              </dd>
+            </div>
+            <div>
+              <dt>{ui.credits.parsing}</dt>
+              <dd>
+                <ExternalLink href="https://github.com/Clear-Bible/macula-greek">
+                  MACULA Greek Linguistic Datasets
+                </ExternalLink>
+                , © 2022–2024 Biblica, Inc.,{" "}
+                <ExternalLink href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</ExternalLink>
+                {ui.credits.semicolon}
+                {ui.credits.parsingNote}
               </dd>
             </div>
             <div>

@@ -297,5 +297,14 @@ export function useReadingPosition({ navRef, initial, gospel, isDaily, allTextsS
     marker.focus({ preventScroll: true });
   }
 
-  return { dailyHeadingRef, followAddress, goTo, startGospel, startDay, cancelJump, focusNoteMarker };
+  return {
+    dailyHeadingRef,
+    followAddress,
+    goTo,
+    startGospel,
+    startDay,
+    cancelJump,
+    focusNoteMarker,
+    coveredTop: () => coveredTop(navRef.current),
+  };
 }
