@@ -4,6 +4,29 @@ CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 Source: https://github.com/Faithlife/SBLGNT
 Euangelia removes the variation-unit signs and aligns the text by verse.
 
+MACULA Greek Linguistic Datasets
+Copyright 2022-2024 by Biblica, Inc.
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+Available at https://github.com/Clear-Bible/macula-greek/
+Euangelia takes the headword and the parsing of each word of the Gospels
+(data/<gospel>/words.json), corrects some of them and leaves out the rest.
+
+UBS Dictionary of the Greek New Testament
+Copyright 2023 United Bible Societies. Adapted from the Semantic Dictionary of
+Biblical Greek, copyright 2018-2023 United Bible Societies, which is adapted
+from the Greek-English Lexicon of the New Testament: Based on Semantic
+Domains, eds. J. P. Louw and Eugene Albert Nida, copyright 1988, 1989 United
+Bible Societies.
+CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+Source: https://github.com/ubsicap/ubs-open-license/tree/HEAD/dictionaries/greek
+Euangelia keeps the headwords of the Gospels in English, Spanish and French,
+leaves out the notes and the domains, rewords some senses, adds a few and
+corrects misprints. The adapted files, data/lexicon/en.json, es.json and
+fr.json and data/<gospel>/senses.json, are under the same license, CC BY-SA
+4.0. The Catholic notes, in data/lexicon/notes.es.json, are not part of the
+dictionary: they were written for Euangelia.
+Every change: https://github.com/bravojuandb/euangelia/blob/main/docs/data.md
+
 Bibbia Martini Open Data, Parola Viva
 Historical translation by Antonio Martini, in the public domain.
 Structured data curated by Giovanni Novelli under CC BY 4.0.
