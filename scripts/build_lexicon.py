@@ -146,6 +146,10 @@ MOVED = [
     # The brothers and sisters of Jesus, and Mary's sister.
     ("ἀδελφός", "matthew 12:46,47; 13:55; mark 3:31,32; 6:3; luke 8:19,20; john 2:12; 7:3,5,10", [ADDED]),
     ("ἀδελφή", "matthew 13:56; mark 6:3; john 19:25", [ADDED]),
+    # The mother of Jesus is not that of James and Joses: this is "the other
+    # Mary", who is not Mary Magdalene either, named beside her.
+    ("Μαρία", "mark 6:3", [1]),
+    ("Μαρία", "matthew 27:61; 28:1", [4]),
     # "To loose", twice in the verse, and the first time taken for a knot.
     ("λύω", "matthew 16:19", [6]),
     # "From the Evil One", or "from evil"; then the one Mark calls Satan (4:15)
@@ -225,7 +229,6 @@ SLIPS = {
         ("([forma abreviada de (3)] literalmente, 'cuarenta días')", "(literalmente: 'cuarenta días')"),
         ("'malo') κακός, κακῶς)", "'malo')"),
         ("en lengua griego", "en lengua griega"),
-        ("Μaría", "María"),
         ("Samαμάρεια", "Σαμάρεια"),
         (" πορεύεσ θε οπν ἐπὶ τὰς διεξόδους τῶν ὁδῶν ir a donde las principales calles finalizan al salir de "
          "la ciudad |sMAT.22 9|s*", ""),

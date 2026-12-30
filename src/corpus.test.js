@@ -336,10 +336,11 @@ test("each Greek word points to senses of its headword", () => {
 });
 
 test("known words have the right sense", () => {
-  const sense = (gospel, chapter, verse, w) => {
+  // The glosses of a word, or its definitions.
+  const sense = (gospel, chapter, verse, w, text = 0) => {
     const i = gospels[gospel].verses.findIndex(([c, v]) => c === chapter && v === verse);
     const headword = wordsOf(gospel, chapter, verse)[w][1];
-    return [gospels[gospel].senses[i][w]].flat().map((n) => lexicon.en[headword][n - 1][0]);
+    return [gospels[gospel].senses[i][w]].flat().map((n) => lexicon.en[headword][n - 1][text]);
   };
   // "The Word", and "this saying went out among the brethren".
   assert.deepEqual(sense("john", 1, 1, 4), ["Word"]);
@@ -351,6 +352,10 @@ test("known words have the right sense", () => {
   assert.deepEqual(sense("matthew", 13, 55, 15), ["brother, relative"]);
   assert.deepEqual(sense("matthew", 4, 18, 9), ["brother"]);
   assert.equal(sense("matthew", 6, 13, 11).length, 2);
+  // Moved too: "the son of Mary", and "the other Mary".
+  assert.deepEqual(sense("mark", 6, 3, 8, 1), ["the mother of Jesus Christ"]);
+  assert.deepEqual(sense("matthew", 27, 61, 9, 1), ["the mother of James and Joseph"]);
+  assert.deepEqual(sense("matthew", 28, 1, 15, 1), ["the mother of James and Joseph"]);
 });
 
 test("each Catholic note belongs to a word of its verse, and its links exist", () => {

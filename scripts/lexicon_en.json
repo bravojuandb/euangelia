@@ -1,4 +1,7 @@
 {
+"Ἀβραάμ": {
+  "000011001002000": ["Abraham’s bosom", "the place where the just who had died awaited the Redeemer, in the company of Abraham"]
+},
 "ἀγαθοποιέω": {
   "000015001001000": ["to do good, to perform good deeds", null]
 },
@@ -146,6 +149,9 @@
 "ἀνομία": {
   "000459001001000": ["iniquity, lawlessness", "the conduct of one who pays no heed to the law"]
 },
+"ἄνωθεν": {
+  "000508001004000": ["again, from above", "(to be born) a second time, to the new life that God gives (John 3:3-8)"]
+},
 "ἀπάντησις": {
   "000529001001000": ["meeting", "the act of going out to meet someone, in a friendly or hostile way"]
 },
@@ -251,7 +257,8 @@
 },
 "βαπτίζω": {
   "000906001001000": ["to wash, to purify", null],
-  "000906001002000": ["to baptize", "(literally: “to immerse”) to immerse in water, or to wash with it, in a religious rite of conversion, purification and initiation"]
+  "000906001002000": ["to baptize", "(literally: “to immerse”) to immerse in water, or to wash with it, in a religious rite of conversion, purification and initiation"],
+  "000906001003000": [null, "to give the Holy Spirit, as John the Baptist announces (Matt 3:11; Mark 1:8; Luke 3:16)"]
 },
 "βάπτισμα": {
   "000907001001000": ["baptism", "(literally: “immersion”) a religious rite with water, of conversion, purification and initiation"]
@@ -309,6 +316,7 @@
   "001090001001000": ["birth", "the beginning of someone’s existence at birth"]
 },
 "γεννάω": {
+  "001092001003000": [null, "to receive life; in John 3:5-8, the new life that comes from water and the Spirit"],
   "001092001005000": ["to be born again, to experience new birth", null]
 },
 "γεύομαι": {
@@ -616,6 +624,9 @@
 "ζήτησις": {
   "002227001002000": ["discussion, dispute", "confrontation of very different opinions, without necessarily seeking a solution"]
 },
+"ζωή": {
+  "002235001001000": [null, "the life of one who is alive; in the Gospels, nearly always eternal life, which God gives through his Son (John 3:16; 17:3)"]
+},
 "ἡγεμονία": {
   "002243001001000": ["reign, government, rule", "the exercise of power by one who leads a people"]
 },
@@ -644,6 +655,10 @@
 "θυμιάω": {
   "002377001001000": ["to offer incense, to burn incense", null]
 },
+"Ἰάκωβος": {
+  "002392001002000": [null, "one of the “brothers” of Jesus, that is, of his kinsmen (see ἀδελφός)"],
+  "002392001004000": [null, "the son of another Mary; Mark calls him “the younger” (Mark 15:40)"]
+},
 "ἰάομαι": {
   "002397001001000": ["to heal, to cure, to make well", null]
 },
@@ -652,6 +667,16 @@
 },
 "ἱερατεία": {
   "002409001001000": ["priesthood", null]
+},
+"Ἰούδας": {
+  "002456001003000": [null, "one of the “brothers” of Jesus, that is, of his kinsmen (see ἀδελφός)"]
+},
+"Ἰωσῆς": {
+  "002505001001000": [null, "one of the “brothers” of Jesus, that is, of his kinsmen (see ἀδελφός)"]
+},
+"Ἰωσήφ": {
+  "002506001004000": [null, "one of the “brothers” of Jesus, that is, of his kinsmen (see ἀδελφός)"],
+  "002506001007000": [null, "a son of another Mary, the mother of James (Matt 27:56)"]
 },
 "καθαιρέω": {
   "002513001003000": ["to destroy, to tear down", null]
@@ -725,6 +750,9 @@
 },
 "κόλασις": {
   "002866001001000": [null, "punishment that causes severe suffering"]
+},
+"κόλπος": {
+  "002873001004000": ["Abraham’s bosom", "the place where the just who had died awaited the Redeemer, in the company of Abraham"]
 },
 "κομψότερον": {
   "002880001001000": ["better (in health)", "in better health than before"]
@@ -935,6 +963,12 @@
 },
 "ὀνειδίζω": {
   "003586001001000": ["to insult", null]
+},
+"ὀπτασία": {
+  "003608001001000": [null, "what a person sees because God shows it, such as an angel (Luke 1:22; 24:23)"]
+},
+"ὅραμα": {
+  "003612001002000": [null, "what a person sees because God shows it; in Matt 17:9, the Transfiguration"]
 },
 "ὁράω": {
   "003615001001000": ["to see", null]
@@ -1161,11 +1195,15 @@
 "σείω": {
   "004479001003000": ["to tremble, to quiver, to shake", null]
 },
+"Σίμων": {
+  "004513001003000": [null, "one of the “brothers” of Jesus, that is, of his kinsmen (see ἀδελφός)"]
+},
 "σμυρνίζω": {
   "004573001001000": ["to mix with myrrh", "(ἐσμυρνισμένος οἶνος: ‘wine mixed with myrrh’) to mix wine with myrrh, so that it would dull the pain"]
 },
 "σοφία": {
-  "004580001001000": ["wisdom", null]
+  "004580001001000": ["wisdom", null],
+  "004580001004000": [null, "the wisdom of God, which speaks and acts as a person (Luke 7:35; 11:49; compare Prov 8)"]
 },
 "σπεύδω": {
   "004594001003000": ["to be eager", null]
@@ -1220,6 +1258,9 @@
 },
 "συνείδησις": {
   "004798001001000": ["conscience, awareness", "the fact of knowing something or of being aware of it"]
+},
+"συνέρχομαι": {
+  "004808001003000": ["to come together, to live together as husband and wife", "(a figurative extension of meaning of συνέρχομαι ‘to come together’) to begin to live together as husband and wife (Matt 1:18)"]
 },
 "σύνεσις": {
   "004810001002000": ["understanding, intelligence", "the ability to understand things and evaluate them"]
