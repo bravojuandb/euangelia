@@ -2,6 +2,22 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
+## 1.11.0 — 2026-12-30
+
+### The Greek words
+
+- The other senses on the card of a word are now only those the word has in the Gospels, each with a link to a verse: for _γυνή_, "wife · Mt 1:20". The link opens the reader there. The 1,427 senses found only in the Acts, the Epistles and the Apocalypse no longer show.
+- The data that load when the first word is opened are now some 280 to 330 kB, compressed.
+
+### The dictionary
+
+- The Spanish translation of every sense found in the Gospels was read again, and 1,440 senses have a new one. It changes on the cards of 6,211 of the 64,686 words of the text. In English 277 senses have a new translation, and in French 414.
+- Three faults were mended above all. Some translations were wrong, as the source made its Spanish from its English. Some told what the verse means and left out its word: for _ἄρτος_, in "our daily bread", only "food". And in some idioms a noun had the translation of a verb: _γυνή_ was "to marry", and is now "wife (to take a wife = to marry)".
+- 45 words are now under the sense that fits their verse: "this my son was dead" (Luke 15:24) had "useless". _Ἀναστρέφω_ has a new sense, "to overturn", for the tables of the money changers (John 2:15).
+- Eighteen definitions follow the reading of the Church, on eternal life, Baptism and the breaking of bread among others, and the proper names in Spanish have their Catholic forms.
+- Many misprints are corrected, among them 315 misspelled forms in French and 132 in Spanish.
+- In all, 2,320 senses are now reworded for this site in Spanish, 802 in English and 1,246 in French. No native speaker has checked the English and the French. `docs/data.md` lists every change.
+
 ## 1.10.0 — 2026-12-29
 
 ### The Greek words
