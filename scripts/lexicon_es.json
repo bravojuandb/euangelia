@@ -9,7 +9,7 @@
   "000011001002000": ["el seno de Abraham", "el lugar donde los justos que habían muerto esperaban al Redentor, junto a Abraham"]
 },
 "ἄβυσσος": {
-  "000012001001000": [null, "(extensión figurativa del significado de ἄβυσσος 'foso, hoyo', que no aparece en el NT) ubicación de los muertos y el lugar donde el Diablo será confinado (Ap 20:3), la morada de la bestia y el anticristo (Ap 11:7), y de Abadón, como el ángel del inframundo (Ap 9:11)"]
+  "000012001001000": [null, "(extensión figurativa del significado de ἄβυσσος 'foso, hoyo', que no aparece en el NT) ubicación de los muertos y el lugar donde el Diablo será confinado (Ap 20,3), la morada de la bestia y el anticristo (Ap 11,7), y de Abadón, como el ángel del inframundo (Ap 9,11)"]
 },
 "ἀγαθοποιέω": {
   "000015001001000": ["hacer el bien, realizar buenas obras", null]
@@ -125,6 +125,7 @@
 },
 "αἰσχύνη": {
   "000152001001000": ["vergüenza", null],
+  "000152001002000": [null, "aquello que es o debería ser la fuente de la vergüenza o la deshonra"],
   "000152001003000": ["vergüenza, hecho vergonzoso, indecencia", "conducta contraria a las normas de la sociedad y de la moral, que trae deshonra"]
 },
 "αἰτέω": {
@@ -1053,7 +1054,7 @@
   "001176001005000": ["por una parte… por otra", null]
 },
 "δέησις": {
-  "001177001001000": ["oración, súplica, petición", "(derivado de δέομαι suplicar, mendigar, δέομαι) lo que se solicita con urgencia en base a una presunta necesidad"]
+  "001177001001000": ["oración, súplica, petición", "(derivado de δέομαι suplicar, mendigar) lo que se solicita con urgencia en base a una presunta necesidad"]
 },
 "δεῖ": {
   "001178001001000": ["ser necesario, tener que", "ser necesario que algo ocurra, a menudo porque es inevitable"],
@@ -2243,7 +2244,7 @@
   "002392001003000": ["Santiago", null],
   "002392001004000": ["Santiago", "hijo de otra María; Marcos lo llama «el Menor» (Mc 15,40)"],
   "002392001005000": ["Santiago", null],
-  "002392001006000": ["Santiago", "recaudador de impuestos llamado 'Santiago' en lugar de Leví (Mc 2:14, aparato)"]
+  "002392001006000": ["Santiago", "recaudador de impuestos llamado 'Santiago' en lugar de Leví (Mc 2,14, aparato)"]
 },
 "ἰάομαι": {
   "002397001001000": ["sanar, curar", null]
@@ -2765,7 +2766,8 @@
 "κύριος": {
   "002979001001000": ["Señor", null],
   "002979001002000": ["amo, dueño, señor", null],
-  "002979001003000": ["soberano, señor", null]
+  "002979001003000": ["soberano, señor", null],
+  "002979001005000": ["(su) honor o deshonra dependen de la persona a quien se sirve", "(expresión idiomática, literalmente: 'para su propio señor está en pie o cae', probablemente un adagio familiar) cuando el mantenimiento de un estatus o relación con un maestro dependen del juicio o la evaluación del maestro"]
 },
 "κωλύω": {
   "002984001001000": ["impedir, estorbar", null]
@@ -2926,7 +2928,7 @@
   "003173001002000": ["dolencia, enfermedad, azote", "enfermedad, a menudo vista como castigo divino (el sentido propio es 'azote')"]
 },
 "μάχαιρα": {
-  "003184001002000": ["espada, guerra, conflicto", null],
+  "003184001002000": ["espada, guerra, conflicto", "(extensión figurativa del significado de μάχαιρα 'espada')"],
   "003184001003000": ["espada, muerte violenta", "(extensión figurativa del significado de μάχαιρα 'espada') muerte por violencia o ejecución"],
   "003184001004000": ["espada, discordia, violencia", null]
 },
@@ -2965,7 +2967,7 @@
   "003210001004000": ["haber de venir, ser futuro", "(en participio: 'venidero, futuro') pertenecer al tiempo que empieza después de ahora"]
 },
 "Μελχί": {
-  "003212001003000": [null, "el padre de Aminadab en la genealogía de Jesús (Lc 3:33, aparato)"]
+  "003212001003000": [null, "el padre de Aminadab en la genealogía de Jesús (Lc 3,33, aparato)"]
 },
 "μέν": {
   "003217001001000": ["y, así que", null],
@@ -3297,7 +3299,7 @@
   "003601001002000": ["detrás de, en pos de, después de", null]
 },
 "ὅπου": {
-  "003606001001000": ["donde, dondequiera que", "referencia a una posición en el espacio (a menudo se usa con ἐάν o ἄν 'alguna vez', ἄν, ἐάν, para marcar una posición indefinida y no restringida en el espacio)"]
+  "003606001001000": ["donde, dondequiera que", "referencia a una posición en el espacio (a menudo se usa con ἐάν o ἄν 'alguna vez', para marcar una posición indefinida y no restringida en el espacio)"]
 },
 "ὀπτασία": {
   "003608001001000": [null, "lo que una persona ve porque Dios se lo muestra, como un ángel (Lc 1,22; 24,23)"]
@@ -3385,14 +3387,14 @@
   "003661001005000": ["¿acaso no…?", "abre una pregunta que espera, con mucha fuerza, un «sí»"]
 },
 "οὗ": {
-  "003662001001000": ["donde, dondequiera que", "referencia a una posición en el espacio (a menudo se usa con ἐάν o ἄν 'alguna vez', ἄν, ἐάν, marcando una posición indefinida y no restringida en el espacio)"]
+  "003662001001000": ["donde, dondequiera que", "referencia a una posición en el espacio (a menudo se usa con ἐάν o ἄν 'alguna vez', marcando una posición indefinida y no restringida en el espacio)"]
 },
 "οὐαί": {
   "003664001001000": ["¡ay!, ¡ay de…!", "grito de dolor o de amenaza ante una desgracia"]
 },
 "οὐδέ": {
-  "003666001001000": [null, "combinación de la partícula negativa οὐ 'no', μή, οὐ, y la conjunción post-positiva δέ 'y', δέ"],
-  "003666001002000": [null, "combinación de la partícula negativa οὐ 'no', μή, οὐ, y la partícula posposicional δέ 'incluso', que no aparece con este sentido de unidad gráfica en el NT"]
+  "003666001001000": [null, "combinación de la partícula negativa οὐ 'no', y la conjunción post-positiva δέ 'y'"],
+  "003666001002000": [null, "combinación de la partícula negativa οὐ 'no', y la partícula posposicional δέ 'incluso', que no aparece con este sentido de unidad gráfica en el NT"]
 },
 "οὐδείς": {
   "003667001001000": ["nadie, ninguno, nada", null]
@@ -3425,7 +3427,7 @@
   "003680001008000": ["oído (ser duro de oído)", null]
 },
 "οὔτε": {
-  "003682001001000": [null, "indica expresiones coordinadas negativizadas (combinación de la partícula negativa οὐ 'no', μή, οὐ, y la conjunción postpositiva τέ y, τέ)"]
+  "003682001001000": [null, "indica expresiones coordinadas negativizadas (combinación de la partícula negativa οὐ 'no', y la conjunción postpositiva τέ 'y')"]
 },
 "οὗτος": {
   "003683001001000": ["este, esta, esto", null]
@@ -3609,6 +3611,7 @@
 },
 "παρίστημι": {
   "003838001004000": ["presentar, poner a disposición de", null],
+  "003838001005000": [null, "entregar a una persona al control de alguien más, ya sea entregando a alguien que es presuntamente culpable para que lo castiguen las autoridades o a un enemigo que probablemente se aprovechará indebidamente de la víctima"],
   "003838001007000": ["estar de pie cerca, estar presente", null],
   "003838001010000": ["llegar, estar a punto", "suceder en un momento determinado o esperado"]
 },
@@ -3755,7 +3758,8 @@
 },
 "πίπτω": {
   "004004001005000": ["caer (a espada), morir", null],
-  "004004001006000": ["caer, dejar de cumplirse", null]
+  "004004001006000": ["caer, dejar de cumplirse", null],
+  "004004001014000": ["(su) honor o deshonra depende de la persona a quien le sirve", "(expresión idiomática, literalmente: 'para su propio señor está en pie o cae', probablemente un adagio familiar) cuando el mantenimiento de un estatus o relación con un maestro dependen del juicio o la evaluación del maestro"]
 },
 "πιστεύω": {
   "004007001001000": ["creer, dar crédito", null],
@@ -4326,7 +4330,8 @@
   "004636001001000": ["corona", null]
 },
 "στήκω": {
-  "004640001001000": ["estar de pie", null]
+  "004640001001000": ["estar de pie", null],
+  "004640001003000": ["(su) honor o deshonra depende de la persona a quien se le sirve", "(expresión idiomática, literalmente: 'para su propio señor está en pie o cae', probablemente un adagio familiar) cuando el mantenimiento de un estatus o relación con un maestro dependen del juicio o la evaluación del maestro"]
 },
 "στηρίζω": {
   "004642001001000": ["confirmar, fortalecer", null],
@@ -4888,7 +4893,7 @@
 },
 "φυλή": {
   "005330001001000": [null, "subgrupo de una nación que considera que está biológicamente más estrechamente relacionado entre ellos que toda la nación"],
-  "005330001002000": [null, "unidad relativamente grande de personas que constituyen un grupo sociopolítico, que comparten una supuesta descendencia biológica (en muchos contextos πατριά y φυλή tienen un significado muy similar al de ἔθνος, ἔθνος, λαός)"]
+  "005330001002000": [null, "unidad relativamente grande de personas que constituyen un grupo sociopolítico, que comparten una supuesta descendencia biológica (en muchos contextos πατριά y φυλή tienen un significado muy similar al de ἔθνος)"]
 },
 "φωνέω": {
   "005342001005000": ["cantar (el gallo)", null]
@@ -4956,7 +4961,8 @@
   "005413001001000": [null, "el marido de Juana, una seguidora de Jesús"]
 },
 "χρηματίζω": {
-  "005421001001000": ["avisar, revelar (Dios)", null]
+  "005421001001000": ["avisar, revelar (Dios)", null],
+  "005421001002000": [null, "dar un nombre o título a"]
 },
 "χρηστός": {
   "005427001004000": ["suave, llevadero", null]

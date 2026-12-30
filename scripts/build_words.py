@@ -109,6 +109,9 @@ PARSING_FIXES = {
     ("MAT 26:69!17", "ἦσθα"): {"voice": "active"},
     ("MRK 8:25!11", "διέβλεψεν"): {"number": "singular"},
     ("MRK 14:67!14", "ἦσθα"): {"voice": "active"},
+    # As elsewhere: Jesus is a proper noun, and "a Levite" is not (John 1:19).
+    ("LUK 10:32!4", "Λευίτης"): {"type": "common"},
+    ("LUK 10:39!14", "Ἰησοῦ"): {"type": "proper"},
     ("LUK 10:42!1", "ὀλίγων"): {"number": "plural"},
     ("JHN 8:4!5", "αὕτη"): {"type": "demonstrative"},
     ("JHN 8:9!9", "ἐξήρχοντο"): {"voice": "middle"},
