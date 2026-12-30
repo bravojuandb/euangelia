@@ -389,10 +389,10 @@
   "001214001002000": ["imprisonment", null]
 },
 "δεῦρο": {
-  "001219001001000": ["come, come here", null]
+  "001219001001000": ["come, come here", "a word to call one person"]
 },
 "δεῦτε": {
-  "001220001001000": ["come, come here", null]
+  "001220001001000": ["come, come here", "a word to call several people"]
 },
 "δέχομαι": {
   "001224001001000": ["to receive, to accept", null]
@@ -1203,7 +1203,7 @@
   "003807001001000": ["observation, close watching", "the act of watching something closely and carefully"]
 },
 "παρατίθημι": {
-  "003808001003000": ["to commend, to entrust", null]
+  "003808001003000": ["to commend, to entrust", "to put something, or someone, in the care of another"]
 },
 "παρεκτός": {
   "003825001001000": ["except for", "a marker of what is left out of what has been said"]
