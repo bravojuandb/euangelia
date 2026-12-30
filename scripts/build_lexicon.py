@@ -279,8 +279,7 @@ SLIPS = {
         ("φίλος et φίλη, φίλος et φίλος", "φίλος et φίλη"),
         ("βρέχω dans βρέχω, βροχή, ὑετός", "βρέχω"),
         ("ἄν \"toujours\", 'ἄν, ἐάν pour", "ἄν \"toujours\", pour"),
-        # The chapters had become links to the words of the same number.
-        ("voir Nombres ἀπέρχομαι, ἄφιξις-41", "voir Nb 15,37–41"),
+        # The chapter had become a link to the word of the same number.
         ("voir Deutéronome ἀξιόω-10", "voir Dt 25,5–10"),
     ],
 }
