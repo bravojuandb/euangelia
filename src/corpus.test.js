@@ -356,6 +356,12 @@ test("known words have the right sense", () => {
   assert.deepEqual(sense("mark", 6, 3, 8, 1), ["the mother of Jesus Christ"]);
   assert.deepEqual(sense("matthew", 27, 61, 9, 1), ["the mother of James and Joseph"]);
   assert.deepEqual(sense("matthew", 28, 1, 15, 1), ["the mother of James and Joseph"]);
+  // And so were "this my son was dead", which had "useless"; "this man went
+  // down justified"; "thy name", which had "reputation"; and Jesus, with none.
+  assert.deepEqual(sense("luke", 15, 24, 5, 1), ["pertaining to being dead"]);
+  assert.deepEqual(sense("luke", 18, 14, 4), ["to justify, to make righteous"]);
+  assert.deepEqual(sense("john", 17, 6, 3), ["name"]);
+  assert.deepEqual(sense("john", 8, 9, 20, 1), ["Jesus Christ of Nazareth"]);
 });
 
 test("each Catholic note belongs to a word of its verse, and its links exist", () => {

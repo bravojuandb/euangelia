@@ -144,12 +144,16 @@ ADDED_SENSES = {
 ADDED = -1
 MOVED = [
     # The brothers and sisters of Jesus, and Mary's sister.
-    ("ἀδελφός", "matthew 12:46,47; 13:55; mark 3:31,32; 6:3; luke 8:19,20; john 2:12; 7:3,5,10", [ADDED]),
+    ("ἀδελφός", "matthew 12:46,47,48; 13:55; mark 3:31,32,33; 6:3; luke 8:19,20; john 2:12; 7:3,5,10", [ADDED]),
     ("ἀδελφή", "matthew 13:56; mark 6:3; john 19:25", [ADDED]),
     # The mother of Jesus is not that of James and Joses: this is "the other
-    # Mary", who is not Mary Magdalene either, named beside her.
+    # Mary", who is not Mary Magdalene either, named beside her. Her James is
+    # the Less (Mark 15:40), not the son of Zebedee.
     ("Μαρία", "mark 6:3", [1]),
     ("Μαρία", "matthew 27:61; 28:1", [4]),
+    ("Ἰάκωβος", "mark 16:1; luke 24:10", [4]),
+    # The dictionary's edition does not name Jesus in these verses.
+    ("Ἰησοῦς", "luke 10:39; john 8:9", [1]),
     # "To loose", twice in the verse, and the first time taken for a knot.
     ("λύω", "matthew 16:19", [6]),
     # "From the Evil One", or "from evil"; then the one Mark calls Satan (4:15)
@@ -159,6 +163,26 @@ MOVED = [
     ("πονηρός", "matthew 20:15", [6]),
     # "The tradition of the elders": those of old.
     ("πρεσβύτερος", "matthew 15:2; mark 7:3,5", [2]),
+    # Words the dictionary takes there for another of their senses, or for
+    # another as well.
+    ("ἀκούω", "matthew 2:9", [1]),  # "having heard the king", not "to listen carefully"
+    ("ἀσπάζομαι", "matthew 5:47", [1]),  # "if you salute your brethren only", not "to welcome"
+    ("οὐρανός", "matthew 16:17", [2]),  # "my Father who is in heaven", not "God"; as in 6:9
+    ("ξένος", "matthew 27:7", [2]),  # "a burying place for strangers", not "unheard of"
+    ("ἀρχή", "luke 1:2", [2]),  # "from the beginning", not "simple truth"; as in John 15:27
+    ("ταπεινόω", "luke 3:5", [1]),  # "every mountain shall be brought low", and nobody humbled
+    ("ὀνομάζω", "luke 6:13", [1]),  # "whom also he named apostles", not "to pronounce a name"
+    ("ἅπτω", "luke 8:16", [1]),  # "no man lighting a candle", not "to touch"
+    ("λαμβάνω", "luke 9:39", [1]),  # "a spirit seizeth him", not "to take advantage of"
+    ("παντελής", "luke 13:11", [2]),  # "she could not look upwards at all", and not "forever"
+    ("νεκρός", "luke 15:24,32", [1]),  # "this my son was dead", not "useless"
+    ("δικαιόω", "luke 18:14", [1]),  # "this man went down justified", not "proved right"
+    ("ἐξομολογέω", "luke 22:6", [1]),  # Judas "promised", and did not "praise"
+    ("ὄνομα", "john 1:12; 2:23; 17:6,26", [1]),  # "his name", "thy name", not "person" or "reputation"
+    ("ὁδός", "john 1:23", [1]),  # "make straight the way of the Lord", not "Christian way of life"
+    ("μαρτυρέω", "john 5:32", [1]),  # "the witness which he witnesseth of me", not "to speak well of"
+    ("κρίνω", "john 8:15,16", [6]),  # "you judge according to the flesh", not "to make up one's mind"
+    ("υἱός", "john 19:26", [1]),  # "behold thy son", not "my dear friend"
 ]
 
 # Texts supplied or corrected here: {language: {sense: (glosses, definition)}};
