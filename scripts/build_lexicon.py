@@ -140,7 +140,8 @@ ADDED_SENSES = {
 }
 
 # Words given another sense than the dictionary's: (headword, verses, senses),
-# where ADDED is the sense of ADDED_SENSES.
+# where ADDED is the sense of ADDED_SENSES. A number after them tells which of
+# the word's places in the verse is meant, from 0; without it, all of them.
 ADDED = -1
 MOVED = [
     # The brothers and sisters of Jesus, and Mary's sister.
@@ -188,6 +189,8 @@ MOVED = [
     ("μαρτυρέω", "john 5:32", [1]),  # "the witness which he witnesseth of me", not "to speak well of"
     ("κρίνω", "john 8:15,16", [6]),  # "you judge according to the flesh", not "to make up one's mind"
     ("υἱός", "john 19:26", [1]),  # "behold thy son", not "my dear friend"
+    ("καλῶς", "mark 16:18", [7]),  # "and they shall recover", and not "well" in general as well
+    ("καρδία", "john 12:40", [5], 0),  # "he hath hardened their heart"; then "nor understand with their heart", 1
 ]
 
 # Texts supplied or corrected here: {language: {sense: (glosses, definition)}};
@@ -509,15 +512,15 @@ def place_senses(words, lexicon, tally):
 
 def move_senses(gospels, senses, lexicon):
     """Applies MOVED to the senses of place_senses()."""
-    for lemma, verses, right in MOVED:
+    for lemma, verses, right, *only in MOVED:
         new = number([len(lexicon[lemma]) - 1 if sense == ADDED else sense - 1 for sense in right])
         for gospel, chapter, verse in verses_in(verses):
             moved = 0
             for words, found in zip(gospels[gospel], senses[gospel]):
-                for i, (name, place) in enumerate(words):
-                    if name == lemma and place[1:3] == (chapter, verse):
-                        moved += found[i] != new
-                        found[i] = new
+                spots = [i for i, (name, place) in enumerate(words) if name == lemma and place[1:3] == (chapter, verse)]
+                for i in [spots[n] for n in only if spots] or spots:
+                    moved += found[i] != new
+                    found[i] = new
             if not moved:
                 raise SystemExit(f"{lemma}: nothing to move in {gospel} {chapter}:{verse}")
 

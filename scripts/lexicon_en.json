@@ -46,8 +46,10 @@
 },
 "αἷμα": {
   "000130001003000": ["blood, murder, violent death", "(a figurative extension of meaning of αἷμα ‘blood’) the taking of a person’s life by violent means"],
+  "000130001004000": ["blood (to shed blood = to kill)", null],
   "000130001005000": ["blood, blood poured out", "the blood that is shed: in Luke 11:50, that of the murdered prophets; at the Last Supper, that of Christ, offered in sacrifice"],
-  "000130001007000": ["blood (flesh and blood = man)", null]
+  "000130001007000": ["blood (flesh and blood = man)", null],
+  "000130001008000": ["blood (to share in blood and flesh = to be man)", null]
 },
 "αἰνέω": {
   "000135001001000": ["to praise", null]
@@ -59,14 +61,17 @@
   "000152001003000": ["shame, shameful deed, indecency", "conduct against social and moral standards, which brings disgrace"]
 },
 "αἰών": {
-  "000164001007000": ["age, spirit of this world", "the way of living of this world, or the spirit that rules it, contrary to God"]
+  "000164001007000": ["age, spirit of this world", "the way of living of this world, or the spirit that rules it, contrary to God"],
+  "000164001010000": ["age (unto the ages = forever)", null]
 },
 "ἀκαταστασία": {
   "000179001001000": ["rebellion, sedition, uprising", "public uprising against authority, in order to overthrow it or to oppose completely what it commands"]
 },
 "ἀκοή": {
   "000186001001000": ["hearing", null],
-  "000186001005000": ["hearing, heed", "the act of hearing something, believing it and responding to it"]
+  "000186001005000": ["hearing, heed", "the act of hearing something, believing it and responding to it"],
+  "000186001006000": ["hearing (to hear with the ear = to listen well)", null],
+  "000186001007000": ["hearing, ear (to have itching ears = to want to hear only what pleases)", null]
 },
 "ἀκούω": {
   "000188001001000": ["to hear", null],
@@ -148,6 +153,11 @@
 "ἀνέχομαι": {
   "000433001001000": ["to be patient with, to have patience", null]
 },
+"ἄνθρωπος": {
+  "000447001004000": ["man (the outer man = the body)", null],
+  "000447001005000": ["man (the inner man)", null],
+  "000447001006000": ["man (the old man)", null]
+},
 "ἀνίστημι": {
   "000451001007000": ["to come back to life, to live again, to be resurrected", null],
   "000451001008000": ["to rebel against, to revolt, to engage in insurrection", null]
@@ -191,6 +201,11 @@
 "ἁπλοῦς": {
   "000569001001000": ["single, sound, healthy", "(of the eye) healthy and working properly; the proper sense is ‘simple, without duplicity’"]
 },
+"ἀπό": {
+  "000571001011000": ["from, in (in part)", null],
+  "000571001012000": ["from, in (in part, for a while)", null],
+  "000571001016000": ["from (from of old)", null]
+},
 "ἀποδέχομαι": {
   "000584001002000": ["to accept, to receive", null]
 },
@@ -232,7 +247,9 @@
   "000727001001000": ["sick, ill", "being sick and without strength"]
 },
 "ἄρτος": {
-  "000736001002000": ["bread, food", null]
+  "000736001002000": ["bread, food", null],
+  "000736001004000": ["bread (to break bread)", "(an idiom, literally: to break bread) to eat together; the first Christians gave this name to the Eucharist (Acts 2:46; 20:7, 11)"],
+  "000736001005000": ["bread (to eat one’s own bread = to earn one’s living)", null]
 },
 "ἀρχή": {
   "000742001002000": ["beginning", null],
@@ -281,6 +298,9 @@
   "000908001001000": ["washing, purification", "the washing of objects (at times, perhaps, by dipping them in water) to make them ritually clean"],
   "000908001002000": ["baptism, ablution", "religious rite with water, of purification and initiation"]
 },
+"βαρέως": {
+  "000916001001000": ["heavily (to hear heavily = to be unwilling to understand)", null]
+},
 "βασιλεία": {
   "000930001001000": ["kingdom, reign, rule", null]
 },
@@ -312,6 +332,9 @@
 "βόσκω": {
   "001013001002000": ["to feed, to tend (a flock)", null]
 },
+"βουλή": {
+  "001019001002000": ["counsel, advice (to give one’s counsel = to advise)", null]
+},
 "βρέχω": {
   "001033001001000": ["to rain", "to fall, of light or torrential rain"]
 },
@@ -329,6 +352,9 @@
 },
 "γαμίσκω": {
   "001071001001000": ["to marry", null]
+},
+"γαστήρ": {
+  "001074001003000": ["womb (to have in the womb = to be with child)", null]
 },
 "γενεά": {
   "001085001002000": ["generation, people of the same kind", "people living at the same time; also, people who share the same way of being"]
@@ -373,6 +399,11 @@
 "γογγυσμός": {
   "001125001001000": ["murmuring, grumbling, complaint", "expression of discontent, often in a low voice"]
 },
+"γόνυ": {
+  "001132001003000": ["knee (to bend the knee = to worship)", null],
+  "001132001004000": ["knee (to straighten the knees = to take courage again)", null],
+  "001132001005000": ["knee (to kneel down)", null]
+},
 "γράμμα": {
   "001134001005000": [null, "(pl) the body of information acquired in school or from the study of writings"]
 },
@@ -381,6 +412,14 @@
 },
 "γράφω": {
   "001138001002000": ["to be written (in Scripture)", "(passive: γέγραπται ‘it is written’) formula by which Scripture is quoted"]
+},
+"γυνή": {
+  "001149001003000": ["woman (to touch a woman)", null],
+  "001149001004000": ["wife (to take a wife = to marry)", null],
+  "001149001005000": ["wife (to have a wife = to be married)", null]
+},
+"δεξιός": {
+  "001203001004000": ["right hand (to give the right hand = to make an agreement)", null]
 },
 "δεσμόν": {
   "001214001002000": ["imprisonment", null]
@@ -403,6 +442,10 @@
 },
 "δή": {
   "001226001001000": ["then, indeed (often not translated)", null]
+},
+"διά": {
+  "001238001011000": ["after (after some years)", null],
+  "001238001015000": ["through (at all times = always)", null]
 },
 "διαγίνομαι": {
   "001245001001000": ["to pass", null]
@@ -483,6 +526,9 @@
 "δικαίωμα": {
   "001361001003000": ["acquittal", null]
 },
+"δίς": {
+  "001381001003000": ["twice (twice dead = completely dead)", null]
+},
 "διστάζω": {
   "001383001001000": ["to doubt, to be uncertain about", null]
 },
@@ -512,6 +558,10 @@
 "δούλη": {
   "001420001001000": ["handmaid, servant, slave woman", null]
 },
+"δρέπανον": {
+  "001427001002000": ["sickle (to put in the sickle = to begin the harvest)", null],
+  "001427001003000": ["sickle (to put in the sickle = to begin the harvest)", null]
+},
 "δύναμις": {
   "001431001005000": ["power, might", "(title) in “the right hand of the Power”, it is God (Mt 26:64); in “the powers of heaven”, the stars or the angels (Mt 24:29); in the letters, powerful spiritual beings"]
 },
@@ -530,8 +580,21 @@
 "εἰκών": {
   "001522001002000": ["image, likeness", null]
 },
+"εἰς": {
+  "001533001007000": ["so that, with the result that", null],
+  "001533001018000": ["to (to come to the knowledge)", null],
+  "001533001019000": ["to (to come to the knowledge = to come to understand)", null],
+  "001533001020000": ["to, into (beyond measure)", null],
+  "001533001023000": ["to (to go to the worse = to get worse)", null],
+  "001533001024000": ["in (in the gall of bitterness = full of envy)", null]
+},
 "εἰσακούω": {
   "001536001002000": ["to obey", null]
+},
+"ἐκ": {
+  "001549001015000": ["at (at the right hand)", null],
+  "001549001016000": ["from, in (in part)", null],
+  "001549001021000": ["at (at the left hand)", null]
 },
 "ἐκδικέω": {
   "001567001002000": ["to pay back, to revenge, to seek retribution", null],
@@ -584,6 +647,14 @@
 "ἐμφανίζω": {
   "001731001002000": ["to make known, to make plain, to reveal, to bring to the light, to disclose", null]
 },
+"ἐν": {
+  "001735001018000": ["to, toward", null],
+  "001735001023000": ["in, with (with weight = claiming one’s authority)", null],
+  "001735001024000": ["in (in the womb = with child)", null],
+  "001735001025000": ["in (in a long time)", null],
+  "001735001028000": ["in (in a figure)", null],
+  "001735001030000": ["in (in the twinkling of an eye)", null]
+},
 "ἐνεδρεύω": {
   "001763001001000": ["to be in an ambush, to make plans for a secret attack", null]
 },
@@ -609,11 +680,22 @@
   "001863001007000": ["power, authority", "(title) powerful spiritual being; the NT gives this name to angels and also to spirits hostile to God"],
   "001863001008000": [null, "the right and the power to do something"]
 },
+"ἔξω": {
+  "001869001004000": ["outside, outer (the outer man = the body)", null]
+},
+"ἐξώτερος": {
+  "001872001001000": ["outer", null]
+},
 "ἐπαινέω": {
   "001883001001000": ["to praise", null]
 },
 "ἐπανίσταμαι": {
   "001897001001000": ["to rebel against, to revolt, to engage in insurrection", null]
+},
+"ἐπί": {
+  "001926001024000": ["upon (upon someone’s head = he is responsible)", null],
+  "001926001025000": ["on (the chair of Moses)", null],
+  "001926001027000": ["for (for a long while)", null]
 },
 "ἐπιγινώσκω": {
   "001937001001000": ["to know about, to know definitely about", null]
@@ -639,6 +721,9 @@
 "ἐπιφαίνω": {
   "002033001002000": ["to appear", null]
 },
+"ἐπουράνιος": {
+  "002050001004000": ["heavenly (heavenly body)", null]
+},
 "ἐργάζομαι": {
   "002056001002000": ["to do business, to trade", null]
 },
@@ -656,11 +741,23 @@
 "ἔσχατος": {
   "002088001002000": ["last, least important", null]
 },
+"ἐσχάτως": {
+  "002089001001000": ["at the last extremity (at the point of death)", null]
+},
+"ἔσω": {
+  "002090001003000": ["within, inner (the inner man)", null]
+},
+"ἔτος": {
+  "002104001003000": ["year (after some years)", null]
+},
 "εὐγενής": {
   "002115001002000": ["noble-minded, open-minded", "willing to learn and to evaluate things fairly"]
 },
 "εὐδοκία": {
   "002118001001000": ["good will, good pleasure", null]
+},
+"εὐθύς": {
+  "002129001003000": ["straight, right (the right way)", null]
 },
 "εὐλογέω": {
   "002139001001000": ["to bless, to praise, to say the blessing", "to speak well of God, to praise him; at table, to bless him for the food"],
@@ -672,6 +769,9 @@
 },
 "εφφαθα": {
   "002200001001000": ["be opened!", "(an Aramaic word; the Gospel translates it: ‘be opened’)"]
+},
+"ἐχθές": {
+  "002201001002000": ["yesterday (yesterday and today = always)", null]
 },
 "ἐχθρός": {
   "002203001001000": ["hostile, enemy", null]
@@ -703,10 +803,13 @@
   "002243001001000": ["reign, government, rule", "the exercise of power by one who leads a people"]
 },
 "ἡμέρα": {
-  "002259001008000": ["day", null]
+  "002259001006000": ["day (day by day, every day)", null],
+  "002259001008000": ["day", null],
+  "002259001009000": ["day (advanced in days = old)", null]
 },
 "θάνατος": {
-  "002294001001000": ["death", null]
+  "002294001001000": ["death", null],
+  "002294001003000": ["death (in danger of death)", null]
 },
 "θαυμάζω": {
   "002302001001000": ["to wonder, to be amazed, to marvel", null]
@@ -752,11 +855,18 @@
 "ἴασις": {
   "002399001001000": ["healing, cure", "the act of making a sick person well again"]
 },
+"ἴδιος": {
+  "002403001005000": ["own, private (in private, apart)", null]
+},
 "ἱερατεία": {
   "002409001001000": ["priesthood", null]
 },
 "ἱκανός": {
-  "002428001003000": ["worthy, adequate", null]
+  "002428001003000": ["worthy, adequate", null],
+  "002428001007000": ["sufficient, enough (to do enough = to satisfy)", null]
+},
+"ἵλεως": {
+  "002439001002000": ["gracious (God forbid!)", null]
 },
 "Ἰούδας": {
   "002456001003000": [null, "one of the “brothers” of Jesus, that is, of his kinsmen (see ἀδελφός)"]
@@ -786,13 +896,45 @@
 "καίω": {
   "002551001001000": ["to burn, to be on fire", null]
 },
+"κακῶς": {
+  "002566001005000": ["badly (to be badly = to be sick)", null]
+},
 "κάλαμος": {
   "002569001003000": [null, "a reed especially cut for making marks with ink on writing material; about 20 cm long, sharpened on one end"]
+},
+"καλῶς": {
+  "002578001007000": ["well (to get well = to recover)", null]
+},
+"καρδία": {
+  "002592001003000": ["heart (pricked in the heart = full of sorrow)", null],
+  "002592001004000": ["heart (to assure one’s heart = to be confident)", null],
+  "002592001005000": ["heart (to harden the heart)", null],
+  "002592001006000": ["heart (to enlarge the heart = to show affection)", null],
+  "002592001007000": ["heart (to put into the heart, to fill the heart)", null],
+  "002592001008000": ["heart (with the heart sprinkled = made pure)", null],
+  "002592001009000": ["heart (to break the heart = to cause great sorrow)", null],
+  "002592001010000": ["heart (to lay up in the heart)", null]
 },
 "καρπός": {
   "002594001003000": ["fruit, result of deeds", null],
   "002594001004000": ["fruit, crop", "what a plant yields, in expressions such as ποιέω καρπόν ‘to bear fruit’"],
-  "002594001008000": ["fruit (of the womb), child", null]
+  "002594001008000": ["fruit (of the womb), child", null],
+  "002594001011000": ["fruit (to bear fruit)", null]
+},
+"κατά": {
+  "002601001015000": ["according to (according to truth)", null],
+  "002601001016000": ["in, according to (in private, apart)", null],
+  "002601001018000": ["down to (down to the depths = extremely)", null],
+  "002601001019000": ["over (with the head covered)", null],
+  "002601001020000": ["according to (to hear according to reason = to accept a complaint)", null],
+  "002601001021000": ["by (part by part = in detail)", null],
+  "002601001022000": ["by (by oneself, alone)", null],
+  "002601001023000": ["before (face to face)", null],
+  "002601001024000": ["toward (to press on toward the goal)", null],
+  "002601001025000": ["according to (according to appearances)", null]
+},
+"καταβολή": {
+  "002609001002000": ["conception (to conceive a child)", null]
 },
 "καταδικάζω": {
   "002621001001000": ["to condemn, to render a verdict of guilt", null]
@@ -818,6 +960,10 @@
 "κατηχέω": {
   "002736001002000": ["to report, to tell, to inform", null]
 },
+"κεφαλή": {
+  "002787001004000": ["head (to lay one’s head)", null],
+  "002787001005000": ["head (with the head covered)", null]
+},
 "κλαίω": {
   "002813001001000": ["to weep, to wail, to lament", null]
 },
@@ -827,17 +973,26 @@
 "κλαυθμός": {
   "002819001001000": ["weeping, wailing", "weeping or wailing, with emphasis upon the noise accompanying it"]
 },
+"κλάω": {
+  "002820001002000": ["to break (to break bread)", "(an idiom, literally: to break bread) to eat together; the first Christians gave this name to the Eucharist (Acts 2:46; 20:7, 11)"]
+},
 "κλέπτω": {
   "002827001001000": ["to steal", null]
 },
 "κληρονομέω": {
   "002830001001000": ["to inherit, to receive", null]
 },
+"κλῆρος": {
+  "002833001006000": ["lot (the lot falls on someone = he is chosen)", null]
+},
 "κλίνω": {
   "002842001004000": ["to decline, to draw to a close (of the day)", null]
 },
 "κλοπή": {
   "002844001001000": ["theft", "the taking, secretly and without permission, of what belongs to another"]
+},
+"κοιλία": {
+  "002851001005000": ["womb (that has borne a child)", null]
 },
 "κοιμάομαι": {
   "002852001001000": ["to sleep, to be asleep", "to be asleep, or to fall asleep"]
@@ -847,7 +1002,8 @@
 },
 "κοίτη": {
   "002860001002000": [null, "(a figurative extension of meaning of κοίτη ‘bed’) the union of husband and wife"],
-  "002860001003000": [null, "immoral sexual conduct"]
+  "002860001003000": [null, "immoral sexual conduct"],
+  "002860001004000": ["bed, marital union (to conceive by a man)", null]
 },
 "κόλασις": {
   "002866001001000": [null, "punishment that causes severe suffering"]
@@ -887,7 +1043,11 @@
 },
 "κρίσις": {
   "002935001001000": ["judgment", "the act of judging whether someone is innocent or guilty, and what he deserves"],
-  "002935001005000": ["judgment, condemnation", "sentence declaring someone guilty and liable to punishment"]
+  "002935001005000": ["judgment, condemnation", "sentence declaring someone guilty and liable to punishment"],
+  "002935001010000": ["judgment (to fall under judgment = to be condemned)", null]
+},
+"κρυπτός": {
+  "002942001002000": ["hidden (the hidden man of the heart = the inner being)", null]
 },
 "κτάομαι": {
   "002948001003000": ["to possess one’s own body, to master it", "(literally: to possess one’s own vessel) to live one’s sexuality with holiness and respect; ‘vessel’ may be one’s own body or one’s wife"]
@@ -926,7 +1086,9 @@
 },
 "λόγος": {
   "003076001005000": ["Word", "a title of Jesus Christ in the Gospel of John, as the revelation of God; it recalls the word by which God creates in Genesis 1 and speaks through the prophets"],
-  "003076001009000": ["appearance", null]
+  "003076001009000": ["appearance", null],
+  "003076001011000": ["word (the word runs = it spreads quickly)", null],
+  "003076001012000": ["account (to take account of = to consider)", null]
 },
 "λοιδορέω": {
   "003078001001000": ["to slander, to insult strongly", null]
@@ -960,7 +1122,8 @@
   "003173001002000": ["disease", null]
 },
 "μάχαιρα": {
-  "003184001003000": ["sword, violent death", null]
+  "003184001003000": ["sword, violent death", null],
+  "003184001005000": ["sword (to bear the sword = to have the power to punish)", null]
 },
 "μάχομαι": {
   "003186001001000": ["to quarrel, to dispute, to fight", "to oppose someone harshly, in deed or in word"]
@@ -982,8 +1145,14 @@
   "003223001001000": ["to divide, to disunite", null],
   "003223001002000": ["to distribute, to give to each in turn", null]
 },
+"μέριμνα": {
+  "003224001002000": ["care (to cast one’s cares upon God = to trust in him)", null]
+},
 "μέρος": {
-  "003229001003000": ["region, territory, land, district", null]
+  "003229001003000": ["region, territory, land, district", null],
+  "003229001006000": ["part (in part)", null],
+  "003229001007000": ["part (in part)", null],
+  "003229001008000": ["part (in part, for a while)", null]
 },
 "μεστός": {
   "003240001003000": ["full of, wholly given to", "deeply engaged in some activity or attitude"]
@@ -1004,10 +1173,13 @@
   "003258001003000": ["meanwhile, in the meantime", "the time between two moments"]
 },
 "μή": {
-  "003278001002000": ["surely not…?, can it be…?", "opens a question that expects a “no”"]
+  "003278001002000": ["surely not…?, can it be…?", "opens a question that expects a “no”"],
+  "003278001004000": ["not", null],
+  "003278001006000": ["not (not to go beyond what is written)", null]
 },
 "μικρός": {
-  "003305001007000": ["little, unimportant", null]
+  "003305001007000": ["little, unimportant", null],
+  "003305001008000": ["little (in a little while)", null]
 },
 "μιμνῄσκομαι": {
   "003310001001000": ["to remember, to recall, to think about again", null]
@@ -1063,7 +1235,8 @@
 },
 "ὁδός": {
   "003501001002000": ["way, journey", "the course that someone travels from one place to another"],
-  "003501001003000": ["way, way of life", "(a figurative extension of meaning of ὁδός ‘road’) a manner of life that leads to a goal; in John 14:6, Christ, through whom one goes to the Father"]
+  "003501001003000": ["way, way of life", "(a figurative extension of meaning of ὁδός ‘road’) a manner of life that leads to a goal; in John 14:6, Christ, through whom one goes to the Father"],
+  "003501001006000": ["way (to prepare the way)", null]
 },
 "οἶδα": {
   "003511001001000": ["to know, to know about, to have knowledge of, to be acquainted with", null]
@@ -1099,6 +1272,13 @@
 "ὀνειδίζω": {
   "003586001001000": ["to insult", null]
 },
+"ὄνομα": {
+  "003593001005000": ["name (to name the name of the Lord = to be his worshiper)", null],
+  "003593001007000": ["name (to cast out the name = to insult)", null]
+},
+"ὀπίσω": {
+  "003601001002000": ["after, behind", null]
+},
 "ὀπτασία": {
   "003608001001000": [null, "what a person sees because God shows it, such as an angel (Luke 1:22; 24:23)"]
 },
@@ -1130,6 +1310,12 @@
 "ὀρχέομαι": {
   "003645001001000": ["to dance", "to move the body rhythmically, normally to the accompaniment of music"]
 },
+"ὅς": {
+  "003646001002000": ["which (which is = that is)", null]
+},
+"ὀσφῦς": {
+  "003657001003000": ["loins, waist (to gird one’s loins = to get ready)", null]
+},
 "οὐ": {
   "003661001002000": ["not…?, is it not…?", "opens a question that expects a “yes”"],
   "003661001005000": ["surely…?", "opens a question that expects, very strongly, a “yes”"]
@@ -1140,11 +1326,23 @@
 "οὐκοῦν": {
   "003671001001000": ["so then…?, then…?", "opens a question that draws a conclusion and expects a “yes”"]
 },
+"οὐράνιος": {
+  "003675001002000": ["heavenly", null]
+},
 "οὐρανός": {
-  "003677001003000": ["heaven, God (said with reverence)", null]
+  "003677001003000": ["heaven, God (said with reverence)", null],
+  "003677001007000": ["heaven (under heaven = on earth)", null]
 },
 "οὖς": {
-  "003680001002000": ["hearing", null]
+  "003680001002000": ["hearing", null],
+  "003680001004000": ["ear (to speak in the ear)", null],
+  "003680001005000": ["ear (to stop one’s ears = to refuse to listen)", null],
+  "003680001006000": ["ear (to put into one’s ears = to listen carefully)", null],
+  "003680001007000": ["ear (to put into one’s ears = to not forget)", null],
+  "003680001008000": ["ear (to be hard of hearing)", null]
+},
+"οὗτος": {
+  "003683001002000": ["this (this is = that is)", null]
 },
 "οὕτω": {
   "003684001002000": ["so, in this way", "referring to that which follows"]
@@ -1163,18 +1361,31 @@
   "003689001004000": ["to owe, to offend", null]
 },
 "ὀφθαλμός": {
-  "003693001003000": ["eyes, understanding", null]
+  "003693001003000": ["eyes, understanding", null],
+  "003693001006000": ["eye (heavy with sleep)", null],
+  "003693001007000": ["eye (to shut one’s eyes = to refuse to see)", null],
+  "003693001008000": ["eye (to blind the eyes)", null]
 },
 "παιδεύω": {
   "003715001001000": ["to teach, to instruct, to train", null],
   "003715001002000": ["to discipline, to train", null],
   "003715001003000": ["to punish", null]
 },
+"παλαιός": {
+  "003723001004000": ["old (the old man)", null]
+},
 "παλιγγενεσία": {
   "003727001001000": ["regeneration, rebirth", "complete change of life, by which one is born again; in Tit 3:5, that of baptism"]
 },
+"παρά": {
+  "003746001013000": ["beside (those beside him = his family)", null]
+},
 "παραβαίνω": {
   "003747001001000": ["to disobey, to break the law, to transgress", null]
+},
+"παραβολή": {
+  "003753001003000": ["parable (to propose a parable)", null],
+  "003753001004000": ["parable, figure (in a figure)", null]
 },
 "παραδέχομαι": {
   "003760001001000": ["to accept, to receive", null]
@@ -1223,13 +1434,14 @@
   "003854001002000": ["coming, arrival", "the arrival of someone who comes to be present in a place"]
 },
 "πᾶς": {
-  "003858001006000": [null, "(an idiom, literally: through all) at all times, constantly"]
+  "003858001006000": ["all (at all times = always)", "(an idiom, literally: through all) at all times, constantly"]
 },
 "πάσχω": {
   "003860001001000": ["to suffer, to be in pain", null]
 },
 "πατήρ": {
-  "003864001008000": ["father (the one someone follows and imitates)", null]
+  "003864001008000": ["father (the one someone follows and imitates)", null],
+  "003864001009000": ["father (to be laid with one’s fathers = to be buried)", null]
 },
 "πείθω": {
   "003885001002000": ["to rely on, to trust in, to depend on, to have (complete) confidence in", null]
@@ -1249,6 +1461,9 @@
 },
 "περισσεύω": {
   "003958001004000": ["to surpass, to exceed", "to be much greater than something else"]
+},
+"περισσός": {
+  "003959001006000": ["excessive, abundant (beyond measure)", null]
 },
 "περιτέμνω": {
   "003963001001000": ["to circumcise", null]
@@ -1302,7 +1517,10 @@
 },
 "πνεῦμα": {
   "004054001007000": ["wind", null],
-  "004054001013000": ["poor in spirit, humble", null]
+  "004054001011000": ["spirit (fervent in spirit)", null],
+  "004054001012000": ["spirit (to give up the spirit = to die)", null],
+  "004054001013000": ["spirit (poor in spirit = humble)", null],
+  "004054001014000": ["spirit (to purpose in the spirit = to decide)", null]
 },
 "πνέω": {
   "004057001001000": ["to blow", "to move rapidly (of the air), without specification as to the force of the movement"]
@@ -1333,6 +1551,19 @@
 "πορνεία": {
   "004105001001000": ["fornication, sexual immorality", "illicit sexual relations of any kind, often prostitution"]
 },
+"ποτήριον": {
+  "004123001002000": ["chalice, cup (to take away the chalice)", null],
+  "004123001003000": ["chalice, cup (to drink the chalice = to suffer)", null]
+},
+"ποῦ": {
+  "004128001003000": ["where? (where will he be?)", null]
+},
+"πούς": {
+  "004130001002000": ["foot (to wash the feet = to give hospitality)", null],
+  "004130001003000": ["foot (to wash the feet = to serve with humility)", null],
+  "004130001004000": ["foot (to lay at the feet of = to hand over to)", null],
+  "004130001005000": ["foot (to make straight paths for one’s feet = to live rightly)", null]
+},
 "πρᾶξις": {
   "004136001001000": ["deed, action, conduct", "what someone does, or the way of doing it"]
 },
@@ -1342,11 +1573,19 @@
 "πρεσβύτερος": {
   "004146001002000": ["ancient, ancestor, elder", "a person of past times, normally respected"]
 },
+"πρό": {
+  "004153001004000": ["before (at the door = very soon)", null]
+},
 "πρόβατον": {
   "004163001001000": [null, "herbivorous domestic mammal with four legs; Ovis laticaudata - fat-tailed sheep; used for sacrifice, source of meat, milk, hides, wool, and horns"]
 },
 "προκόπτω": {
   "004197001001000": ["to advance, to progress, to change for the better", null]
+},
+"πρός": {
+  "004214001017000": ["in comparison with", null],
+  "004214001019000": ["against (to kick against the goad)", null],
+  "004214001022000": ["in (to speak in the ear)", null]
 },
 "προσδοκάω": {
   "004232001002000": ["to expect, to anticipate", null]
@@ -1360,6 +1599,13 @@
 "προσκαρτερέω": {
   "004245001003000": [null, "to be always ready to serve someone"]
 },
+"πρόσωπον": {
+  "004288001007000": ["face (face to face)", null],
+  "004288001008000": ["face, appearance (to look at the face = to judge by appearances)", null],
+  "004288001010000": ["face (to set one’s face = to resolve firmly)", null],
+  "004288001012000": ["face, person (to respect persons = to show partiality)", null],
+  "004288001013000": ["face, person (to admire the face = to flatter)", null]
+},
 "πρόφασις": {
   "004295001001000": ["pretense, pretext", "the appearance of doing one thing while seeking another"]
 },
@@ -1368,6 +1614,9 @@
 },
 "πρωτότοκος": {
   "004317001001000": [null, "the first child born, whether or not others follow"]
+},
+"πτέρνα": {
+  "004320001002000": ["heel (to lift up the heel = to turn against)", null]
 },
 "πτῶσις": {
   "004333001001000": ["fall, ruin, destruction", "(a figurative extension of meaning of πτῶσις ‘fall’ not occurring in the NT) destruction or ruin, above all of what formerly stood high"],
@@ -1393,6 +1642,9 @@
 },
 "ῥέω": {
   "004386001001000": ["to flow", "to move in some direction (of a liquid)"]
+},
+"ῥομφαία": {
+  "004403001003000": ["sword (of sorrow)", null]
 },
 "ῥύσις": {
   "004413001001000": ["a flow", null]
@@ -1427,6 +1679,9 @@
   "004580001001000": ["wisdom", null],
   "004580001004000": [null, "the wisdom of God, which speaks and acts as a person (Luke 7:35; 11:49; compare Prov 8)"]
 },
+"σπέρμα": {
+  "004592001004000": ["offspring, seed (to raise up offspring)", null]
+},
 "σπεύδω": {
   "004594001003000": ["to be eager", null]
 },
@@ -1434,7 +1689,8 @@
   "004599001001000": ["to feel compassion for, to have great affection for", null]
 },
 "σπλάγχνον": {
-  "004600001003000": ["heart, compassion, tender mercy", "great affection and compassion for someone"]
+  "004600001003000": ["heart, compassion, tender mercy", "great affection and compassion for someone"],
+  "004600001005000": ["bowels, heart (straitened in the heart = without affection)", null]
 },
 "σπουδαίως": {
   "004608001001000": ["earnestly, diligently", "(derivative of σπουδή ‘to endeavor’) with intense effort to accomplish some goal"]
@@ -1442,7 +1698,8 @@
 "σπουδή": {
   "004609001001000": ["haste, diligence", "the speed and energy with which something is done"],
   "004609001002000": ["diligence, effort", "intense effort and interest in doing something"],
-  "004609001003000": ["eagerness, earnest care, devotion", "great desire to do something, with readiness to expend effort on it"]
+  "004609001003000": ["eagerness, earnest care, devotion", "great desire to do something, with readiness to expend effort on it"],
+  "004609001004000": ["diligence, effort (to make every effort)", null]
 },
 "στάσις": {
   "004615001002000": ["dissension, heated quarrel", "intense confrontation between opposing opinions"],
@@ -1455,7 +1712,11 @@
   "004628001001000": ["to groan, to sigh", null]
 },
 "στόμα": {
-  "004653001002000": ["mouth, word", "(figurative extension of meaning of στόμα ‘mouth’) what is said, or the act of speaking"]
+  "004653001002000": ["mouth, word", "(figurative extension of meaning of στόμα ‘mouth’) what is said, or the act of speaking"],
+  "004653001006000": ["mouth (by word of mouth)", null],
+  "004653001007000": ["mouth (to open one’s mouth = to speak frankly)", null],
+  "004653001008000": ["mouth (to stop the mouth = to silence)", null],
+  "004653001009000": ["mouth (to stop the mouths of lions)", null]
 },
 "στρατεύομαι": {
   "004657001001000": ["to battle, to fight, to engage in war", null]
@@ -1481,11 +1742,15 @@
 "συμφωνέω": {
   "004761001001000": ["to agree with", null]
 },
+"σύν": {
+  "004767001003000": ["with (with the hand of = by means of)", null]
+},
 "συναντάω": {
   "004782001001000": [null, "to meet someone; of an event, to happen"]
 },
 "συνείδησις": {
-  "004798001001000": ["conscience, awareness", "the fact of knowing something or of being aware of it"]
+  "004798001001000": ["conscience, awareness", "the fact of knowing something or of being aware of it"],
+  "004798001003000": ["conscience (to have a seared conscience = to feel no remorse)", null]
 },
 "συνέρχομαι": {
   "004808001003000": ["to come together, to live together as husband and wife", "(a figurative extension of meaning of συνέρχομαι ‘to come together’) to begin to live together as husband and wife (Matt 1:18)"]
@@ -1507,7 +1772,8 @@
   "004886001003000": ["to save, to heal, to make whole", null]
 },
 "σῶμα": {
-  "004887001004000": [null, "a slave as property to be sold, with the probable implication of commerce"]
+  "004887001004000": [null, "a slave as property to be sold, with the probable implication of commerce"],
+  "004887001007000": ["body (to leave the body = to die)", null]
 },
 "σωτηρία": {
   "004895001001000": ["salvation, deliverance", "rescue of someone from danger, with the return of the safety and well-being he had before"]
@@ -1535,6 +1801,9 @@
 "τελέω": {
   "004954001003000": ["to make happen, to fulfill, to bring to fruition, to accomplish", null]
 },
+"τέλος": {
+  "004955001006000": ["end (in the end, finally)", null]
+},
 "τεσσεράκοντα": {
   "004963001003000": ["forty", null],
   "004963001004000": ["forty", null]
@@ -1542,6 +1811,16 @@
 "τηρέω": {
   "004982001002000": ["to guard, to keep watch", null],
   "004982001003000": ["to obey, to keep commandments", null]
+},
+"τοὔνομα": {
+  "003593001005000": ["name (to name the name of the Lord = to be his worshiper)", null]
+},
+"τράπεζα": {
+  "005020001004000": ["table (to partake of the table of)", null],
+  "005020001005000": ["table (to serve tables)", null]
+},
+"τράχηλος": {
+  "005025001002000": ["neck (to lay down one’s neck = to risk one’s life)", null]
 },
 "τρέμω": {
   "005029001001000": ["to tremble, to quiver, to shake", null]
@@ -1578,6 +1857,10 @@
 },
 "ὕπνος": {
   "005147001001000": ["sleep", null]
+},
+"ὑπό": {
+  "005148001006000": ["under (to fall under judgment = to be condemned)", null],
+  "005148001007000": ["under (under heaven = on earth)", null]
 },
 "ὑποκρίνομαι": {
   "005160001001000": ["to pretend, to act hypocritically", null]
@@ -1651,7 +1934,16 @@
   "005378001002000": ["lips, words", "(figurative extension of meaning of χεῖλος ‘lip’ not occurring in the NT) what is said, or the act of speaking"]
 },
 "χείρ": {
-  "005382001004000": ["hand, power", "(a figurative extension of meaning of χείρ ‘hand’) the power or control that someone exercises"]
+  "005382001004000": ["hand, power", "(a figurative extension of meaning of χείρ ‘hand’) the power or control that someone exercises"],
+  "005382001005000": ["hand (to deliver into the hands of)", null],
+  "005382001006000": ["hand (by the hand of = by means of)", null],
+  "005382001007000": ["hand (human hands = men)", null],
+  "005382001008000": ["hand (to lay hands on = to arrest)", null],
+  "005382001009000": ["hand (to put one’s hand to the plow)", null],
+  "005382001010000": ["hand (to stretch out one’s hands against = to arrest)", null]
+},
+"χολή": {
+  "005406001002000": ["gall (in the gall of bitterness = full of envy)", null]
 },
 "χορός": {
   "005409001001000": ["dancing", null]
@@ -1664,10 +1956,20 @@
 },
 "ψυχή": {
   "005475001001000": ["soul, inner self, heart, being", "the inner self of a person, with which one thinks, wills and feels"],
-  "005475001011000": ["soul", null]
+  "005475001005000": ["soul (to torment one’s soul = to be in anguish)", null],
+  "005475001006000": ["soul, mind (to embitter the minds = to turn against)", null],
+  "005475001007000": ["soul, mind (to grow weary in one’s mind = to lose heart)", null],
+  "005475001008000": ["soul, life (to save one’s life)", null],
+  "005475001009000": ["life (to give up one’s life = to risk it)", null],
+  "005475001010000": ["life, soul (to save one’s life)", null],
+  "005475001011000": ["soul", null],
+  "005475001012000": ["life (to lay down one’s life)", null]
 },
 "ὠδίν": {
   "005487001001000": ["birth pains", "the pains associated with giving birth"],
   "005487001002000": ["sorrows, great pain", "(figurative extension of meaning of ὠδίν ‘to suffer birth pain’) intense suffering, like that of giving birth"]
+},
+"ὥρα": {
+  "005492001005000": ["hour (until this hour = until now)", null]
 }
 }

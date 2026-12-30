@@ -103,7 +103,8 @@
   "000130001004000": ["sangre (derramar sangre = matar)", null],
   "000130001005000": ["sangre, sangre derramada", "la sangre que se derrama: en Lc 11,50, la de los profetas asesinados; en la Última Cena, la de Cristo, que se ofrece en sacrificio"],
   "000130001006000": ["sangre (flujo de sangre)", null],
-  "000130001007000": ["sangre (la carne y la sangre = el hombre)", null]
+  "000130001007000": ["sangre (la carne y la sangre = el hombre)", null],
+  "000130001008000": ["sangre (participar de la sangre y la carne = ser hombre)", null]
 },
 "αἰνέω": {
   "000135001001000": ["alabar", "proclamar la grandeza de alguien; aquí, siempre la de Dios"]
@@ -144,7 +145,8 @@
   "000164001005000": ["siglo, tiempo (desde siempre)", null],
   "000164001006000": ["siglo, eternidad (para siempre)", null],
   "000164001007000": ["siglo, espíritu de este mundo", "manera de vivir de este mundo, o el espíritu que lo domina, contrario a Dios"],
-  "000164001009000": ["mundo, siglo (hijos de este mundo)", "(expresión idiomática, literalmente: 'hijos de este siglo') personas que siguen los valores del mundo"]
+  "000164001009000": ["mundo, siglo (hijos de este mundo)", "(expresión idiomática, literalmente: 'hijos de este siglo') personas que siguen los valores del mundo"],
+  "000164001010000": ["siglo (por los siglos = siempre)", null]
 },
 "ἀκάθαρτος": {
   "000167001001000": ["impuro, inmundo", null]
@@ -162,7 +164,8 @@
 "ἀκοή": {
   "000186001001000": ["oído, acción de oír", "facultad o acción de oír"],
   "000186001005000": ["oído, atención", "acción de escuchar algo, creerlo y hacerle caso"],
-  "000186001007000": [null, "(expresión idiomática, literalmente: 'sentir comezón al oír') tener comezón en los oídos a causa de lo que se escucha"]
+  "000186001006000": ["oído (oír con el oído = escuchar bien)", null],
+  "000186001007000": ["oído (tener comezón en el oído = querer oír solo lo que agrada)", "(expresión idiomática, literalmente: 'sentir comezón al oír') tener comezón en los oídos a causa de lo que se escucha"]
 },
 "ἀκούω": {
   "000188001001000": ["oír, escuchar", "percibir con el oído"],
@@ -380,7 +383,9 @@
   "000447001001000": ["ser humano, persona, hombre; (en plural) gente", null],
   "000447001002000": ["hombre, varón", "varón adulto"],
   "000447001003000": ["hombre, marido", null],
-  "000447001005000": [null, "(expresión idiomática, literalmente: 'el interior (de una persona)', y: lo oculto (de la persona)) la facultad psicológica, incluyendo los aspectos intelectuales, emocionales y espirituales, en contraste con los aspectos puramente físicos de la existencia humana"],
+  "000447001004000": ["hombre (el hombre exterior = el cuerpo)", null],
+  "000447001005000": ["hombre (el hombre interior)", "(expresión idiomática, literalmente: 'el interior (de una persona)', y: lo oculto (de la persona)) la facultad psicológica, incluyendo los aspectos intelectuales, emocionales y espirituales, en contraste con los aspectos puramente físicos de la existencia humana"],
+  "000447001006000": ["hombre (el hombre viejo)", null],
   "000447001007000": ["hombre (los hijos de los hombres = los hombres)", null],
   "000447001008000": ["el Hijo del hombre", null]
 },
@@ -497,7 +502,10 @@
   "000571001008000": ["desde", null],
   "000571001009000": ["por, a causa de", null],
   "000571001010000": ["por, de", null],
-  "000571001013000": ["a (todos a una)", null]
+  "000571001011000": ["de, en (en parte)", null],
+  "000571001012000": ["de, en (en parte, por un tiempo)", null],
+  "000571001013000": ["a (todos a una)", null],
+  "000571001016000": ["desde (desde antiguo)", null]
 },
 "ἀποβαίνω": {
   "000572001002000": ["resultar en, acabar en", null]
@@ -651,7 +659,9 @@
 },
 "ἄρτος": {
   "000736001002000": ["pan, alimento, comida", null],
-  "000736001003000": ["pan (de la proposición), pan consagrado", "(expresión idiomática, literalmente: 'panes de la proposición') pan que se presentaba como ofrenda ante Dios, en el Tabernáculo y más tarde en el Templo"]
+  "000736001003000": ["pan (de la proposición), pan consagrado", "(expresión idiomática, literalmente: 'panes de la proposición') pan que se presentaba como ofrenda ante Dios, en el Tabernáculo y más tarde en el Templo"],
+  "000736001004000": ["pan (partir el pan)", "(expresión idiomática, literalmente: partir el pan) comer juntos; con este nombre los primeros cristianos designaron la Eucaristía (Hch 2,46; 20,7.11)"],
+  "000736001005000": ["pan (comer el propio pan = ganarse la vida)", null]
 },
 "ἀρχαῖος": {
   "000740001001000": ["antiguo, de tiempos pasados", null]
@@ -872,7 +882,8 @@
   "001018001001000": ["decidir, proponerse, planear", null]
 },
 "βουλή": {
-  "001019001001000": ["designio, plan, propósito", "(derivado de βούλομαι y βουλεύομαι 'querer, planear') lo que se ha propuesto y planeado"]
+  "001019001001000": ["designio, plan, propósito", "(derivado de βούλομαι y βουλεύομαι 'querer, planear') lo que se ha propuesto y planeado"],
+  "001019001002000": ["parecer, consejo (dar su parecer = aconsejar)", null]
 },
 "βούλομαι": {
   "001021001002000": ["proponerse, querer, tener la intención de", null]
@@ -1018,7 +1029,8 @@
 },
 "γόνυ": {
   "001132001001000": [null, "articulación central de la pierna donde el muslo se une a la parte baja de la pierna"],
-  "001132001003000": ["adorar, inclinarse ante", "(un modismo semítico, literalmente: 'las rodillas se doblan', o: 'la rodilla se inclina') doblar o inclinar la rodilla como símbolo de devoción religiosa"],
+  "001132001003000": ["rodilla (doblar la rodilla = adorar)", "(un modismo semítico, literalmente: 'las rodillas se doblan', o: 'la rodilla se inclina') doblar o inclinar la rodilla como símbolo de devoción religiosa"],
+  "001132001004000": ["rodilla (enderezar las rodillas = recobrar el ánimo)", null],
   "001132001005000": ["rodilla (ponerse de rodillas)", null]
 },
 "γράμμα": {
@@ -1036,8 +1048,9 @@
   "001140001002000": ["velar, estar en vela", null]
 },
 "γυνή": {
-  "001149001004000": ["casarse, tomar mujer", null],
-  "001149001005000": ["estar casado, tener mujer", null]
+  "001149001003000": ["mujer (tocar mujer)", null],
+  "001149001004000": ["esposa, mujer (tomar mujer = casarse)", null],
+  "001149001005000": ["esposa, mujer (tener mujer = estar casado)", null]
 },
 "δαιμόνιον": {
   "001154001002000": [null, "un ser sobrenatural de estatus algo menor que un θεός 'dios'"]
@@ -1077,6 +1090,9 @@
 },
 "δεκτός": {
   "001199001002000": ["bien recibido, aceptable", null]
+},
+"δεξιός": {
+  "001203001004000": ["diestra, mano derecha (dar la mano derecha = hacer un acuerdo)", null]
 },
 "δέρω": {
   "001210001001000": ["golpear, azotar, apalear", null]
@@ -1118,8 +1134,9 @@
   "001238001007000": ["por, a través de", null],
   "001238001009000": ["durante, en", null],
   "001238001010000": ["durante todo", null],
-  "001238001011000": ["algunos años después", null],
+  "001238001011000": ["después de (al cabo de unos años)", null],
   "001238001012000": ["después de (unos días)", null],
+  "001238001015000": ["por, durante (en todo tiempo = siempre)", null],
   "001238001016000": ["durante (todo el tiempo = siempre)", null]
 },
 "διαγίνομαι": {
@@ -1266,6 +1283,9 @@
 "διορύσσω": {
   "001375001001000": ["abrir un boquete, horadar", null]
 },
+"δίς": {
+  "001381001003000": ["dos veces (dos veces muerto = muerto del todo)", null]
+},
 "διστάζω": {
   "001383001001000": ["dudar", null]
 },
@@ -1312,7 +1332,8 @@
 },
 "δρέπανον": {
   "001427001001000": [null, "cuchillo grande y curvo empleado para cortar granos maduros o uvas"],
-  "001427001003000": ["(meter la) hoz, empezar la siega", null]
+  "001427001002000": ["hoz (meter la hoz = empezar la siega)", null],
+  "001427001003000": ["hoz (meter la hoz = empezar la siega)", null]
 },
 "δύναμις": {
   "001431001005000": ["poder, potencia, virtud", "(título) en «la derecha del Poder», es Dios (Mt 26,64); en «las potencias de los cielos», los astros o los ángeles (Mt 24,29); en las cartas, seres espirituales poderosos"]
@@ -1408,9 +1429,13 @@
   "001533001011000": ["en, para", null],
   "001533001013000": ["para, en favor de", null],
   "001533001017000": ["hasta, hasta el final", null],
+  "001533001018000": ["a (llegar al conocimiento)", null],
+  "001533001019000": ["a (llegar al conocimiento = llegar a entender)", null],
+  "001533001020000": ["hasta, en (sin medida)", null],
   "001533001021000": ["para (para siempre)", null],
   "001533001022000": ["a (al oído = en secreto)", "(expresión idiomática, literalmente: 'en el oído') relativo a lo que se conoce solo por aquellos que escuchan un mensaje particular en privado"],
-  "001533001023000": ["a (ir a peor)", null]
+  "001533001023000": ["a (ir a peor)", null],
+  "001533001024000": ["en (en hiel de amargura = lleno de envidia)", null]
 },
 "εἷς": {
   "001534001002000": ["uno, un, cierto", null]
@@ -1435,6 +1460,7 @@
   "001549001012000": ["desde", null],
   "001549001014000": ["de, hecho de", null],
   "001549001015000": ["a (a la derecha)", null],
+  "001549001016000": ["de, en (en parte)", null],
   "001549001017000": ["con (con medida = poco)", null],
   "001549001018000": ["en (en exceso = muchísimo)", null],
   "001549001019000": ["desde (desde siempre)", null],
@@ -1612,8 +1638,12 @@
   "001735001019000": ["cuando, al, en el momento de", null],
   "001735001020000": ["durante, en el transcurso de, en", null],
   "001735001022000": ["en (en verdad)", null],
+  "001735001023000": ["en, con (con peso = haciendo valer la autoridad)", null],
   "001735001024000": ["en (en el vientre = estar encinta)", null],
+  "001735001025000": ["en (en mucho tiempo)", null],
+  "001735001028000": ["en (en figura)", null],
   "001735001029000": ["en (en público)", null],
+  "001735001030000": ["en (en un abrir y cerrar de ojos)", null],
   "001735001031000": ["pronto, en breve", null],
   "001735001032000": ["en (a oscuras = en secreto)", null],
   "001735001033000": ["en (en el día siguiente)", null],
@@ -1735,7 +1765,8 @@
   "001863001008000": ["poder, derecho, libertad para obrar", "el derecho y el poder de hacer algo"]
 },
 "ἔξω": {
-  "001869001003000": ["fuera (los de fuera)", null]
+  "001869001003000": ["fuera (los de fuera)", null],
+  "001869001004000": ["fuera, exterior (el hombre exterior = el cuerpo)", null]
 },
 "ἐξώτερος": {
   "001872001001000": ["exterior, de fuera", null]
@@ -1805,8 +1836,10 @@
   "001926001019000": ["en tiempo de, cuando", null],
   "001926001020000": ["durante, en", null],
   "001926001022000": ["a (a las puertas = muy cerca)", null],
+  "001926001024000": ["sobre (sobre la cabeza de alguien = bajo su responsabilidad)", null],
   "001926001025000": ["en, sobre (la cátedra de Moisés)", null],
-  "001926001026000": ["sobre (sobre las azoteas = en público)", null]
+  "001926001026000": ["sobre (sobre las azoteas = en público)", null],
+  "001926001027000": ["durante (por largo rato)", null]
 },
 "ἐπιβαίνω": {
   "001927001002000": ["montar, subir a", null]
@@ -1923,7 +1956,8 @@
 },
 "ἐπουράνιος": {
   "002050001001000": [null, "(derivado de οὐρανός ‘cielo’) relacionado o localizado en el cielo"],
-  "002050001003000": ["celestial, del cielo", null]
+  "002050001003000": ["celestial, del cielo", null],
+  "002050001004000": ["celestial (cuerpo celestial)", null]
 },
 "ἐραυνάω": {
   "002055001001000": ["escudriñar, investigar, buscar", null]
@@ -1974,6 +2008,9 @@
 "ἐσχάτως": {
   "002089001001000": ["en las últimas (a punto de morir)", null]
 },
+"ἔσω": {
+  "002090001003000": ["dentro, interior (el hombre interior)", null]
+},
 "ἔσωθεν": {
   "002091001003000": ["por dentro, el interior", null]
 },
@@ -1984,7 +2021,7 @@
   "002100001001000": ["preparar", null]
 },
 "ἔτος": {
-  "002104001003000": ["algunos años después", null]
+  "002104001003000": ["año (al cabo de unos años)", null]
 },
 "εὖ": {
   "002105001001000": ["bien", null],
@@ -2014,6 +2051,9 @@
 },
 "εὔθετος": {
   "002122001001000": ["apto, adecuado, útil", null]
+},
+"εὐθύς": {
+  "002129001003000": ["recto (el camino recto)", null]
 },
 "εὐκαίρως": {
   "002134001001000": ["oportunamente, en buena ocasión", null]
@@ -2052,6 +2092,9 @@
 },
 "εφφαθα": {
   "002200001001000": ["¡ábrete!", "(palabra aramea; el Evangelio la traduce: 'ábrete')"]
+},
+"ἐχθές": {
+  "002201001002000": ["ayer (ayer y hoy = siempre)", null]
 },
 "ἐχθρός": {
   "002203001001000": ["enemigo, hostil", null]
@@ -2128,7 +2171,7 @@
 },
 "ἡμέρα": {
   "002259001003000": ["tiempo, días", null],
-  "002259001006000": ["día tras día, cada día", null],
+  "002259001006000": ["día (cada día, día tras día)", null],
   "002259001008000": ["día (cuarenta días)", null],
   "002259001009000": ["día (avanzado en días = anciano)", null],
   "002259001010000": ["día (noche y día = siempre)", null],
@@ -2142,7 +2185,8 @@
   "002290001001000": ["asombrarse, quedar sorprendido", null]
 },
 "θάνατος": {
-  "002294001001000": ["muerte", "fin de la vida"]
+  "002294001001000": ["muerte", "fin de la vida"],
+  "002294001003000": ["muerte (en peligro de muerte)", null]
 },
 "θάπτω": {
   "002296001002000": ["enterrar (a un padre); quizá, cuidarlo hasta que muera", null]
@@ -2259,7 +2303,7 @@
   "002403001001000": ["propio, suyo", null],
   "002403001002000": ["propio", null],
   "002403001004000": ["los suyos, su gente", null],
-  "002403001005000": ["en privado, aparte", null]
+  "002403001005000": ["propio, particular (en privado, a solas)", null]
 },
 "ἰδού": {
   "003615001008000": ["mira, mirad, he aquí", "llama la atención del que oye y da fuerza a lo que sigue"],
@@ -2277,7 +2321,7 @@
   "002428001007000": ["suficiente (hacer lo suficiente = contentar)", null]
 },
 "ἵλεως": {
-  "002439001002000": ["¡Dios no lo quiera!, ¡de ningún modo!", null]
+  "002439001002000": ["propicio (¡Dios no lo quiera!)", null]
 },
 "ἱμάς": {
   "002441001001000": ["correa", null]
@@ -2408,7 +2452,8 @@
   "002578001001000": ["bien", null],
   "002578001002000": ["bien", null],
   "002578001003000": ["bien, con razón", null],
-  "002578001004000": [null, "relativo a tener un estatus elevado, con la posible implicación de atractivo"]
+  "002578001004000": [null, "relativo a tener un estatus elevado, con la posible implicación de atractivo"],
+  "002578001007000": ["bien (ponerse bien = sanar)", null]
 },
 "κάμηλος": {
   "002579001001000": [null, "mamífero grande, cuadrúpedo; Camelus dromedarius y Camelus bactrianus; los bactrianos pueden alcanzar los 2 metros; los dromedarios son más grandes y tienen un color marrón-amarillento uniforme; los bactrianos son más oscuros; adecuado para la vida en áreas desérticas; almacenan el exceso de comida en sus jorobas, pueden estar sin beber agua durante largos períodos de tiempo; pueden hacer largos viajes a través de áreas secas; utilizado para montar y para llevar cargas pesadas y mover carruajes; su pelo trenzado para hacer tela, que es usada para hacer carpas o túnicas; su leche es utilizada como comida y bebida; símbolo de riqueza y comercio"]
@@ -2422,7 +2467,13 @@
 "καρδία": {
   "002592001001000": ["corazón, interior, mente", null],
   "002592001002000": ["corazón, centro", null],
+  "002592001003000": ["corazón (con el corazón traspasado = compungido)", null],
+  "002592001004000": ["corazón (tranquilizar el corazón = estar seguro)", null],
+  "002592001005000": ["corazón (endurecer el corazón)", null],
+  "002592001006000": ["corazón (ensanchar el corazón = mostrar afecto)", null],
   "002592001007000": ["corazón (meter en el corazón, llenar el corazón)", null],
+  "002592001008000": ["corazón (con el corazón rociado = purificado)", null],
+  "002592001009000": ["corazón (partir el corazón = causar mucha pena)", null],
   "002592001010000": ["corazón (guardar en el corazón)", null]
 },
 "καρπός": {
@@ -2440,9 +2491,17 @@
   "002601001010000": ["contra", null],
   "002601001011000": ["según, conforme a", null],
   "002601001012000": ["cada, por, de… en…", null],
-  "002601001016000": ["en privado, aparte", null],
+  "002601001015000": ["según (según la verdad)", null],
+  "002601001016000": ["en, según (en privado, a solas)", null],
   "002601001017000": ["ante, delante de", null],
-  "002601001022000": ["a solas", null]
+  "002601001018000": ["hasta (hasta lo más hondo = en extremo)", null],
+  "002601001019000": ["sobre (con la cabeza cubierta)", null],
+  "002601001020000": ["según (atender según razón = admitir una queja)", null],
+  "002601001021000": ["por (parte por parte = en detalle)", null],
+  "002601001022000": ["a, por (a solas)", null],
+  "002601001023000": ["ante (cara a cara)", null],
+  "002601001024000": ["hacia (correr hacia la meta)", null],
+  "002601001025000": ["según (según las apariencias)", null]
 },
 "καταβαίνω": {
   "002602001001000": ["bajar, descender", null]
@@ -2454,7 +2513,8 @@
   "002607001001000": ["bajada, ladera", "(derivado de καταβαίνω 'bajar') terreno en cuesta, por donde se baja"]
 },
 "καταβολή": {
-  "002609001001000": ["creación, fundación (del mundo)", null]
+  "002609001001000": ["creación, fundación (del mundo)", null],
+  "002609001002000": ["concepción (concebir un hijo)", null]
 },
 "καταγελάω": {
   "002613001001000": ["reírse, burlarse de", null]
@@ -2569,7 +2629,8 @@
 },
 "κεφαλή": {
   "002787001003000": ["cabeza (de ángulo = piedra angular)", null],
-  "002787001004000": ["cabeza (reclinar la cabeza)", null]
+  "002787001004000": ["cabeza (reclinar la cabeza)", null],
+  "002787001005000": ["cabeza (con la cabeza cubierta)", null]
 },
 "κλαίω": {
   "002813001001000": ["llorar, gemir, lamentar", null]
@@ -2581,7 +2642,8 @@
   "002819001001000": ["llanto", "llanto o gemido, sobre todo el ruido que hace quien llora"]
 },
 "κλάω": {
-  "002820001001000": ["partir (el pan)", null]
+  "002820001001000": ["partir (el pan)", null],
+  "002820001002000": ["partir (partir el pan)", "(expresión idiomática, literalmente: partir el pan) comer juntos; con este nombre los primeros cristianos designaron la Eucaristía (Hch 2,46; 20,7.11)"]
 },
 "κλέπτω": {
   "002827001001000": ["robar", null]
@@ -2593,7 +2655,8 @@
   "002830001001000": ["heredar, recibir, poseer", null]
 },
 "κλῆρος": {
-  "002833001001000": ["suerte (que se echa)", "piedra, trozo de cerámica o vara con una marca, que se echa para decidir algo al azar"]
+  "002833001001000": ["suerte (que se echa)", "piedra, trozo de cerámica o vara con una marca, que se echa para decidir algo al azar"],
+  "002833001006000": ["suerte (la suerte cae sobre alguien = sale elegido)", null]
 },
 "κλητός": {
   "002836001002000": ["llamado, invitado", null]
@@ -2637,7 +2700,8 @@
 },
 "κοίτη": {
   "002860001002000": [null, "(extensión figurativa del significado de κοίτη 'cama') unión de los esposos"],
-  "002860001003000": [null, "conducta sexual inmoral"]
+  "002860001003000": [null, "conducta sexual inmoral"],
+  "002860001004000": ["lecho, unión conyugal (concebir de un hombre)", null]
 },
 "κόκκος": {
   "002863001001000": ["grano, semilla", null]
@@ -2740,10 +2804,12 @@
   "002935001001000": ["juicio", "acto de juzgar si alguien es inocente o culpable y qué le corresponde"],
   "002935001003000": ["tribunal, juicio", null],
   "002935001005000": ["juicio, condena", "sentencia que declara a alguien culpable y merecedor de castigo"],
-  "002935001008000": ["juicio, motivo del juicio", null]
+  "002935001008000": ["juicio, motivo del juicio", null],
+  "002935001010000": ["juicio (caer bajo el juicio = ser condenado)", null]
 },
 "κρυπτός": {
   "002942001001000": ["oculto, secreto", null],
+  "002942001002000": ["oculto (el hombre oculto del corazón = el interior)", null],
   "002942001003000": ["información secreta, conocimiento secreto, misterios", null],
   "002942001004000": ["secreto, escondido (en lo secreto)", "relativo a no poder ser conocido por el público, pero sí ser evidente para algunos en el grupo o para los involucrados inmediatos"]
 },
@@ -2861,7 +2927,9 @@
   "003076001005000": ["Verbo, Palabra", "título de Jesucristo en el Evangelio de Juan, como revelación de Dios; recuerda la palabra con que Dios crea en Génesis 1 y habla por los profetas"],
   "003076001006000": ["cuenta, cuentas", null],
   "003076001007000": ["razón, motivo", null],
-  "003076001009000": ["apariencia", null]
+  "003076001009000": ["apariencia", null],
+  "003076001011000": ["palabra (la palabra corre = se difunde rápido)", null],
+  "003076001012000": ["cuenta (tener en cuenta = considerar)", null]
 },
 "λοιδορέω": {
   "003078001001000": ["insultar, injuriar", null]
@@ -2930,7 +2998,8 @@
 "μάχαιρα": {
   "003184001002000": ["espada, guerra, conflicto", "(extensión figurativa del significado de μάχαιρα 'espada')"],
   "003184001003000": ["espada, muerte violenta", "(extensión figurativa del significado de μάχαιρα 'espada') muerte por violencia o ejecución"],
-  "003184001004000": ["espada, discordia, violencia", null]
+  "003184001004000": ["espada, discordia, violencia", null],
+  "003184001005000": ["espada (llevar la espada = tener poder para castigar)", null]
 },
 "μάχομαι": {
   "003186001001000": ["discutir, disputar, pelear", "enfrentarse a alguien con dureza, de obra o de palabra"]
@@ -2991,12 +3060,18 @@
   "003223001001000": ["dividir, desunir", null],
   "003223001002000": ["repartir, distribuir", null]
 },
+"μέριμνα": {
+  "003224001002000": ["preocupación (echar las preocupaciones en Dios = confiar en él)", null]
+},
 "μεριμνάω": {
   "003225001001000": ["preocuparse, inquietarse", null]
 },
 "μέρος": {
   "003229001002000": ["lado, parte", null],
-  "003229001003000": ["región, territorio, comarca", null]
+  "003229001003000": ["región, territorio, comarca", null],
+  "003229001006000": ["parte (en parte)", null],
+  "003229001007000": ["parte (en parte)", null],
+  "003229001008000": ["parte (en parte, por un tiempo)", null]
 },
 "μεσόω": {
   "003238001001000": ["estar a la mitad", null]
@@ -3041,7 +3116,8 @@
 "μή": {
   "003278001002000": ["¿acaso…?", "abre una pregunta que espera un «no»"],
   "003278001003000": ["para que no, no sea que", "indica propósito negativo, a menudo implicando temor"],
-  "003278001004000": ["no", null]
+  "003278001004000": ["no", null],
+  "003278001006000": ["no (no ir más allá de lo escrito)", null]
 },
 "μήγε": {
   "003279001001000": ["si no, de lo contrario", null]
@@ -3063,7 +3139,8 @@
   "003305001001000": ["pequeño, poco", null],
   "003305001005000": ["pequeño, corto (en estatura o distancia)", null],
   "003305001006000": ["menor, más joven", null],
-  "003305001007000": ["pequeño, poco importante", null]
+  "003305001007000": ["pequeño, poco importante", null],
+  "003305001008000": ["pequeño, poco (dentro de poco)", null]
 },
 "μίλιον": {
   "003307001001000": ["milla", "una milla romana: mil pasos, cerca de un kilómetro y medio"]
@@ -3286,6 +3363,7 @@
 "ὄνομα": {
   "003593001003000": ["nombre, fama", null],
   "003593001004000": ["en calidad de, por ser", null],
+  "003593001005000": ["nombre (pronunciar el nombre del Señor = ser su adorador)", null],
   "003593001006000": ["en nombre de, en el nombre de", "con la autoridad de alguien, o invocándolo"],
   "003593001007000": ["nombre (rechazar el nombre = insultar)", null]
 },
@@ -3353,7 +3431,8 @@
   "003645001001000": ["bailar, danzar", "mover el cuerpo con ritmo, por lo general al son de la música"]
 },
 "ὅς": {
-  "003646001001000": ["que, quien, el que, el cual, lo que", null]
+  "003646001001000": ["que, quien, el que, el cual, lo que", null],
+  "003646001002000": ["que (que es = es decir)", null]
 },
 "ὀσμή": {
   "003651001001000": ["olor, fragancia", null]
@@ -3415,13 +3494,15 @@
 "οὐρανός": {
   "003677001003000": ["cielo, Dios (dicho con reverencia)", null],
   "003677001004000": ["cielo (el cielo y la tierra = el universo)", null],
-  "003677001005000": ["cielo (aves del cielo)", null]
+  "003677001005000": ["cielo (aves del cielo)", null],
+  "003677001007000": ["cielo (bajo el cielo = en la tierra)", null]
 },
 "οὖς": {
   "003680001001000": ["oído, oreja", null],
   "003680001002000": ["oído, acción de oír", null],
   "003680001003000": ["oído (al oído = en secreto)", null],
   "003680001004000": ["oído (hablar al oído)", null],
+  "003680001005000": ["oído (taparse los oídos = negarse a escuchar)", null],
   "003680001006000": ["oído (poner en los oídos = escuchar bien)", null],
   "003680001007000": ["oído (poner en los oídos = no olvidar)", null],
   "003680001008000": ["oído (ser duro de oído)", null]
@@ -3430,7 +3511,8 @@
   "003682001001000": [null, "indica expresiones coordinadas negativizadas (combinación de la partícula negativa οὐ 'no', y la conjunción postpositiva τέ 'y')"]
 },
 "οὗτος": {
-  "003683001001000": ["este, esta, esto", null]
+  "003683001001000": ["este, esta, esto", null],
+  "003683001002000": ["esto (esto es = es decir)", null]
 },
 "οὕτω": {
   "003684001001000": ["así, de este modo", null],
@@ -3479,6 +3561,9 @@
   "003720001002000": ["hijo, niño", null],
   "003720001003000": ["siervo, criado", null]
 },
+"παλαιός": {
+  "003723001004000": ["viejo (el hombre viejo)", null]
+},
 "παλιγγενεσία": {
   "003727001001000": ["regeneración, nuevo nacimiento", "cambio completo de vida, por el que uno nace de nuevo; en Tt 3,5, el del bautismo"],
   "003727001002000": ["regeneración, mundo nuevo", null]
@@ -3500,7 +3585,7 @@
   "003746001005000": ["para, ante", null],
   "003746001006000": ["a los ojos de, a juicio de", null],
   "003746001009000": ["con, junto a, en casa de", null],
-  "003746001013000": ["los suyos, sus parientes", null]
+  "003746001013000": ["junto a (los de junto a él = los suyos)", null]
 },
 "παραβαίνω": {
   "003747001001000": ["transgredir, desobedecer, quebrantar", null]
@@ -3510,7 +3595,8 @@
 },
 "παραβολή": {
   "003753001002000": ["figura, símbolo", null],
-  "003753001003000": ["parábola (proponer una parábola)", null]
+  "003753001003000": ["parábola (proponer una parábola)", null],
+  "003753001004000": ["parábola, figura (en figura)", null]
 },
 "παράγω": {
   "003757001001000": ["pasar, seguir adelante", null]
@@ -3628,7 +3714,7 @@
 "πᾶς": {
   "003858001001000": ["todo, cada, entero", null],
   "003858001002000": ["alguno, cualquiera, cualquier cosa", null],
-  "003858001006000": ["continuamente, siempre", "(expresión idiomática, literalmente: 'a través de todo') en todo momento, de manera constante"],
+  "003858001006000": ["todo (en todo tiempo = siempre)", "(expresión idiomática, literalmente: 'a través de todo') en todo momento, de manera constante"],
   "003858001007000": ["todo (todo el tiempo = siempre)", null]
 },
 "πάσχα": {
@@ -3642,7 +3728,8 @@
   "003864001001000": [null, "el padre, natural o adoptivo"],
   "003864001003000": ["padre, antepasado", null],
   "003864001004000": [null, "(título de Dios) el que une la autoridad divina y el cuidado de los suyos"],
-  "003864001008000": ["padre (aquel a quien uno sigue e imita)", null]
+  "003864001008000": ["padre (aquel a quien uno sigue e imita)", null],
+  "003864001009000": ["padre (reunirse con sus padres = ser sepultado)", null]
 },
 "παχύνομαι": {
   "003877001001000": ["embotarse, hacerse insensible", null]
@@ -3711,6 +3798,9 @@
 "περισσεύω": {
   "003958001002000": ["dar en abundancia; (en pasiva) tener de sobra", null],
   "003958001004000": ["superar, sobrepasar", "ser mucho mayor que otra cosa"]
+},
+"περισσός": {
+  "003959001006000": ["excesivo, sobrado (en extremo)", null]
 },
 "περισσότερον": {
   "003959001005000": ["todavía más, mucho más", null]
@@ -3821,8 +3911,10 @@
   "004054001004000": ["espíritu, fantasma", null],
   "004054001005000": ["espíritu, interior del hombre", null],
   "004054001007000": ["viento, soplo", null],
-  "004054001012000": ["entregar el espíritu, morir", null],
-  "004054001013000": ["pobre de espíritu, humilde", null]
+  "004054001011000": ["espíritu (ferviente de espíritu)", null],
+  "004054001012000": ["espíritu (entregar el espíritu = morir)", null],
+  "004054001013000": ["espíritu (pobre de espíritu = humilde)", null],
+  "004054001014000": ["espíritu (proponerse en el espíritu = decidir)", null]
 },
 "πνέω": {
   "004057001001000": ["soplar", "moverse el aire con cierta rapidez, sin decir con cuánta fuerza"]
@@ -3919,9 +4011,14 @@
   "004123001002000": ["cáliz, copa (apartar el cáliz)", null],
   "004123001003000": ["cáliz, copa (beber el cáliz = sufrir)", null]
 },
+"ποῦ": {
+  "004128001003000": ["¿dónde? (¿dónde quedará?)", null]
+},
 "πούς": {
+  "004130001002000": ["pie (lavar los pies = dar hospitalidad)", null],
   "004130001003000": ["pie (lavar los pies = servir con humildad)", null],
-  "004130001004000": [null, "(expresión idiomática, literalmente: 'poner a los pies de alguien') presentar algo a alguien que se considera que tiene un estatus o posición superior"],
+  "004130001004000": ["pie (poner a los pies de = entregar a)", "(expresión idiomática, literalmente: 'poner a los pies de alguien') presentar algo a alguien que se considera que tiene un estatus o posición superior"],
+  "004130001005000": ["pie (andar por sendas rectas = vivir rectamente)", null],
   "004130001006000": ["pie (estrado de los pies = sometido)", null]
 },
 "πρᾶγμα": {
@@ -3950,6 +4047,7 @@
 },
 "πρό": {
   "004153001001000": ["delante de, ante", null],
+  "004153001004000": ["ante, delante de (a la puerta = muy pronto)", null],
   "004153001006000": ["delante de, ante", null]
 },
 "προάγω": {
@@ -3989,7 +4087,9 @@
   "004214001008000": ["para, a fin de", null],
   "004214001009000": ["que lleva a, que acaba en", null],
   "004214001016000": ["contra", null],
+  "004214001017000": ["con, en comparación con", null],
   "004214001018000": ["por (por un tiempo)", null],
+  "004214001019000": ["contra (dar coces contra el aguijón)", null],
   "004214001021000": ["a (al oído = en secreto)", null],
   "004214001022000": ["a (hablar al oído)", null]
 },
@@ -4055,10 +4155,12 @@
   "004288001002000": ["rostro, aspecto", null],
   "004288001005000": ["presencia", null],
   "004288001006000": ["delante de, ante", null],
+  "004288001007000": ["cara (cara a cara)", null],
   "004288001008000": ["cara, apariencia (mirar la cara = juzgar por las apariencias)", null],
   "004288001009000": ["faz, presencia (ante la faz de = delante de)", null],
   "004288001010000": ["rostro (afirmar el rostro = decidir con firmeza)", null],
-  "004288001012000": ["cara, persona (hacer acepción de personas)", null]
+  "004288001012000": ["cara, persona (hacer acepción de personas)", null],
+  "004288001013000": ["rostro, persona (admirar el rostro = adular)", null]
 },
 "προϋπάρχω": {
   "004294001001000": ["estar antes, ser antes", null]
@@ -4295,7 +4397,8 @@
   "004599001001000": ["compadecerse, conmoverse, tener compasión", "sentir una compasión profunda por alguien"]
 },
 "σπλάγχνον": {
-  "004600001003000": ["entrañas, compasión, ternura", "gran afecto y compasión por alguien"]
+  "004600001003000": ["entrañas, compasión, ternura", "gran afecto y compasión por alguien"],
+  "004600001005000": ["entrañas, corazón (estrecho de corazón = sin afecto)", null]
 },
 "σπουδαίως": {
   "004608001001000": ["con empeño, con diligencia", "(derivado de σπουδή 'empeño') con un esfuerzo intenso para lograr algo"],
@@ -4304,7 +4407,8 @@
 "σπουδή": {
   "004609001001000": ["prisa, diligencia", "rapidez y empeño con que se hace algo"],
   "004609001002000": ["diligencia, empeño, esfuerzo", "esfuerzo e interés intensos al hacer algo"],
-  "004609001003000": ["solicitud, interés, entrega", "deseo grande de hacer algo, con disposición a esforzarse por ello"]
+  "004609001003000": ["solicitud, interés, entrega", "deseo grande de hacer algo, con disposición a esforzarse por ello"],
+  "004609001004000": ["empeño, diligencia (poner todo empeño)", null]
 },
 "στάσις": {
   "004615001001000": ["sedición, revuelta, insurrección", "levantamiento abierto contra la autoridad, para derrocarla o para oponerse por completo a lo que manda"],
@@ -4350,7 +4454,11 @@
 "στόμα": {
   "004653001002000": ["boca, palabra", "(extensión figurativa del significado de στόμα 'boca') lo que se dice, o la acción de hablar"],
   "004653001003000": ["boca (recobrar el habla)", null],
-  "004653001004000": ["boca, palabra, testimonio", null]
+  "004653001004000": ["boca, palabra, testimonio", null],
+  "004653001006000": ["boca (de viva voz)", null],
+  "004653001007000": ["boca (abrir la boca = hablar con franqueza)", null],
+  "004653001008000": ["boca (cerrar la boca = hacer callar)", null],
+  "004653001009000": ["boca (cerrar la boca de los leones)", null]
 },
 "στράτευμα": {
   "004656001002000": ["tropa, soldados", null]
@@ -4427,6 +4535,9 @@
 "συμφωνέω": {
   "004761001001000": ["ponerse de acuerdo con, convenir", null]
 },
+"σύν": {
+  "004767001003000": ["con (con la mano de = por medio de)", null]
+},
 "συνάγω": {
   "004768001004000": ["reunirse, juntarse", null]
 },
@@ -4448,7 +4559,8 @@
   "004797001002000": ["Sanedrín, consejo supremo de los judíos", null]
 },
 "συνείδησις": {
-  "004798001001000": ["conciencia, conocimiento", "hecho de saber algo o de darse cuenta de ello"]
+  "004798001001000": ["conciencia, conocimiento", "hecho de saber algo o de darse cuenta de ello"],
+  "004798001003000": ["conciencia (tener la conciencia cauterizada = no sentir remordimiento)", null]
 },
 "σύνειμι": {
   "004799001001000": ["reunirse, juntarse", null]
@@ -4511,6 +4623,9 @@
 "σῴζω": {
   "004886001001000": ["salvar, rescatar, librar", "librar a alguien de un peligro y devolverle la seguridad y el bien que tenía"],
   "004886001003000": ["salvar, sanar, curar", null]
+},
+"σῶμα": {
+  "004887001007000": ["cuerpo (salir del cuerpo = morir)", null]
 },
 "σωτήρ": {
   "004894001001000": ["salvador, libertador", null]
@@ -4583,7 +4698,8 @@
 },
 "τέλος": {
   "004955001004000": ["fin, extremo (hasta el extremo = del todo)", null],
-  "004955001005000": ["impuesto, tributo", null]
+  "004955001005000": ["impuesto, tributo", null],
+  "004955001006000": ["fin (en fin, por último)", null]
 },
 "τελώνης": {
   "004956001001000": ["publicano, recaudador de impuestos", null]
@@ -4649,6 +4765,16 @@
 "τοσοῦτος": {
   "005017001001000": [null, "relativo a una cantidad de objetos o eventos, que supera considerablemente las expectativas normales"],
   "005017001002000": [null, "relativo a una cantidad que supera considerablemente las expectativas normales"]
+},
+"τοὔνομα": {
+  "003593001005000": ["nombre (pronunciar el nombre del Señor = ser su adorador)", null]
+},
+"τράπεζα": {
+  "005020001004000": ["mesa (participar de la mesa de)", null],
+  "005020001005000": ["mesa (servir a las mesas)", null]
+},
+"τράχηλος": {
+  "005025001002000": ["cuello (exponer el cuello = arriesgar la vida)", null]
 },
 "τρέμω": {
   "005029001001000": ["temblar, estremecerse, sacudirse", null]
@@ -4739,7 +4865,9 @@
   "005147001001000": ["sueño", "estado de quien duerme"]
 },
 "ὑπό": {
-  "005148001001000": ["debajo de, bajo", null]
+  "005148001001000": ["debajo de, bajo", null],
+  "005148001006000": ["bajo (caer bajo el juicio = ser condenado)", null],
+  "005148001007000": ["bajo (bajo el cielo = en la tierra)", null]
 },
 "ὑποδείκνυμι": {
   "005152001001000": ["mostrar, enseñar, dar a conocer", null]
@@ -4932,10 +5060,12 @@
   "005382001001000": ["mano", null],
   "005382001003000": ["mano, poder", null],
   "005382001004000": ["mano, poder", "(extensión figurativa del significado de χείρ 'mano') poder o control que alguien ejerce"],
-  "005382001005000": ["entregar en manos de", null],
-  "005382001008000": ["echar mano a, prender, detener", null],
+  "005382001005000": ["mano (entregar en manos de)", null],
+  "005382001006000": ["mano (por mano de = por medio de)", null],
+  "005382001007000": ["mano (manos humanas = hombres)", null],
+  "005382001008000": ["mano (echar mano a = prender)", null],
   "005382001009000": ["mano (poner la mano en el arado)", null],
-  "005382001010000": ["echar mano a, prender, detener", null]
+  "005382001010000": ["mano (extender las manos sobre = prender)", null]
 },
 "χιλίαρχος": {
   "005391001001000": ["tribuno, jefe de mil soldados", null]
@@ -4945,6 +5075,9 @@
 },
 "χολάω": {
   "005405001001000": [null, "tener un fuerte sentimiento de disgusto y antagonismo como resultado de un agravio real o supuesto"]
+},
+"χολή": {
+  "005406001002000": ["hiel (en hiel de amargura = lleno de envidia)", null]
 },
 "χορός": {
   "005409001001000": ["danza, baile", null]
@@ -5002,7 +5135,11 @@
 "ψυχή": {
   "005475001001000": ["alma, interior, corazón, ser", "el interior de la persona, con el que piensa, quiere y siente"],
   "005475001003000": ["alma, vida, persona", null],
+  "005475001005000": ["alma (atormentar el alma = llenarse de angustia)", null],
+  "005475001006000": ["alma, ánimo (irritar los ánimos = poner en contra)", null],
+  "005475001007000": ["alma, ánimo (desfallecer de ánimo = desanimarse)", null],
   "005475001008000": ["alma, vida (salvar la vida)", null],
+  "005475001009000": ["vida (entregar la vida = arriesgarla)", null],
   "005475001010000": ["vida, alma (salvar la vida)", null],
   "005475001011000": ["alma (traspasada de dolor)", null],
   "005475001012000": ["vida (dar la vida)", null]
@@ -5015,7 +5152,8 @@
   "005487001002000": ["dolores, gran sufrimiento", "(extensión figurativa del significado de ὠδίν 'dolor de parto') sufrimiento muy intenso, como el del parto"]
 },
 "ὥρα": {
-  "005492001004000": ["hora (hora avanzada = tarde)", null]
+  "005492001004000": ["hora (hora avanzada = tarde)", null],
+  "005492001005000": ["hora (hasta esta hora = hasta ahora)", null]
 },
 "ὡς": {
   "005495001001000": ["como", null],
