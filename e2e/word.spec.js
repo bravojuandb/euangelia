@@ -28,7 +28,7 @@ test("a Greek word opens its card, and the rest of the verse still marks it", as
 
   // The other senses are folded.
   await expect(card(page).locator(".word-senses")).toBeHidden();
-  await card(page).getByText(/^Otros sentidos \(\d+\)$/).click();
+  await card(page).getByText(/^Otros sentidos en los Evangelios \(\d+\)$/).click();
   await expect(card(page).locator(".word-senses")).toBeVisible();
 
   // Another word takes its place; the same one closes it.
@@ -45,6 +45,27 @@ test("a Greek word opens its card, and the rest of the verse still marks it", as
   await expect(page.locator("#verse-1-14.is-target")).toBeVisible();
   await page.locator("#verse-1-13 .latin-text").click();
   await expect(page.locator("#verse-1-13.is-target")).toBeVisible();
+});
+
+test("each of the other senses has a verse of the Gospels, and its link goes there", async ({ page }) => {
+  await page.goto("/#es/john/2/4");
+  await word(page, 2, 4, 9).click();
+  await expect(card(page)).toContainText("γυνή");
+  await card(page).getByText("Otros sentidos en los Evangelios (3)").click();
+  const senses = card(page).locator(".word-senses li");
+  await expect(senses).toHaveCount(3);
+  await expect(senses.locator(".word-example")).toHaveCount(3);
+  // "To touch a woman" is only in the First Epistle to the Corinthians.
+  await expect(card(page)).not.toContainText("tocar mujer");
+  await expect(senses.first()).toContainText("esposa · Mt 1, 20");
+
+  // Another Gospel opens at the verse, and the card closes.
+  await senses.first().getByRole("link", { name: "Mt 1, 20" }).click();
+  await expect(page.locator("#verse-1-20.is-target")).toBeInViewport();
+  await expect(page.locator("#verse-1-20 .greek-text")).toContainText("Μαρίαν τὴν γυναῖκά σου");
+  await expect(card(page)).toHaveCount(0);
+  await page.goBack();
+  await expect(page.locator("#verse-2-4.is-target")).toBeInViewport();
 });
 
 test("a verse is plain text until it is visited, and its first click opens the right word", async ({ page }) => {

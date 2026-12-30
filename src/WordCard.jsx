@@ -53,10 +53,17 @@ function bare(word) {
   return word.replace(/^[^\p{L}]+|[^\p{L}\p{M}]+$/gu, "");
 }
 
-function Sense({ sense: [glosses, definition, source], words }) {
+// `example` (optional): the link to a verse that has the sense.
+function Sense({ sense: [glosses, definition, source], words, example }) {
   return (
     <>
-      {glosses && <p className="word-glosses">{glosses}</p>}
+      {(glosses || example) && (
+        <p className="word-glosses">
+          {glosses}
+          {glosses && example && " · "}
+          {example}
+        </p>
+      )}
       {definition && <p className="word-definition">{definition}</p>}
       {/* Those of the dictionary as it is need no mark: the foot of the card names it. */}
       {source && <p className="word-source">{source === 1 ? words.own : words.adapted}</p>}
@@ -79,19 +86,37 @@ function NoteText({ text, catechism }) {
   });
 }
 
-function Entry({ data, row, word, lang, words, onUnfold }) {
+// `example`: a verse as in its address, "matthew/1/20".
+function Example({ example, lang, referenceTo }) {
+  const [gospel, chapter, verse] = example.split("/");
+  return (
+    <a className="word-example" href={`#${example}`} lang={lang}>
+      {referenceTo(gospel, Number(chapter), Number(verse))}
+    </a>
+  );
+}
+
+function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
   const lemma = data.words.lemmas[data.words.verses[row.index][2 * word]];
   const parsing = data.words.parsings[data.words.verses[row.index][2 * word + 1]];
   const senses = data.lexicon[lemma];
   // Its senses here: one, several, or none where the dictionary is silent.
   const here = [data.senses[row.index][word]].flat().filter(Boolean);
-  const others = senses.filter((_, i) => !here.includes(i + 1));
+  // The others the Gospels have, each with a verse.
+  const examples = data.examples[lemma];
+  const others = senses
+    .map((sense, i) => ({ sense, example: examples[i], n: i + 1 }))
+    .filter(({ example, n }) => example && !here.includes(n));
   const note = data.notes?.places[row.gospel]?.[`${row.chapter}:${row.verse}`]?.[lemma];
   const list = (
     <ol className="word-senses">
-      {others.map((sense, i) => (
-        <li key={i}>
-          <Sense sense={sense} words={words} />
+      {others.map(({ sense, example, n }) => (
+        <li key={n}>
+          <Sense
+            sense={sense}
+            words={words}
+            example={<Example example={example} lang={lang} referenceTo={referenceTo} />}
+          />
         </li>
       ))}
     </ol>
@@ -160,14 +185,15 @@ function Entry({ data, row, word, lang, words, onUnfold }) {
 }
 
 // The card of a Greek word: what form it is, what it means in its verse, and
-// what else it can mean. Beside the word, or at the foot of a phone's screen.
+// what else it can mean in the Gospels. Beside the word, or at the foot of a phone's screen.
 // It does not block the page: another word opens its own card at once.
 // `row`: { gospel, chapter, verse, index }; `word`: its number in the verse;
-// `text`: the word as printed; `reference`: "Jn 1,1"; `data`, `error`: from
+// `text`: the word as printed; `reference`: "Jn 1,1"; `referenceTo(gospel,
+// chapter, verse)`: the same for another verse; `data`, `error`: from
 // useWordData (data.js); `words`: UI[lang].word; `coveredTop()`: how far down
 // the window the nav and column headers reach; `onClose(back)`: closes it, and
 // goes back to the word if `back`.
-export function WordCard({ row, word, text, reference, lang, data, error, words, coveredTop, onClose }) {
+export function WordCard({ row, word, text, reference, referenceTo, lang, data, error, words, coveredTop, onClose }) {
   const ref = useRef(null);
   const anchor = () => document.querySelector(`#verse-${row.chapter}-${row.verse} [data-word="${word}"]`);
 
@@ -261,7 +287,15 @@ export function WordCard({ row, word, text, reference, lang, data, error, words,
         </button>
       </header>
       {data ? (
-        <Entry data={data} row={row} word={word} lang={lang} words={words} onUnfold={reveal} />
+        <Entry
+          data={data}
+          row={row}
+          word={word}
+          lang={lang}
+          words={words}
+          referenceTo={referenceTo}
+          onUnfold={reveal}
+        />
       ) : (
         <p className="word-status" role="status">
           {error ? words.error : words.loading}

@@ -336,6 +336,41 @@ test("each Greek word points to senses of its headword", () => {
   assert.ok(known / total > 0.95, `${known} of ${total} words have a sense`);
 });
 
+test("the senses of the Gospels have a verse to show them", () => {
+  const examples = readJSON("lexicon/examples.json");
+  assert.deepEqual(Object.keys(examples), Object.keys(lexicon.en));
+  // The senses of each headword in each verse: "matthew/1/20 γυνή" → {2}.
+  const found = new Map();
+  for (const gospel of GOSPEL_IDS) {
+    const { verses, words, senses } = gospels[gospel];
+    for (const [i, verse] of senses.entries()) {
+      for (const [w, entry] of verse.entries()) {
+        const headword = words.lemmas[words.verses[i][2 * w]];
+        const key = `${gospel}/${verses[i].join("/")} ${headword}`;
+        found.set(key, new Set([...(found.get(key) ?? []), ...[entry].flat()]));
+      }
+    }
+  }
+  const used = new Set([...found].flatMap(([key, senses]) => [...senses].map((n) => `${key.split(" ")[1]} ${n}`)));
+  for (const [headword, verses] of Object.entries(examples)) {
+    assert.equal(verses.length, lexicon.en[headword].length, headword);
+    assert.ok(verses.some(Boolean), `${headword}: no sense has a verse`);
+    for (const [i, verse] of verses.entries()) {
+      const where = `${headword} ${i + 1}: ${verse}`;
+      // The dictionary does not place those of "to be": they were chosen by hand.
+      if (headword === "εἰμί") {
+        assert.ok(found.has(`${verse} ${headword}`), where);
+      } else if (verse === null) {
+        assert.ok(!used.has(`${headword} ${i + 1}`), where);
+      } else {
+        assert.ok(found.get(`${verse} ${headword}`)?.has(i + 1), where);
+      }
+    }
+  }
+  // "To take a wife", in the question of the Sadducees.
+  assert.equal(examples["γυνή"][3], "mark/12/20");
+});
+
 test("known words have the right sense", () => {
   // The glosses of a word, or its definitions.
   const sense = (gospel, chapter, verse, w, text = 0) => {
@@ -363,6 +398,10 @@ test("known words have the right sense", () => {
   assert.deepEqual(sense("luke", 18, 14, 4), ["to justify, to make righteous"]);
   assert.deepEqual(sense("john", 17, 6, 3), ["name"]);
   assert.deepEqual(sense("john", 8, 9, 20, 1), ["Jesus Christ of Nazareth"]);
+  // "And the tables he overthrew", and "convicted by their conscience", which
+  // the dictionary's edition lacks.
+  assert.deepEqual(sense("john", 2, 15, 25), ["to overturn, to overthrow"]);
+  assert.deepEqual(sense("john", 8, 9, 6), ["conscience, moral sensitivity"]);
 });
 
 test("each Catholic note belongs to a word of its verse, and its links exist", () => {

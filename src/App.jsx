@@ -406,12 +406,12 @@ function App() {
   }, [noteIsOpen]);
 
   // "Mt 5, 14-16" in the interface language.
-  function passageReference(start, end) {
+  function passageReference(start, end, gospel = shownGospel) {
     const [c1, v1] = start;
     const [c2, v2] = end;
     const ref =
       c1 !== c2 ? `${c1}:${v1}-${c2}:${v2}` : v1 !== v2 ? `${c1}:${v1}-${v2}` : `${c1}:${v1}`;
-    return `${words.books[shownGospel]} ${words.reference(ref)}`;
+    return `${words.books[gospel]} ${words.reference(ref)}`;
   }
 
   const notes = notesByRow && {
@@ -719,6 +719,7 @@ function App() {
             [shownWord.chapter, shownWord.verse],
             [shownWord.chapter, shownWord.verse],
           )}
+          referenceTo={(gospel, ...verse) => passageReference(verse, verse, gospel)}
           lang={currentVernacular.lang}
           data={wordData.data}
           error={wordData.error}

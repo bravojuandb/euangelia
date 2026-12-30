@@ -1830,6 +1830,11 @@
   font-size: 1rem;
 }
 
+.word-example {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
 .word-credits {
   margin-top: 12px;
   padding-top: 8px;
