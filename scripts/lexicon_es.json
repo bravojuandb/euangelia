@@ -4560,6 +4560,7 @@
 },
 "συνείδησις": {
   "004798001001000": ["conciencia, conocimiento", "hecho de saber algo o de darse cuenta de ello"],
+  "004798001002000": ["conciencia, sensibilidad moral", null],
   "004798001003000": ["conciencia (tener la conciencia cauterizada = no sentir remordimiento)", null]
 },
 "σύνειμι": {

@@ -38,7 +38,7 @@ Every verse has its own address, such as `#john/3/16`, which you can share: whoe
 Click or tap a word of the Greek text, and a card opens beside it, or at the foot of a phone's screen:
 
 - its dictionary form and its parsing, in the six languages of the interface;
-- what it means in that verse, where the dictionary tells, and its other senses in the New Testament;
+- what it means in that verse, where the dictionary tells, and its other senses in the Gospels, each with a link to a verse that has it;
 - on some words that matter to the faith, a note on how the Church reads them, with links to the Catechism (in Spanish only for now);
 - a link to the word in the great dictionaries of ancient Greek, at [Logeion](https://logeion.uchicago.edu/).
 
@@ -119,7 +119,7 @@ You need Node.js 20.19 or later. The site is built with the version in [.node-ve
 
 The code is under the MIT license, in [LICENSE](LICENSE). Each text keeps the license of its source, as listed under [Text sources](#text-sources).
 
-The dictionary is the exception to keep in mind when reusing the repository: the files made from it, `public/data/lexicon/en.json`, `es.json` and `fr.json` and `public/data/<gospel>/senses.json`, and the rewordings in `scripts/lexicon_{en,es,fr}.json`, are under CC BY-SA 4.0, not MIT. Whoever adapts them must share the result under the same license.
+The dictionary is the exception to keep in mind when reusing the repository: the files made from it, `public/data/lexicon/en.json`, `es.json`, `fr.json` and `examples.json` and `public/data/<gospel>/senses.json`, and the rewordings in `scripts/lexicon_{en,es,fr}.json`, are under CC BY-SA 4.0, not MIT. Whoever adapts them must share the result under the same license.
 
 The typeface is [EB Garamond](https://github.com/octaviopardo/EBGaramond12), under the SIL Open Font License 1.1, installed from [Fontsource](https://fontsource.org/fonts/eb-garamond). The [third-party notices](public/THIRD-PARTY-NOTICES.txt) give the full terms.
 

@@ -137,8 +137,8 @@ export function useCatena(gospel, wanted, lang) {
 
 // What the card of a Greek word needs, loaded when the first one is opened:
 // the headword, parsing and sense of each word of the Gospel, the dictionary
-// in the reader's language or in English, and the Catholic notes where there
-// are any (docs/data.md). `opened` names the word opened, or is null: opening
+// in the reader's language or in English, a verse for each of its senses, and
+// the Catholic notes where there are any (docs/data.md). `opened` names the word opened, or is null: opening
 // another retries a download that failed.
 export function useWordData(gospel, lang, opened) {
   const [loaded, setLoaded] = useState({});
@@ -157,11 +157,12 @@ export function useWordData(gospel, lang, opened) {
       request(gospel, "words"),
       request(gospel, "senses"),
       request("lexicon", lexiconLang),
+      request("lexicon", "examples"),
       WORD_NOTE_LANGUAGES.includes(lang) ? request("lexicon", `notes.${lang}`) : null,
     ]).then(
-      ([words, senses, lexicon, notes]) => {
+      ([words, senses, lexicon, examples, notes]) => {
         if (!cancelled) {
-          setLoaded((previous) => ({ ...previous, [key]: { words, senses, lexicon, lexiconLang, notes } }));
+          setLoaded((previous) => ({ ...previous, [key]: { words, senses, lexicon, lexiconLang, examples, notes } }));
           setFailed(null);
         }
       },

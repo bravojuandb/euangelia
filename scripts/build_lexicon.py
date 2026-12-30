@@ -17,6 +17,9 @@ written here are under that license too:
       {"chapter:verse": {headword: index in notes}}}}. In a text, {500} is a
       number of the Catechism, and *…* is in italics. These notes do not come
       from the dictionary, and are not under its license
+  public/data/lexicon/examples.json
+      {headword: ["matthew/1/20", …]}: a verse of the Gospels that has each
+      sense, in the order of the files above, or null where none has it
   public/data/<gospel>/senses.json
       one list per verse, in the order of verses.json, with one entry per
       Greek word: the number of its sense there, counted from 1; a list of
@@ -118,8 +121,21 @@ OWN_ENTRIES = {
     },
 }
 
+# A verse for each sense of an entry above whose places are not known.
+OWN_EXAMPLES = {
+    "εἰμί": [
+        "matthew/3/17",  # "this is my beloved Son"
+        "matthew/2/15",  # "and he was there until the death of Herod"
+        "matthew/22/23",  # "who say there is no resurrection"
+        "matthew/24/3",  # "when shall these things be?"
+        "matthew/9/13",  # "learn what this meaneth"
+        "matthew/5/3",  # "theirs is the kingdom of heaven"
+    ],
+}
+
 # Senses added to an entry of the dictionary, after its own. The word alone
 # does not tell the degree: Lot is Abraham's ἀδελφός, and his nephew (Gen 13:8).
+# In John 2:15 the dictionary's edition has ἀνέτρεψεν, from another verb.
 ADDED_SENSES = {
     "ἀδελφός": {
         "en": ("brother, relative", "a man of the same family, a brother or another relative; the word alone "
@@ -136,6 +152,11 @@ ADDED_SENSES = {
                "dice el grado"),
         "fr": ("sœur, parente", "femme de la même famille, sœur ou autre parente ; le mot seul ne dit pas le "
                "degré"),
+    },
+    "ἀναστρέφω": {
+        "en": ("to overturn, to overthrow", "to turn over, or throw to the ground, what was standing"),
+        "es": ("volcar, derribar", "poner boca abajo o echar por tierra lo que estaba en pie"),
+        "fr": ("renverser", "retourner ou jeter à terre ce qui était debout"),
     },
 }
 
@@ -190,6 +211,8 @@ MOVED = [
     ("κρίνω", "john 8:15,16", [6]),  # "you judge according to the flesh", not "to make up one's mind"
     ("υἱός", "john 19:26", [1]),  # "behold thy son", not "my dear friend"
     ("καλῶς", "mark 16:18", [7]),  # "and they shall recover", and not "well" in general as well
+    ("ἀναστρέφω", "john 2:15", [ADDED]),
+    ("συνείδησις", "john 8:9", [2]),  # "convicted by their conscience", which the dictionary's edition lacks
     ("καρδία", "john 12:40", [5], 0),  # "he hath hardened their heart"; then "nor understand with their heart", 1
 ]
 
@@ -525,6 +548,41 @@ def move_senses(gospels, senses, lexicon):
                 raise SystemExit(f"{lemma}: nothing to move in {gospel} {chapter}:{verse}")
 
 
+def examples_of(gospels, senses, lexicon):
+    """A verse for each sense of each headword, or None where no Gospel has it.
+
+    The first one, but rather one where the word has that sense alone, and
+    where it is said only once.
+    """
+    best = {}
+    for gospel, verses in gospels.items():
+        for words, found in zip(verses, senses[gospel], strict=True):
+            times = collections.Counter(lemma for lemma, _ in words)
+            for (lemma, place), entry in zip(words, found, strict=True):
+                listed = entry if isinstance(entry, list) else [entry]
+                doubt = (len(listed) > 1, times[lemma] > 1)
+                for sense in filter(None, listed):
+                    if (lemma, sense) not in best or doubt < best[lemma, sense][0]:
+                        best[lemma, sense] = doubt, f"{gospel}/{place[1]}/{place[2]}"
+    examples = {
+        lemma: [best.get((lemma, sense), (None, None))[1] for sense in range(1, len(listed) + 1)]
+        for lemma, listed in lexicon.items()
+    }
+    present = {
+        (lemma, f"{gospel}/{place[1]}/{place[2]}")
+        for gospel, verses in gospels.items() for verse in verses for lemma, place in verse
+    }
+    for lemma, given in OWN_EXAMPLES.items():
+        if any(examples[lemma]) or len(given) != len(examples[lemma]):
+            raise SystemExit(f"{lemma}: its examples do not match its senses")
+        if wrong := [verse for verse in given if (lemma, verse) not in present]:
+            raise SystemExit(f"{lemma}: not in {wrong}")
+        examples[lemma] = given
+    if bare := [lemma for lemma, verses in examples.items() if not any(verses)]:
+        raise SystemExit(f"headwords with no verse for any sense: {bare}")
+    return examples
+
+
 def read_notes(path, gospels):
     """The Catholic notes, by verse and headword."""
     source = json.loads(path.read_text(encoding="utf-8"))
@@ -604,6 +662,7 @@ def main():
         gospel: [place_senses(verse, lexicon, tally) for verse in verses] for gospel, verses in gospels.items()
     }
     move_senses(gospels, senses, lexicon)
+    examples = examples_of(gospels, senses, lexicon)
     notes = read_notes(here / "lexicon_notes_es.json", gospels)
     total = sum(tally.values())
     for rule, count in tally.most_common():
@@ -637,7 +696,11 @@ def main():
             lines = ",\n".join(f"{dump(lemma)}:{dump(listed)}" for lemma, listed in texts.items())
             path.write_text(f"{{\n{lines}\n}}\n", encoding="utf-8")
     print(f"{len(notes['notes'])} notes")
+    listed = [verse for verses in examples.values() for verse in verses]
+    print(f"{len(listed) - listed.count(None)} senses with a verse of the Gospels, of {len(listed)}")
     if not args.check:
+        lines = ",\n".join(f"{dump(lemma)}:{dump(verses)}" for lemma, verses in examples.items())
+        (args.out / "lexicon" / "examples.json").write_text(f"{{\n{lines}\n}}\n", encoding="utf-8")
         lines = ",\n".join(f"{dump(key)}:{dump(value)}" for key, value in notes.items())
         (args.out / "lexicon" / "notes.es.json").write_text(f"{{\n{lines}\n}}\n", encoding="utf-8")
         for gospel, verses in senses.items():
