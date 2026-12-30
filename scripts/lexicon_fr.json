@@ -1,4 +1,7 @@
 {
+"Ἀβραάμ": {
+  "000011001002000": ["le sein d'Abraham", "le lieu où les justes défunts attendaient le Rédempteur, auprès d'Abraham"]
+},
 "ἀγαθοποιέω": {
   "000015001001000": ["faire le bien, faire de bonnes actions", null]
 },
@@ -157,6 +160,9 @@
 "ἀνταπόδομα": {
   "000469001001000": ["rétribution, chose rendue en retour", null]
 },
+"ἄνωθεν": {
+  "000508001004000": ["de nouveau, d'en haut", "(naître) une seconde fois, à la vie nouvelle que Dieu donne (Jn 3,3-8)"]
+},
 "ἀπάντησις": {
   "000529001001000": ["rencontre", "action d'aller au-devant de quelqu'un, en ami ou en ennemi"]
 },
@@ -282,7 +288,8 @@
 },
 "βαπτίζω": {
   "000906001001000": ["laver, purifier", null],
-  "000906001002000": ["baptiser", "(littéralement : « plonger ») plonger dans l'eau, ou laver avec elle, dans un rite religieux de conversion, de purification et d'initiation"]
+  "000906001002000": ["baptiser", "(littéralement : « plonger ») plonger dans l'eau, ou laver avec elle, dans un rite religieux de conversion, de purification et d'initiation"],
+  "000906001003000": [null, "donner l'Esprit Saint, comme l'annonce Jean le Baptiste (Mt 3,11 ; Mc 1,8 ; Lc 3,16)"]
 },
 "βάπτισμα": {
   "000907001001000": ["baptême", "(littéralement : « immersion ») rite religieux avec de l'eau, de conversion, de purification et d'initiation"]
@@ -346,6 +353,7 @@
   "001090001001000": ["naissance", "commencement de l'existence de quelqu'un à la naissance"]
 },
 "γεννάω": {
+  "001092001003000": [null, "recevoir la vie ; en Jn 3,5-8, la vie nouvelle qui vient de l'eau et de l'Esprit"],
   "001092001004000": ["produire", null]
 },
 "γεύομαι": {
@@ -670,6 +678,9 @@
 "ζήτησις": {
   "002227001002000": ["discussion, dispute", "affrontement d'opinions très différentes, sans chercher nécessairement un accord"]
 },
+"ζωή": {
+  "002235001001000": [null, "la vie de celui qui est vivant ; dans les Évangiles, presque toujours la vie éternelle, que Dieu donne par son Fils (Jn 3,16 ; 17,3)"]
+},
 "ζώννυμι": {
   "002237001001000": ["ceindre, serrer sa ceinture, porter une étroite bande de tissu à la taille (comparer ζώνη ceinture), serrer autour de la taille", null]
 },
@@ -711,6 +722,10 @@
 "θυμιάω": {
   "002377001001000": ["offrir de l'encens, brûler l'encens", null]
 },
+"Ἰάκωβος": {
+  "002392001002000": [null, "un des « frères » de Jésus, c'est-à-dire de ses proches parents (voir ἀδελφός)"],
+  "002392001004000": [null, "fils d'une autre Marie ; Marc l'appelle « le Mineur » (Mc 15,40)"]
+},
 "ἰάομαι": {
   "002397001001000": ["guérir, soigner, aller mieux", null]
 },
@@ -722,6 +737,16 @@
 },
 "ἱμάς": {
   "002441001002000": ["coups de fouet, flagellation", "action de frapper durement avec un fouet"]
+},
+"Ἰούδας": {
+  "002456001003000": [null, "un des « frères » de Jésus, c'est-à-dire de ses proches parents (voir ἀδελφός)"]
+},
+"Ἰωσῆς": {
+  "002505001001000": [null, "un des « frères » de Jésus, c'est-à-dire de ses proches parents (voir ἀδελφός)"]
+},
+"Ἰωσήφ": {
+  "002506001004000": [null, "un des « frères » de Jésus, c'est-à-dire de ses proches parents (voir ἀδελφός)"],
+  "002506001007000": [null, "fils d'une autre Marie, la mère de Jacques (Mt 27,56)"]
 },
 "καθαρίζω": {
   "002517001002000": ["purifier, nettoyer", null]
@@ -786,6 +811,9 @@
 },
 "κόλασις": {
   "002866001001000": ["châtiment, punition", "châtiment qui cause une grande souffrance"]
+},
+"κόλπος": {
+  "002873001004000": ["le sein d'Abraham", "le lieu où les justes défunts attendaient le Rédempteur, auprès d'Abraham"]
 },
 "κομψότερον": {
   "002880001001000": ["mieux (de santé)", "en meilleure santé qu'avant"]
@@ -1011,6 +1039,12 @@
 },
 "ὄνομα": {
   "003593001004000": ["catégorie de", null]
+},
+"ὀπτασία": {
+  "003608001001000": [null, "ce qu'une personne voit parce que Dieu le lui montre, comme un ange (Lc 1,22 ; 24,23)"]
+},
+"ὅραμα": {
+  "003612001002000": [null, "ce qu'une personne voit parce que Dieu le lui montre ; en Mt 17,9, la Transfiguration"]
 },
 "ὁράω": {
   "003615001001000": ["voir", null]
@@ -1269,6 +1303,9 @@
 "σείω": {
   "004479001003000": ["trembler, frissoner, secouer", null]
 },
+"Σίμων": {
+  "004513001003000": [null, "un des « frères » de Jésus, c'est-à-dire de ses proches parents (voir ἀδελφός)"]
+},
 "σκιά": {
   "004543001003000": ["prototype faible, ombre", null]
 },
@@ -1280,7 +1317,8 @@
   "004573001001000": ["mêler de myrrhe", "(ἐσμυρνισμένος οἶνος : \"vin mêlé de myrrhe\") mêler le vin de myrrhe, pour qu'il endorme la douleur"]
 },
 "σοφία": {
-  "004580001001000": ["sagesse", null]
+  "004580001001000": ["sagesse", null],
+  "004580001004000": [null, "la sagesse de Dieu, qui parle et agit comme une personne (Lc 7,35 ; 11,49 ; comparer Pr 8)"]
 },
 "σπεύδω": {
   "004594001003000": ["être impatient", null]
@@ -1345,6 +1383,9 @@
 },
 "συνείδησις": {
   "004798001001000": ["conscience, connaissance", "fait de savoir une chose ou de s'en rendre compte"]
+},
+"συνέρχομαι": {
+  "004808001003000": ["se réunir, vivre ensemble comme époux", "(sens élargi au figuré de συνέρχομαι \"aller ensemble\") commencer à vivre ensemble comme mari et femme (Mt 1,18)"]
 },
 "σύνεσις": {
   "004810001002000": ["intelligence, compréhension", "capacité de comprendre les choses et de les évaluer"]

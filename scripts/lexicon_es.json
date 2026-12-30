@@ -1,4 +1,7 @@
 {
+"Ἀβραάμ": {
+  "000011001002000": ["el seno de Abraham", "el lugar donde los justos que habían muerto esperaban al Redentor, junto a Abraham"]
+},
 "ἀγαθοποιέω": {
   "000015001001000": ["hacer el bien, realizar buenas obras", null]
 },
@@ -180,6 +183,9 @@
 "ἀνταποδίδωμι": {
   "000468001001000": ["devolver, recompensar, pagar", "dar a alguien algo a cambio de lo que se ha recibido de él"]
 },
+"ἄνωθεν": {
+  "000508001004000": ["de nuevo, de lo alto", "(nacer) por segunda vez, a la vida nueva que da Dios (Jn 3,3-8)"]
+},
 "ἀπάντησις": {
   "000529001001000": ["encuentro", "acción de salir al encuentro de alguien, como amigo o como enemigo"]
 },
@@ -274,6 +280,9 @@
 "ἄρρωστος": {
   "000727001001000": ["enfermo", "que está enfermo y sin fuerzas"]
 },
+"ἄρτος": {
+  "000736001003000": ["pan (de la proposición), pan consagrado", "(expresión idiomática, literalmente: 'panes de la proposición') pan que se presentaba como ofrenda ante Dios, en el Tabernáculo y más tarde en el Templo"]
+},
 "ἀρχή": {
   "000742001001000": ["principio, comienzo", "comienzo de una acción, de un proceso o de un estado"],
   "000742001002000": ["principio, comienzo", null],
@@ -333,7 +342,8 @@
 },
 "βαπτίζω": {
   "000906001001000": ["lavarse, purificarse", "lavar algo o lavarse (a veces, quizá, sumergiéndose en agua) para quedar puro según el rito"],
-  "000906001002000": ["bautizar", "(literalmente: «sumergir») sumergir en agua o lavar con ella en un rito religioso de conversión, purificación e iniciación"]
+  "000906001002000": ["bautizar", "(literalmente: «sumergir») sumergir en agua o lavar con ella en un rito religioso de conversión, purificación e iniciación"],
+  "000906001003000": [null, "dar el Espíritu Santo, como anuncia Juan el Bautista (Mt 3,11; Mc 1,8; Lc 3,16)"]
 },
 "βάπτισμα": {
   "000907001001000": ["bautismo", "(literalmente: «inmersión») rito religioso con agua, de conversión, purificación e iniciación"]
@@ -401,6 +411,7 @@
   "001090001001000": ["nacimiento", "comienzo de la existencia de alguien al nacer"]
 },
 "γεννάω": {
+  "001092001003000": [null, "recibir la vida; en Jn 3,5-8, la vida nueva que viene del agua y del Espíritu"],
   "001092001005000": ["nacer de nuevo, experimentar un nuevo nacimiento", null]
 },
 "γεύομαι": {
@@ -872,6 +883,9 @@
   "002227001001000": ["investigación, búsqueda", "intento de averiguar algo con una búsqueda cuidadosa"],
   "002227001002000": ["discusión, disputa", "enfrentamiento de opiniones muy distintas, sin buscar necesariamente un acuerdo"]
 },
+"ζωή": {
+  "002235001001000": [null, "la vida del que está vivo; en los Evangelios es casi siempre la vida eterna, la que Dios da por medio de su Hijo (Jn 3,16; 17,3)"]
+},
 "ἤ": {
   "002241001003000": ["o… o", null]
 },
@@ -910,6 +924,10 @@
 "θυμιάω": {
   "002377001001000": ["ofrecer incienso, quemar incienso", null]
 },
+"Ἰάκωβος": {
+  "002392001002000": [null, "uno de los «hermanos» de Jesús, es decir, de sus parientes (ver ἀδελφός)"],
+  "002392001004000": ["Santiago", "hijo de otra María; Marcos lo llama «el Menor» (Mc 15,40)"]
+},
 "ἰάομαι": {
   "002397001001000": ["sanar, curar", null]
 },
@@ -928,6 +946,16 @@
 },
 "Ἰουδαῖος": {
   "002454002001000": ["judío", null]
+},
+"Ἰούδας": {
+  "002456001003000": [null, "uno de los «hermanos» de Jesús, es decir, de sus parientes (ver ἀδελφός)"]
+},
+"Ἰωσῆς": {
+  "002505001001000": [null, "uno de los «hermanos» de Jesús, es decir, de sus parientes (ver ἀδελφός)"]
+},
+"Ἰωσήφ": {
+  "002506001004000": [null, "uno de los «hermanos» de Jesús, es decir, de sus parientes (ver ἀδελφός)"],
+  "002506001007000": [null, "hijo de otra María, la madre de Santiago (Mt 27,56)"]
 },
 "καθαιρέω": {
   "002513001003000": ["derribar, destruir", null]
@@ -1023,6 +1051,9 @@
 },
 "κόλασις": {
   "002866001001000": [null, "castigo que causa un gran sufrimiento"]
+},
+"κόλπος": {
+  "002873001004000": ["el seno de Abraham", "el lugar donde los justos que habían muerto esperaban al Redentor, junto a Abraham"]
 },
 "κομψότερον": {
   "002880001001000": ["mejor (de salud)", "en mejor estado de salud que antes"]
@@ -1295,6 +1326,12 @@
 "ὄνομα": {
   "003593001004000": ["en calidad de, por ser", null],
   "003593001006000": ["en nombre de, en el nombre de", "con la autoridad de alguien, o invocándolo"]
+},
+"ὀπτασία": {
+  "003608001001000": [null, "lo que una persona ve porque Dios se lo muestra, como un ángel (Lc 1,22; 24,23)"]
+},
+"ὅραμα": {
+  "003612001002000": [null, "lo que una persona ve porque Dios se lo muestra; en Mt 17,9, la Transfiguración"]
 },
 "ὁράω": {
   "003615001001000": ["ver", "percibir con la vista"],
@@ -1648,6 +1685,9 @@
 "σεληνιάζομαι": {
   "004483001001000": ["ser lunático, sufrir ataques epilépticos", null]
 },
+"Σίμων": {
+  "004513001003000": [null, "uno de los «hermanos» de Jesús, es decir, de sus parientes (ver ἀδελφός)"]
+},
 "σκιά": {
   "004543001003000": ["sombra, figura", "imagen imperfecta que anuncia una realidad posterior"]
 },
@@ -1655,7 +1695,8 @@
   "004573001001000": ["mezclar con mirra", "(ἐσμυρνισμένος οἶνος: 'vino mezclado con mirra') mezclar el vino con mirra, para que adormeciera el dolor"]
 },
 "σοφία": {
-  "004580001001000": ["sabiduría", null]
+  "004580001001000": ["sabiduría", null],
+  "004580001004000": [null, "la sabiduría de Dios, que habla y actúa como una persona (Lc 7,35; 11,49; compárese Pr 8)"]
 },
 "σπεύδω": {
   "004594001003000": ["darse prisa, desear con ansia", null]
@@ -1712,6 +1753,9 @@
 },
 "συνείδησις": {
   "004798001001000": ["conciencia, conocimiento", "hecho de saber algo o de darse cuenta de ello"]
+},
+"συνέρχομαι": {
+  "004808001003000": ["juntarse, vivir juntos como esposos", "(extensión figurativa del significado de συνέρχομαι 'reunirse') empezar a vivir juntos como marido y mujer (Mt 1,18)"]
 },
 "σύνεσις": {
   "004810001002000": ["inteligencia, entendimiento", "capacidad de entender las cosas y valorarlas"]
