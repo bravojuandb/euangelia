@@ -245,20 +245,24 @@ TEXTS = {
 SLIPS = {
     "en": [
         ("(shortened form of [c] literally, forty days)", "(literally: forty days)"),
+        ("37 A.D.; compare", "37 A.D."),
+        ("φίλος and φίλη, φίλος and φίλος", "φίλος and φίλη"),
+        ("βρέχω in βρέχω, βροχή, ὑετός", "βρέχω"),
     ],
     "es": [
-        ("con el fin de atacar', ἐνέδρα, ἐνεδρεύω planear", "con el fin de atacar', ἐνέδρα) planear"),
+        ("con el fin de atacar' planear", "con el fin de atacar') planear"),
         ("'víbora' una persona", "'víbora') una persona"),
         ("'asombro' experimentar", "'asombro') experimentar"),
         ("ver Καρυῶτος el traidor", "ver Καρυῶτος), el traidor"),
-        ("'heredar, κληρονομέω)", "'heredar')"),
+        ("κληρονομέω 'heredar)", "κληρονομέω 'heredar')"),
         ("(derivado de Μαγδαλά, una mujer de Magdala", "(derivado de Μαγδαλά) una mujer de Magdala"),
-        ("'espada', μάχαιρα", "'espada')"),
         ("desde el cuerpo' expresiones", "desde el cuerpo') expresiones"),
         ("([forma abreviada de (3)] literalmente, 'cuarenta días')", "(literalmente: 'cuarenta días')"),
         ("'malo') κακός, κακῶς)", "'malo')"),
         ("en lengua griego", "en lengua griega"),
         ("Samαμάρεια", "Σαμάρεια"),
+        ("φίλος y φίλη, φίλος y φίλος", "φίλος y φίλη"),
+        ("βρέχω en βρέχω, βροχή, ὑετός", "βρέχω"),
     ],
     "fr": [
         ("comparerυἱός", "comparer υἱός"),
@@ -272,6 +276,12 @@ SLIPS = {
          "|sLUK.11:41|s*", ""),
         (" πορεύεσ θε οὖν ἐπὶ τὰς διεξόδους τῶν ὁδῶν Allez donc là où les rues principales sortent de la ville", ""),
         ("[verbe au conditionnel]", "(marque le conditionnel)"),
+        ("φίλος et φίλη, φίλος et φίλος", "φίλος et φίλη"),
+        ("βρέχω dans βρέχω, βροχή, ὑετός", "βρέχω"),
+        ("ἄν \"toujours\", 'ἄν, ἐάν pour", "ἄν \"toujours\", pour"),
+        # The chapters had become links to the words of the same number.
+        ("voir Nombres ἀπέρχομαι, ἄφιξις-41", "voir Nb 15,37–41"),
+        ("voir Deutéronome ἀξιόω-10", "voir Dt 25,5–10"),
     ],
 }
 
@@ -299,14 +309,34 @@ ABBREVIATIONS = {
     "fr": {4: "Nb", 5: "Dt", 40: "Mt", 41: "Mc", 42: "Lc", 43: "Jn", 44: "Ac", 45: "Rm",
            56: "Tt", 58: "He", 59: "Jc", 66: "Ap"},
 }
-SEPARATORS = {"en": ":", "es": ":", "fr": ","}
+SEPARATORS = {"en": ":", "es": ",", "fr": ","}
 
 # The dictionary's own markup: {L:word<…>}[a], a link to a sense; {D:…}, to a
 # domain; {N:…}, to a note; {S:…}, a reference.
 LINK = r"\{[LD]:[^}]*\}(?:\[[a-z]\])?"
 LINKS = rf"(?:\s*(?:[,;]|\by\b|\band\b|\bet\b)?\s*{LINK})+"
+PLAIN_LINK = r"\{L:[^}]*\}(?!\[)"
+GREEK = r"\u0370-\u03ff\u1f00-\u1fff"
+QUOTED = r"""\s*(?:'[^']*'|‘[^’]*’|“[^”]*”|"[^"]*"|«[^»]*»)"""
+# "X 'to love', Y, X, but…": a list that names again the word just named only
+# says where to look it up. A list of other words, "Mary and Martha", stays.
+REPEATED = re.compile(rf"""
+    (
+        (?:\{{L:|\b)([{GREEK}]+)(?:<[^}}]*\}})?(?:\[[a-z]\])?  # the word, X
+        (?:\s(?:y|and|et)\s\{{L:[^}}]*\}}(?:\[[a-z]\])?)?       # "and Z"
+    )
+    (
+        (?<=\])\s*(?=\{{L:)
+        | {QUOTED}\s*,?                                      # its meaning
+        | (?:(?:{QUOTED})?[^{{}}(){GREEK}]{{1,60}}?)?,       # the same, without quotes
+    )
+    (?:\s*{PLAIN_LINK}\s*,)*\s*\{{L:\2<[^}}]*\}}(?!\[)(?:\s*,\s*{PLAIN_LINK})*
+    (?!\s*['‘“"«]\w)                                       # and not "X 'to like'"
+""", re.VERBOSE)
 CLEANING = [
+    (r"[\u200b-\u200f\u2060\ufeff]", ""),  # characters that are not seen
     (r"\{N:\d+\}", ""),
+    (REPEATED, lambda match: match[1] + match[3].rstrip(",")),
     # "(derived from X 'to love', X, Y)": the links after the meaning only
     # repeat where to look, as do those alone between brackets.
     (rf"\s*\({LINKS}\s*\)", ""),
@@ -344,6 +374,9 @@ def balance(text):
     return text
 
 
+# A definition ends without a period, unless it is that of an abbreviation.
+ABBREVIATED = re.compile(r"(?:\betc|\b[ABad]\. ?[CD]|\bJ\. ?-?C)$")
+
 used_slips = set()
 
 
@@ -361,7 +394,8 @@ def clean(text, language):
         if wrong in text:
             used_slips.add((language, wrong))
             text = text.replace(wrong, right)
-    return balance(text.strip().rstrip(".,"))
+    text = text.strip().rstrip(".,")
+    return balance(f"{text}." if ABBREVIATED.search(text) else text)
 
 
 def read_dictionary(path):

@@ -301,8 +301,9 @@ test("the dictionary has every headword, with the same senses in each language",
         assert.ok(own.length === 0 || (own.length === 1 && [1, 2].includes(own[0])), where);
         for (const text of [glosses, definition]) {
           assert.equal(typeof text, "string", where);
-          // What is left of the source's own markup, or of a bracket.
-          assert.doesNotMatch(text, /[{}<>|]|\[Glosses/, where);
+          // What is left of the source's own markup, or of a bracket, and
+          // characters that are not seen.
+          assert.doesNotMatch(text, /[{}<>|\u200b\u200e\u200f\ufeff]|\[Glosses/, where);
           assert.equal(text.split("(").length, text.split(")").length, `${where}: brackets`);
         }
       }
