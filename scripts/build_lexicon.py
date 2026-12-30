@@ -167,6 +167,7 @@ MOVED = [
     # another as well.
     ("ἀκούω", "matthew 2:9", [1]),  # "having heard the king", not "to listen carefully"
     ("ἀσπάζομαι", "matthew 5:47", [1]),  # "if you salute your brethren only", not "to welcome"
+    ("χορτάζω", "matthew 14:20; 15:37; luke 9:17", [2]),  # "and were filled", not "to fill" others; as in Mark 8:8
     ("οὐρανός", "matthew 16:17", [2]),  # "my Father who is in heaven", not "God"; as in 6:9
     ("ξένος", "matthew 27:7", [2]),  # "a burying place for strangers", not "unheard of"
     ("ἀρχή", "luke 1:2", [2]),  # "from the beginning", not "simple truth"; as in John 15:27
@@ -176,6 +177,7 @@ MOVED = [
     ("λαμβάνω", "luke 9:39", [1]),  # "a spirit seizeth him", not "to take advantage of"
     ("εἶδος", "luke 9:29", [1]),  # "the shape of his countenance was altered", and not "sight" as well
     ("παντελής", "luke 13:11", [2]),  # "she could not look upwards at all", and not "forever"
+    ("ἀνταποδίδωμι", "luke 14:14", [1]),  # "recompense shall be made thee", and nobody punished
     ("νεκρός", "luke 15:24,32", [1]),  # "this my son was dead", not "useless"
     ("δικαιόω", "luke 18:14", [1]),  # "this man went down justified", not "proved right"
     ("λείπω", "luke 18:22", [3]),  # "yet one thing is wanting to thee": to do, not to possess

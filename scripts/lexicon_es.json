@@ -1,4 +1,10 @@
 {
+"Ἀβιά": {
+  "000007001001000": [null, "una de las personas en la genealogía de Jesús"]
+},
+"Ἀβιούδ": {
+  "000010001001000": [null, "una de las personas en la genealogía de Jesús"]
+},
 "Ἀβραάμ": {
   "000011001002000": ["el seno de Abraham", "el lugar donde los justos que habían muerto esperaban al Redentor, junto a Abraham"]
 },
@@ -685,6 +691,9 @@
 "ἄτοπος": {
   "000820001001000": ["malo, indebido", null]
 },
+"Αὐγοῦστος": {
+  "000824001001000": [null, "título latino dado al emperador Octavio y equivalente a un nombre propio; este gobernó desde el 27 a. C. hasta el 14 d. C."]
+},
 "αὐξάνω": {
   "000833001003000": ["crecer", null],
   "000833001004000": ["crecer, ser más importante", null]
@@ -758,6 +767,9 @@
   "000908001001000": ["lavado, purificación, ablución", "acción de lavar objetos (a veces, quizá, sumergiéndolos en agua) para dejarlos puros según el rito"],
   "000908001002000": ["bautismo, ablución", "rito religioso con agua, de purificación y de iniciación"]
 },
+"Βαραχίας": {
+  "000913001001000": ["Baraquías", null]
+},
 "βαρέω": {
   "000915001002000": ["estar cargado (de sueño)", null],
   "000915001003000": ["estar cargado (de sueño)", null]
@@ -814,6 +826,12 @@
   "000999001007000": ["mirar a, estar orientado hacia", "(extensión figurativa del significado de βλέπω 'ver') estar orientado en una dirección determinada"],
   "000999001008000": ["mirar (la cara = juzgar por las apariencias)", null]
 },
+"Βόες": {
+  "001003001001000": ["Booz", null]
+},
+"Βόος": {
+  "001003001002000": ["Booz", null]
+},
 "βόσκω": {
   "001013001002000": ["apacentar, cuidar (un rebaño)", null]
 },
@@ -850,6 +868,9 @@
 },
 "Γαδαρηνός": {
   "001054001001000": ["gadareno", null]
+},
+"Γαλιλαία": {
+  "001065001002000": [null, "el lago de Galilea, también llamado Tiberíades y Genesaret"]
 },
 "γαμέω": {
   "001070001001000": ["casarse", null]
@@ -897,6 +918,10 @@
 },
 "γέννημα": {
   "001093001001000": ["raza, cría", null]
+},
+"Γεννησαρέτ": {
+  "001094001001000": [null, "llanura fértil al sur de Cafarnaún"],
+  "001094001002000": [null, "uno de los nombres del lago de Galilea, también llamado Lago de Tiberíades"]
 },
 "Γερασηνός": {
   "001097001001000": ["geraseno", null]
@@ -1287,6 +1312,9 @@
 "ἐάω": {
   "001462001002000": ["dejar (¡dejadlo ya!)", null]
 },
+"Ἔβερ": {
+  "001466001001000": [null, "una de las personas en la genealogía de Jesús"]
+},
 "ἐγείρω": {
   "001475001001000": ["levantar, poner en pie", null],
   "001475001004000": ["suscitar, hacer surgir", null],
@@ -1465,17 +1493,23 @@
 "ἐλεύθερος": {
   "001672001001000": ["libre", "que no está sometido a otro ni obligado"]
 },
+"Ἐλισάβετ": {
+  "001680001001000": ["Isabel", null]
+},
 "ἑλκόομαι": {
   "001684001001000": ["estar llagado, tener llagas", null]
 },
 "ἕλκω": {
   "001685001001000": ["atraer, arrastrar, tirar de", null]
 },
+"Ἐλμαδάμ": {
+  "001693001001000": ["Elmadam", null]
+},
 "ἐλπίζω": {
   "001694001001000": ["esperar, tener esperanza", "esperar con confianza algo bueno"]
 },
 "ἐμβαίνω": {
-  "001699001001000": ["subir (a la barca), embarcarse", null]
+  "001699001001000": ["subir (a la barca), embarcarse", "entrar o subir, como en el caso de un barco"]
 },
 "ἐμβάπτω": {
   "001701001001000": ["mojar (en el plato)", null]
@@ -1486,6 +1520,9 @@
 "ἐμβριμάομαι": {
   "001705001001000": ["advertir severamente", null],
   "001705001002000": ["reprender con dureza, regañar", null]
+},
+"Ἐμμανουήλ": {
+  "001708001001000": ["Emmanuel", null]
 },
 "ἐμπαίζω": {
   "001715001001000": ["burlarse de, ridiculizar", null],
@@ -1872,6 +1909,9 @@
 "ἑσπέρα": {
   "002086001001000": ["tarde, anochecer", null]
 },
+"Ἑσρώμ": {
+  "002087001001000": ["Esrón", null]
+},
 "ἔσχατος": {
   "002088001002000": ["último, el menos importante", null]
 },
@@ -1975,6 +2015,9 @@
   "002206001003000": ["hasta", null],
   "002206001005000": ["hasta", null]
 },
+"Ζάρα": {
+  "002209001001000": ["Zara", null]
+},
 "ζάω": {
   "002211001002000": ["volver a la vida, vivir de nuevo, resucitar", null],
   "002211001003000": ["vivir (de cierto modo), comportarse", null]
@@ -2032,6 +2075,9 @@
   "002259001010000": ["día (noche y día = siempre)", null],
   "002259001011000": ["día (del Señor, del juicio)", null],
   "002259001012000": ["día (unos días después)", null]
+},
+"Ἡρῳδιανοί": {
+  "002270001001000": ["los herodianos, los partidarios de Herodes", null]
 },
 "θαμβέομαι": {
   "002290001001000": ["asombrarse, quedar sorprendido", null]
@@ -2131,8 +2177,11 @@
   "002387001002000": ["sacrificar, matar (un animal)", null]
 },
 "Ἰάκωβος": {
-  "002392001002000": [null, "uno de los «hermanos» de Jesús, es decir, de sus parientes (ver ἀδελφός)"],
-  "002392001004000": ["Santiago", "hijo de otra María; Marcos lo llama «el Menor» (Mc 15,40)"]
+  "002392001001000": ["Santiago", null],
+  "002392001002000": ["Santiago", "uno de los «hermanos» de Jesús, es decir, de sus parientes (ver ἀδελφός)"],
+  "002392001003000": ["Santiago", null],
+  "002392001004000": ["Santiago", "hijo de otra María; Marcos lo llama «el Menor» (Mc 15,40)"],
+  "002392001005000": ["Santiago", null]
 },
 "ἰάομαι": {
   "002397001001000": ["sanar, curar", null]
@@ -2156,6 +2205,9 @@
 "ἱερατεία": {
   "002409001001000": ["sacerdocio, servicio sacerdotal", "función propia del sacerdote"]
 },
+"Ἰεσσαί": {
+  "002424001001000": ["Jesé", null]
+},
 "ἱκανός": {
   "002428001003000": ["digno, apto", null],
   "002428001004000": ["mucho, bastante", null],
@@ -2174,11 +2226,18 @@
   "002445001001000": ["para que, a fin de que", null],
   "002445001002000": ["de modo que", null]
 },
+"Ἰορδάνης": {
+  "002448001001000": ["Jordán", null]
+},
 "Ἰουδαῖος": {
   "002454002001000": ["judío", null]
 },
 "Ἰούδας": {
+  "002456001002000": [null, "Judas, hijo de Santiago, y uno de los doce apóstoles"],
   "002456001003000": [null, "uno de los «hermanos» de Jesús, es decir, de sus parientes (ver ἀδελφός)"]
+},
+"Ἰσραηλίτης": {
+  "002474001001000": ["israelita", null]
 },
 "ἵστημι": {
   "002476001001000": ["poner, colocar, establecer, estar situado", null],
@@ -2195,6 +2254,12 @@
 },
 "ἰχθύς": {
   "002486001001000": ["pez, pescado", null]
+},
+"Ἰωαθάμ": {
+  "002488001001000": ["Joatán", null]
+},
+"Ἰωανάν": {
+  "002490001001000": ["Joanán", null]
 },
 "Ἰωσῆς": {
   "002505001001000": [null, "uno de los «hermanos» de Jesús, es decir, de sus parientes (ver ἀδελφός)"]
@@ -2254,6 +2319,10 @@
   "002546001003000": ["tiempo, época", null],
   "002546001005000": ["tiempo (por un tiempo)", null]
 },
+"Καῖσαρ": {
+  "002547001001000": ["César, el emperador", null],
+  "002547001002000": ["César, el emperador", null]
+},
 "κἀκεῖνος": {
   "002554001001000": ["y aquel, también aquel", null]
 },
@@ -2275,6 +2344,9 @@
 },
 "καμμύω": {
   "002581001001000": ["cerrar (los ojos = no querer ver)", null]
+},
+"Καναναῖος": {
+  "002586001001000": ["cananeo, zelote", null]
 },
 "καρδία": {
   "002592001001000": ["corazón, interior, mente", null],
@@ -2401,6 +2473,9 @@
 "κάτω": {
   "002745001002000": ["abajo, hacia abajo", null]
 },
+"Καφαρναούμ": {
+  "002758001001000": ["Cafarnaún", null]
+},
 "κεῖμαι": {
   "002761001001000": ["yacer, estar acostado", null],
   "002761001002000": ["estar, estar puesto, yacer", null],
@@ -2461,6 +2536,9 @@
 },
 "κλοπή": {
   "002844001001000": ["robo, hurto", "acción de tomar en secreto y sin permiso lo que es de otro"]
+},
+"Κλωπᾶς": {
+  "002847001001000": [null, "el esposo de María, una de las mujeres en la crucifixión"]
 },
 "κοδράντης": {
   "002850001001000": ["cuadrante (moneda de muy poco valor)", null]
@@ -2732,11 +2810,17 @@
 "μακροθυμέω": {
   "003139001002000": ["tardar, dar largas", null]
 },
+"Μαλελεήλ": {
+  "003146001001000": ["Malaleel", null]
+},
 "μᾶλλον": {
   "003148001002000": ["al contrario, más bien", null]
 },
 "μαμωνᾶς": {
   "003151001001000": ["riqueza, dinero", null]
+},
+"Μαρία": {
+  "003162001003000": [null, "María Magdalena, seguidora de Jesús"]
 },
 "μαρτυρέω": {
   "003165001001000": ["dar testimonio, testificar", null],
@@ -2796,6 +2880,9 @@
 "μέν": {
   "003217001001000": ["y, así que", null],
   "003217001002000": ["ciertamente, en verdad (a menudo no se traduce)", null]
+},
+"Μεννά": {
+  "003218001001000": ["Menná", null]
 },
 "μενοῦν": {
   "003219001001000": ["al contrario, más bien", null],
@@ -2934,6 +3021,15 @@
 "μωρός": {
   "003377001002000": ["necio, absurdo", null]
 },
+"Μωϋσῆς": {
+  "003378001001000": [null, "el que guio a los israelitas en la salida de Egipto y les dio la Ley"]
+},
+"Ναζωραῖος": {
+  "003383001001000": ["nazareno", null]
+},
+"Ναθαναήλ": {
+  "003385001001000": ["Natanael", null]
+},
 "ναί": {
   "003386001001000": ["sí, así es", null]
 },
@@ -3013,6 +3109,9 @@
 },
 "ὀδυρμός": {
   "003505001001000": ["lamento, gemidos", "llanto y gemidos con que se expresa el dolor, como los de un duelo"]
+},
+"Ὀζίας": {
+  "003506001001000": ["Ozías", null]
 },
 "οἶδα": {
   "003511001001000": ["saber, conocer", null],
@@ -3196,7 +3295,7 @@
 },
 "οὖν": {
   "003672001001000": ["así que, por tanto, entonces, pues", null],
-  "003672001003000": ["entonces, pues", null]
+  "003672001003000": ["entonces, pues", "indica que el relato o el diálogo sigue, a veces con un ligero contraste"]
 },
 "οὐράνιος": {
   "003675001002000": ["celestial, del cielo", null]
@@ -3954,6 +4053,12 @@
 "σεληνιάζομαι": {
   "004483001001000": ["ser lunático, sufrir ataques epilépticos", null]
 },
+"Σερούχ": {
+  "004489001001000": ["Sarug", null]
+},
+"Σιδώνιος": {
+  "004506001001000": ["sidonio, sidonia", null]
+},
 "σίκερα": {
   "004508001001000": ["licor, bebida fermentada", null]
 },
@@ -4005,6 +4110,9 @@
 },
 "σμυρνίζω": {
   "004573001001000": ["mezclar con mirra", "(ἐσμυρνισμένος οἶνος: 'vino mezclado con mirra') mezclar el vino con mirra, para que adormeciera el dolor"]
+},
+"Σολομών": {
+  "004575001001000": ["Salomón", null]
 },
 "σουδάριον": {
   "004578001001000": ["sudario, pañuelo, paño", null]
@@ -4223,6 +4331,12 @@
 "συντρέχω": {
   "004841001001000": ["correr juntos, acudir corriendo", null]
 },
+"Συρία": {
+  "004852001001000": [null, "región al norte y al este de Palestina y conocida como Aram en tiempos del AT"]
+},
+"Σύρος": {
+  "004853001001000": ["sirio", null]
+},
 "συσπαράσσω": {
   "004857001001000": ["sacudir con convulsiones, retorcer", null]
 },
@@ -4331,6 +4445,13 @@
   "004982001001000": ["guardar, conservar", null],
   "004982001002000": ["guardar, custodiar, vigilar", null],
   "004982001003000": ["guardar (los mandamientos), cumplir, obedecer", null]
+},
+"Τιβεριάς": {
+  "004984001001000": ["Tiberíades", null],
+  "004984001002000": ["Tiberíades", "el Lago de Tiberíades, también conocido como el Lago de Galilea"]
+},
+"Τιβέριος": {
+  "004985001001000": [null, "emperador romano, Tiberio Claudio César Augusto, que gobernó desde el 14 d. C. hasta el 37 d. C."]
 },
 "τίθημι": {
   "004986001003000": ["quitarse (el manto)", null],
@@ -4509,6 +4630,9 @@
 "φαίνω": {
   "005207001003000": ["mostrarse, manifestarse", null]
 },
+"Φάλεκ": {
+  "005208001001000": ["Fáleg", null]
+},
 "φανερός": {
   "005209001001000": ["conocido, manifiesto", null]
 },
@@ -4646,12 +4770,15 @@
   "005409001001000": ["danza, baile", null]
 },
 "χορτάζω": {
-  "005410001001000": ["saciarse, comer hasta hartarse", null],
+  "005410001001000": ["saciar, dar de comer hasta hartar", null],
   "005410001002000": ["saciarse, comer hasta hartarse", null],
   "005410001003000": ["saciarse, quedar satisfecho", null]
 },
 "χόρτος": {
   "005412001001000": ["hierba", null]
+},
+"Χουζᾶς": {
+  "005413001001000": [null, "el marido de Juana, una seguidora de Jesús"]
 },
 "χρηματίζω": {
   "005421001001000": ["avisar, revelar (Dios)", null]
