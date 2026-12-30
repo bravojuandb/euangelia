@@ -550,7 +550,8 @@
   "001857001002000": ["to profess, to confess", null]
 },
 "ἐξουσία": {
-  "001863001007000": ["power, authority", "(title) powerful spiritual being; the NT gives this name to angels and also to spirits hostile to God"]
+  "001863001007000": ["power, authority", "(title) powerful spiritual being; the NT gives this name to angels and also to spirits hostile to God"],
+  "001863001008000": [null, "the right and the power to do something"]
 },
 "ἐπαινέω": {
   "001883001001000": ["to praise", null]
