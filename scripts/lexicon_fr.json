@@ -14,8 +14,14 @@
 "ἀγάπη": {
   "000026001001000": ["amour, charité", "amour pour quelqu'un ou quelque chose, fondé sur une estime sincère et un grand respect"]
 },
+"ἀγαπητός": {
+  "000027001002000": ["bien-aimé, unique et cher", null]
+},
 "ἁγιάζω": {
   "000038001001000": ["sanctifier, consacrer, dédier à Dieu", "rendre saint quelqu'un ou quelque chose, en le dédiant à Dieu et à son service"]
+},
+"ἅγιος": {
+  "000040001002000": ["saint, consacré, voué à Dieu", null]
 },
 "ἁγνίζω": {
   "000048001001000": ["purifier", null]
@@ -32,6 +38,9 @@
 "ἀδελφός": {
   "000080001001000": [null, "homme qui a le même père et, normalement, la même mère que la personne de référence"]
 },
+"ἀδημονέω": {
+  "000085001001000": ["être angoissé, être accablé", null]
+},
 "ᾅδης": {
   "000086001003000": ["(les portes de) l'Hadès, la puissance de la mort", "(locution, littéralement : « les portes de l'Hadès ») la puissance de la mort"]
 },
@@ -45,7 +54,9 @@
   "000114001002000": ["rejeter, considérer comme non valide", null]
 },
 "αἷμα": {
-  "000130001003000": ["sang, meurtre, mort violente", "(sens élargi au figuré de αἷμα \"sang\") action d'ôter la vie à quelqu'un par la violence"]
+  "000130001003000": ["sang, meurtre, mort violente", "(sens élargi au figuré de αἷμα \"sang\") action d'ôter la vie à quelqu'un par la violence"],
+  "000130001005000": ["sang, sang répandu", "le sang versé : en Lc 11,50, celui des prophètes assassinés ; à la dernière Cène, celui du Christ, offert en sacrifice"],
+  "000130001007000": ["sang (la chair et le sang = l'homme)", null]
 },
 "αἰνέω": {
   "000135001001000": ["louer", null]
@@ -55,6 +66,9 @@
 },
 "αἰσχύνη": {
   "000152001003000": ["honte, action honteuse, indécence", "conduite contraire aux normes sociales et morales, qui entraîne le déshonneur"]
+},
+"αἰφνίδιος": {
+  "000159001001000": ["soudainement, tout de suite, immédiatement", null]
 },
 "αἰών": {
   "000164001007000": ["siècle, esprit de ce monde", "manière de vivre de ce monde, ou l'esprit qui le domine, contraire à Dieu"]
@@ -85,7 +99,8 @@
 },
 "ἁμαρτία": {
   "000264001001000": ["péché", "action contraire à la volonté et à la loi de Dieu"],
-  "000264001002000": ["état de péché, culpabilité", "état de péché, comme élément de la nature de quelqu'un"]
+  "000264001002000": ["état de péché, culpabilité", "état de péché, comme élément de la nature de quelqu'un"],
+  "000264001003000": ["péché, culpabilité", null]
 },
 "ἀναβαίνω": {
   "000306001005000": ["commencer à penser, penser", null]
@@ -161,6 +176,7 @@
   "000469001001000": ["rétribution, chose rendue en retour", null]
 },
 "ἄνωθεν": {
+  "000508001003000": ["depuis le début", null],
   "000508001004000": ["de nouveau, d'en haut", "(naître) une seconde fois, à la vie nouvelle que Dieu donne (Jn 3,3-8)"]
 },
 "ἀπάντησις": {
@@ -211,7 +227,8 @@
   "000598001001000": ["révélation", "(sens élargi au figuré de ἀποκάλυψις \"découvrir, sortir du secret\", qui ne figure pas dans le NT) action de faire pleinement connaître une chose"]
 },
 "ἀπόλλυμι": {
-  "000617001001000": ["ruiner, détruire", null]
+  "000617001001000": ["ruiner, détruire", null],
+  "000617001002000": ["perdre, se perdre", null]
 },
 "ἀπολύτρωσις": {
   "000624001001000": ["rédemption, délivrance", "action de libérer quelqu'un, comme on libère un esclave"]
@@ -233,6 +250,12 @@
 },
 "ἄρρωστος": {
   "000727001001000": ["malade, infirme", "qui est malade et sans forces"]
+},
+"ἄρτι": {
+  "000733001003000": ["soudainement, tout de suite, immédiatement", null]
+},
+"ἄρτος": {
+  "000736001002000": ["pain, nourriture", null]
 },
 "ἀρχή": {
   "000742001001000": ["commencement", null],
@@ -308,6 +331,7 @@
   "000938001010000": ["être enceinte de", null]
 },
 "βεβαιόω": {
+  "000946001001000": ["confirmer, montrer vrai", "montrer que quelque chose est vrai et solide"],
   "000946001002000": ["confirmer, valider, démontrer comme vrai et sûr", null]
 },
 "βιβρώσκω": {
@@ -324,6 +348,9 @@
 },
 "βλέπω": {
   "000999001007000": ["être tourné vers, donner sur", null]
+},
+"βόσκω": {
+  "001013001002000": ["paître, garder (un troupeau)", null]
 },
 "βρέχω": {
   "001033001001000": ["pleuvoir", "tomber, en parlant d'une pluie légère ou diluvienne"]
@@ -346,6 +373,12 @@
 "γαμίσκω": {
   "001071001001000": ["épouser", null]
 },
+"γέ": {
+  "001076001001000": ["donc, alors (souvent non traduit)", null]
+},
+"γενεά": {
+  "001085001002000": ["génération, gens semblables", "les gens qui vivent à la même époque ; aussi, ceux qui ont une même manière d'être"]
+},
 "γένεσις": {
   "001089001001000": ["naissance, origine", "commencement de l'existence de quelqu'un à la naissance"]
 },
@@ -359,14 +392,19 @@
 "γεύομαι": {
   "001102001002000": ["manger", null]
 },
+"γῆ": {
+  "001106001004000": ["région, territoire, pays, contrée", null]
+},
 "γίνομαι": {
-  "001109001007000": ["se conduire, se comporter", null]
+  "001109001007000": ["se conduire, se comporter", null],
+  "001109001010000": ["il y eut, il arriva que", null]
 },
 "γινώσκω": {
   "001110001001000": ["connaître, savoir, avoir connaissance de, être familiarisé avec", null],
   "001110001006000": ["connaître, avoir des relations conjugales", "(sens figuré de « connaître ») s'unir comme mari et femme"]
 },
 "γλῶσσα": {
+  "001113001003000": ["langue (le don des langues)", null],
   "001113001004000": ["langue, parole", "(sens élargi au figuré de γλῶσσα \"langue\") communication au moyen de la parole"]
 },
 "γνωρίζω": {
@@ -385,6 +423,9 @@
 "γράμμα": {
   "001134001005000": [null, "(pl) la masse d'information acquise à l'école ou par l'étude d'écrits"]
 },
+"γραμματεύς": {
+  "001135001001000": ["scribe, spécialiste de la Loi", null]
+},
 "γράφω": {
   "001138001002000": ["être écrit (dans l'Écriture)", "(au passif : γέγραπται \"il est écrit\") formule par laquelle on cite l'Écriture"]
 },
@@ -400,9 +441,18 @@
 "δεσμός": {
   "001214001002000": ["emprisonnement", null]
 },
+"δεῦρο": {
+  "001219001001000": ["viens, viens ici", null]
+},
+"δεῦτε": {
+  "001220001001000": ["venez, venez ici", null]
+},
 "δέω": {
   "001225001002000": ["ligoter, emprisonner, mettre en prison", null],
   "001225001005000": ["lier, interdire, obliger", "(sens figuré de « lier ») déclarer avec autorité qu'une chose est interdite ou obligatoire"]
+},
+"δή": {
+  "001226001001000": ["donc, alors (souvent non traduit)", null]
 },
 "διαγίνομαι": {
   "001245001001000": ["passer, écouler", null]
@@ -446,6 +496,9 @@
 "διασῴζω": {
   "001310001002000": ["sauver, guérir", null]
 },
+"διατηρέω": {
+  "001316001001000": ["garder, conserver", "garder quelque chose avec soin et longtemps"]
+},
 "διατίθεμαι": {
   "001317001002000": ["faire alliance, s'engager ensemble", null]
 },
@@ -470,6 +523,7 @@
 "δικαιοσύνη": {
   "001359001001000": ["justice, ce que Dieu exige", null],
   "001359001002000": ["justice, justification", "état de celui qui est juste devant Dieu, parce que Dieu lui a pardonné et l'a rendu juste"],
+  "001359001003000": ["justice (œuvres de piété)", null],
   "001359001004000": ["justice, bonnes œuvres, aumône", "les bonnes œuvres faites devant Dieu : ici l'aumône, la prière et le jeûne (Mt 6,1-18)"]
 },
 "δικαιόω": {
@@ -484,7 +538,8 @@
   "001383001001000": ["douter, ne pas être sûr de", null]
 },
 "διψάω": {
-  "001390001001000": ["avoir soif", "avoir besoin de boire, pour n'avoir rien bu depuis un certain temps"]
+  "001390001001000": ["avoir soif", "avoir besoin de boire, pour n'avoir rien bu depuis un certain temps"],
+  "001390001002000": ["avoir soif (de), désirer fortement", null]
 },
 "διωγμός": {
   "001393001001000": ["persécution", "harcèlement organisé contre des personnes pour les opprimer"]
@@ -500,6 +555,7 @@
 },
 "δόξα": {
   "001411001004000": ["gloire, louange", "paroles ou actes par lesquels on reconnaît la grandeur de quelqu'un et on lui rend honneur"],
+  "001411001005000": ["gloire, honneur", "honneur rendu à une personne ou à Dieu"],
   "001411001007000": ["puissance glorieuse", null]
 },
 "δοξάζω": {
@@ -525,6 +581,9 @@
 },
 "ἔγκυος": {
   "001495001001000": ["enceinte", "(se dit d'une femme) qui attend un enfant"]
+},
+"εἰκών": {
+  "001522001002000": ["image, ressemblance", null]
 },
 "εἰσακούω": {
   "001536001002000": ["obéir", null]
@@ -556,6 +615,9 @@
 "ἐκχέω": {
   "001645001005000": ["se répandre, être versé", "s'écouler d'un récipient ; en parlant du sang, être répandu"],
   "001645001010000": ["répandre (son sang), mourir en sacrifice", "(en parlant du sang) le verser : mourir de mort violente et, à la dernière Cène, en sacrifice"]
+},
+"ἐλάχιστος": {
+  "001659001003000": ["le plus petit", null]
 },
 "ἐλέγχω": {
   "001665001001000": ["réfuter, faire des reproches", null]
@@ -593,6 +655,15 @@
 "ἐνταφιασμός": {
   "001795001001000": ["préparation pour l'ensevelissement", "préparation d'un corps pour l'ensevelissement"]
 },
+"ἐξαίφνης": {
+  "001825001001000": ["soudainement, tout de suite, immédiatement", null]
+},
+"ἐξάπινα": {
+  "001834001001000": ["soudainement, tout de suite, immédiatement", null]
+},
+"ἐξαυτῆς": {
+  "001839001001000": ["soudainement, tout de suite, immédiatement", null]
+},
 "ἔξεστι": {
   "001846001002000": ["être permis, être légitime", "être permis par la loi (avec une négation : \"ne pas être permis\")"]
 },
@@ -624,6 +695,9 @@
 "ἐπιούσιος": {
   "001984001001000": ["quotidien, de chaque jour", "mot très rare, de sens discuté : « de chaque jour », « du jour qui vient » ou « nécessaire pour vivre »"]
 },
+"ἐπισκέπτομαι": {
+  "001997001004000": ["visiter, venir au secours de", null]
+},
 "ἐπισκοπή": {
   "002002001002000": ["charge de guider l'Église, épiscopat", "fonction religieuse de service et de gouvernement dans l'Église"]
 },
@@ -644,12 +718,19 @@
 "ἔρχομαι": {
   "002080001002000": ["venir", null]
 },
+"ἔσχατος": {
+  "002088001002000": ["dernier, le moins important", null]
+},
 "εὐγενής": {
   "002115001002000": ["noble, ouvert d'esprit, bien disposé", "qui est disposé à apprendre et à juger les choses avec justice"]
 },
+"εὐδοκία": {
+  "002118001001000": ["bienveillance, bon plaisir", null]
+},
 "εὐλογέω": {
   "002139001001000": ["bénir, louer, prononcer la bénédiction", "dire du bien de Dieu, le louer ; à table, le bénir pour la nourriture"],
-  "002139001002000": ["bénir", null]
+  "002139001002000": ["bénir", null],
+  "002139001003000": ["bénir", "combler quelqu'un de biens ; se dit surtout de Dieu"]
 },
 "εὐχαριστέω": {
   "002181001001000": ["remercier", null]
@@ -667,6 +748,7 @@
   "002203001001000": ["ennemi, hostile", null]
 },
 "ἔχω": {
+  "002205001016000": ["être malade, être souffrant", null],
   "002205001018000": ["être enceinte, concevoir", null],
   "002205001020000": ["être enceinte", null]
 },
@@ -678,6 +760,9 @@
 },
 "ζῆλος": {
   "002219001001000": ["zèle, dévouement", "profond intérêt pour quelqu'un ou quelque chose, et dévouement à son égard"]
+},
+"ζητέω": {
+  "002225001003000": ["chercher, désirer", null]
 },
 "ζήτησις": {
   "002227001002000": ["discussion, dispute", "affrontement d'opinions très différentes, sans chercher nécessairement un accord"]
@@ -694,8 +779,17 @@
 "ἡγέομαι": {
   "002245001003000": ["régner sur, commander, gouverner", null]
 },
+"ἡμέρα": {
+  "002259001008000": ["jour", null]
+},
 "θάνατος": {
   "002294001001000": ["mort", null]
+},
+"θαυμάζω": {
+  "002302001001000": ["s'émerveiller, s'étonner, admirer", null]
+},
+"θέλημα": {
+  "002313001001000": ["volonté, souhait, désir", null]
 },
 "θέλω": {
   "002315001005000": ["vouloir dire, signifier", "(idiomatique, littéralement : vouloir être) avoir un sens, devoir être compris d'une manière particulière"]
@@ -726,6 +820,9 @@
 "θυμιάω": {
   "002377001001000": ["offrir de l'encens, brûler l'encens", null]
 },
+"θύρα": {
+  "002381001002000": ["porte, entrée", null]
+},
 "Ἰάκωβος": {
   "002392001002000": [null, "un des « frères » de Jésus, c'est-à-dire de ses proches parents (voir ἀδελφός)"],
   "002392001004000": [null, "fils d'une autre Marie ; Marc l'appelle « le Mineur » (Mc 15,40)"]
@@ -738,6 +835,9 @@
 },
 "ἱερατεία": {
   "002409001001000": ["prêtrise", null]
+},
+"ἱκανός": {
+  "002428001003000": ["digne, capable", null]
 },
 "ἱμάς": {
   "002441001002000": ["coups de fouet, flagellation", "action de frapper durement avec un fouet"]
@@ -771,7 +871,9 @@
   "002578001003000": ["bien, avec raison", null]
 },
 "καρπός": {
-  "002594001004000": ["fruit, récolte", "ce que donne une plante, dans des expressions comme ποιέω καρπόν \"porter du fruit\""]
+  "002594001003000": ["fruit, résultat des actes", null],
+  "002594001004000": ["fruit, récolte", "ce que donne une plante, dans des expressions comme ποιέω καρπόν \"porter du fruit\""],
+  "002594001008000": ["fruit (des entrailles), enfant", null]
 },
 "καταδικάζω": {
   "002621001001000": ["condamner, rendre un verdict de culpabilité", null]
@@ -796,6 +898,9 @@
 },
 "κλέπτω": {
   "002827001001000": ["voler", null]
+},
+"κληρονομέω": {
+  "002830001001000": ["hériter, recevoir", null]
 },
 "κλίνω": {
   "002842001004000": ["décliner, baisser (en parlant du jour)", null]
@@ -871,6 +976,9 @@
 "λατρεύω": {
   "003017001001000": ["rendre un culte, servir (Dieu), adorer", "servir Dieu par les actes du culte"]
 },
+"λέγω": {
+  "003022001006000": ["penser en soi-même, se dire en soi-même", null]
+},
 "λείπω": {
   "003025001003000": ["manquer, rester à faire", "être une chose qu'il faut encore faire"]
 },
@@ -903,6 +1011,9 @@
 "μαίνομαι": {
   "003130001001000": ["perdre la raison, être insensé, être fou, être hors de sens", null]
 },
+"μακαρίζω": {
+  "003131001001000": ["proclamer bienheureux, dire bienheureux", null]
+},
 "μαρτυρία": {
   "003166001001000": ["témoignage", "action de déclarer ce que l'on connaît directement d'une personne ou d'un événement"]
 },
@@ -929,15 +1040,24 @@
   "003210001002000": ["devoir", "être inévitable, en parlant de ce qui va arriver"],
   "003210001004000": ["être à venir, être futur", "(au participe : \"à venir, futur\") appartenir au temps qui commence après maintenant"]
 },
+"μέν": {
+  "003217001002000": ["donc, alors (souvent non traduit)", null]
+},
 "μερίζω": {
   "003223001001000": ["diviser, désunir", null],
   "003223001002000": ["distribuer, donner à chacun son tour", null]
+},
+"μέρος": {
+  "003229001003000": ["région, territoire, pays, contrée", null]
 },
 "μεστός": {
   "003240001003000": ["rempli de, entièrement livré à", "très engagé dans une activité ou une attitude"]
 },
 "μεταβαίνω": {
   "003243001001000": ["bouger d'un lieu à l'autre, se changer de lieu, partir", null]
+},
+"μεταμορφόομαι": {
+  "003255001002000": ["être transfiguré, changer d'aspect", null]
 },
 "μετανοέω": {
   "003256001001000": ["se convertir, se repentir", "changer sa manière de penser et de vivre, en se détournant du péché"]
@@ -946,10 +1066,16 @@
   "003257001001000": ["conversion, repentir", "changement de la manière de penser et de vivre, en se détournant du péché"]
 },
 "μεταξύ": {
-  "003258001003000": [null, "le temps qui passe entre deux moments"]
+  "003258001003000": ["entre-temps, pendant ce temps", "le temps qui passe entre deux moments"]
 },
 "μή": {
   "003278001002000": ["est-ce que par hasard… ?", "ouvre une question qui attend un « non »"]
+},
+"μήγε": {
+  "003279001001000": [null, "une combination de la particule négative μή \"ne... pas\", et la particule postposée un peu emphatique γέ; celles-ci sont souvent écrites séparement"]
+},
+"μικρός": {
+  "003305001007000": ["petit, insignifiant", null]
 },
 "μιμνῄσκομαι": {
   "003310001001000": ["se rappeler, se souvenir, penser à nouveau", null]
@@ -1006,6 +1132,9 @@
 "νόσος": {
   "003457001001000": ["maladie", "état de maladie"]
 },
+"νύξ": {
+  "003473001003000": ["nuit", null]
+},
 "ὁδεύω": {
   "003496001001000": ["voyager, être en chemin", null]
 },
@@ -1013,7 +1142,8 @@
   "003500001001000": ["voyage, chemin", "action d'aller d'un lieu à un autre"]
 },
 "ὁδός": {
-  "003501001002000": ["chemin, voyage", "trajet que quelqu'un fait d'un lieu à un autre"]
+  "003501001002000": ["chemin, voyage", "trajet que quelqu'un fait d'un lieu à un autre"],
+  "003501001003000": ["chemin, voie, façon de vivre", "(sens élargi au figuré de ὁδός \"chemin\") façon de vivre qui mène à un but ; en Jn 14,6, le Christ, par qui l'on va au Père"]
 },
 "οἶδα": {
   "003511001001000": ["connaître, savoir, avoir connaissance de, être familiarisé avec", null]
@@ -1035,6 +1165,9 @@
 "ὀλιγοπιστία": {
   "003544001001000": ["peu de foi, manque de foi", "foi petite et insuffisante"]
 },
+"ὄμμα": {
+  "003567001001000": ["œil, yeux", null]
+},
 "ὀμνύω": {
   "003568001001000": ["jurer, faire un serment", null]
 },
@@ -1054,35 +1187,61 @@
   "003612001002000": [null, "ce qu'une personne voit parce que Dieu le lui montre ; en Mt 17,9, la Transfiguration"]
 },
 "ὁράω": {
-  "003615001001000": ["voir", null]
+  "003615001001000": ["voir", null],
+  "003615001005000": ["voir, faire l'expérience de", null]
 },
 "ὀργή": {
   "003616001002000": ["colère, châtiment", null]
 },
+"ὅριον": {
+  "003631001001000": ["région, territoire, pays, contrée", null]
+},
 "ὅρκος": {
   "003633001001000": ["serment", "déclaration qui prend Dieu à témoin de sa vérité et accepte son châtiment si elle est fausse (quand c'est Dieu qui jure, il répond lui-même de sa parole)"]
 },
+"ὄρνις": {
+  "003639001001000": ["poule", null]
+},
+"ὀρφανός": {
+  "003644001002000": ["orphelin, sans défense", null]
+},
 "ὀρχέομαι": {
   "003645001001000": ["danser", "bouger le corps en rythme, d'habitude au son de la musique"]
+},
+"ὅστις": {
+  "003654001001000": ["quiconque, n'importe lequel, qui, lequel", null]
 },
 "οὐ": {
   "003661001002000": ["ne… pas… ?", "ouvre une question qui attend un « oui »"],
   "003661001005000": ["n'est-il pas vrai que… ?", "ouvre une question qui attend, avec beaucoup de force, un « oui »"]
 },
+"οὐαί": {
+  "003664001001000": ["malheur à, malheur", "cri de douleur ou de menace devant un malheur"]
+},
 "οὐκοῦν": {
   "003671001001000": ["donc… ?, alors… ?", "ouvre une question qui tire une conclusion et attend un « oui »"]
+},
+"οὐρανός": {
+  "003677001003000": ["ciel, Dieu (dit avec respect)", null]
 },
 "οὖς": {
   "003680001002000": ["ouïe, action d'entendre", "(une extension figurative du sens de οὖς \"ouïe\") l'action d'écouter"]
 },
+"οὕτω": {
+  "003684001002000": ["ainsi, de cette façon", "se rapportant à ce qui suit"]
+},
 "οὐχί": {
   "003685001002000": ["ne… pas… ?, n'est-ce pas… ?", "ouvre une question qui attend un « oui », avec plus de force que οὐ"]
+},
+"ὀφειλέτης": {
+  "003686001003000": ["débiteur, offenseur", null]
 },
 "ὀφείλημα": {
   "003688001003000": ["dette, offense, péché", null]
 },
 "ὀφείλω": {
-  "003689001002000": ["falloir, devoir", null]
+  "003689001002000": ["falloir, devoir", null],
+  "003689001004000": ["devoir, offenser", null]
 },
 "ὀφθαλμός": {
   "003693001003000": ["yeux, intelligence", null]
@@ -1100,6 +1259,9 @@
 },
 "παραδέχομαι": {
   "003760001001000": ["accepter, accueillir", null]
+},
+"παραδίδωμι": {
+  "003761001007000": ["remettre (l'esprit), mourir", null]
 },
 "παραιτέομαι": {
   "003769001005000": ["refuser d'écouter, refuser d'obéir", null]
@@ -1124,6 +1286,15 @@
 "παρατήρησις": {
   "003807001001000": ["observation, surveillance", "action de regarder une chose de près et avec soin"]
 },
+"παρατίθημι": {
+  "003808001003000": ["remettre, confier", null]
+},
+"παραχρῆμα": {
+  "003816001001000": ["soudainement, tout de suite, immédiatement", null]
+},
+"παρεκτός": {
+  "003825001001000": ["hormis, sauf", "indique ce qui reste en dehors de ce qui a été dit"]
+},
 "παρέρχομαι": {
   "003830001003000": ["désobéir, enfeindre la loi, transgresser", null],
   "003830001005000": ["passer, être écoulé", null]
@@ -1144,8 +1315,14 @@
 "πάσχω": {
   "003860001001000": ["souffrir, éprouver une douleur", null]
 },
+"πατήρ": {
+  "003864001008000": ["père (celui que l'on suit et imite)", null]
+},
 "πείθω": {
   "003885001002000": ["se fier à, croire en, dépendre de, avoir (pleine) confiance en", null]
+},
+"πεινάω": {
+  "003886001002000": ["avoir faim (de), désirer fortement", null]
 },
 "πειράζω": {
   "003888001001000": ["éprouver, examiner, mettre à l'épreuve", null],
@@ -1189,6 +1366,9 @@
   "004009001002000": ["foi, confiance", "pleine confiance en quelqu'un, à qui l'on se fie et dont on dépend"],
   "004009001004000": ["foi", "foi en la Bonne Nouvelle de Jésus-Christ, propre à ceux qui le suivent"]
 },
+"πιστός": {
+  "004010001001000": ["croyant, fidèle", null]
+},
 "πλανάω": {
   "004012001001000": ["tromper, égarer", null]
 },
@@ -1210,14 +1390,25 @@
 "πληροφορέω": {
   "004038001004000": ["être absolument certain, être certain", null]
 },
+"πληρόω": {
+  "004040001006000": ["accomplir, donner le vrai sens à", null]
+},
+"πλησίον": {
+  "004042001002000": ["prochain", "l'autre personne, qui est proche et que l'on doit aimer (Lc 10,29-37)"]
+},
 "πνεῦμα": {
-  "004054001007000": ["vent, souffle", null]
+  "004054001007000": ["vent, souffle", null],
+  "004054001013000": ["pauvre en esprit, humble", null]
 },
 "πνέω": {
   "004057001001000": ["souffler", "se déplacer assez rapidement (en parlant de l'air), sans préciser la force de ce mouvement"]
 },
 "ποιέω": {
-  "004063001002000": ["faire, agir, réaliser, accomplir, effectuer", null]
+  "004063001002000": ["faire, agir, réaliser, accomplir, effectuer", null],
+  "004063001007000": ["établir, instituer", null]
+},
+"ποιμήν": {
+  "004069001002000": ["berger, pasteur", "celui qui prend soin du peuple de Dieu et le guide ; dans les Évangiles, le Christ (Jn 10,11)"]
 },
 "πόλεμος": {
   "004074001001000": ["guerre", "lutte armée entre des peuples ou des armées"],
@@ -1288,6 +1479,15 @@
   "004333001001000": ["chute, ruine, destruction", "(sens élargi au figuré de πτῶσις \"tomber\", sans occurrence dans le NT) destruction ou ruine, surtout de ce qui était auparavant élevé"],
   "004333001003000": ["chute", "changement brusque et profond vers le pire"]
 },
+"πτωχός": {
+  "004336001003000": ["pauvre en esprit, humble", null]
+},
+"πύλη": {
+  "004342001002000": ["(les) portes (de l'Hadès), la puissance de la mort", "(locution, littéralement : « les portes de l'Hadès ») la puissance de la mort"]
+},
+"πῦρ": {
+  "004345001003000": ["feu", "(au figuré) quelque chose qui se répand comme le feu ; deux versets plus loin, Jésus parle de division (Lc 12,51)"]
+},
 "πυρέσσω": {
   "004348001001000": ["avoir de la fièvre", null]
 },
@@ -1309,9 +1509,13 @@
 "σαλπίζω": {
   "004440001002000": ["sonner la trompette", null]
 },
+"σαπρός": {
+  "004453001001000": ["mauvais, pourri", null]
+},
 "σάρξ": {
-  "004463001002000": ["corps", null],
-  "004463001003000": ["chair, être humain", "(sens figuré de « chair ») l'être humain dans sa condition corporelle et mortelle"]
+  "004463001002000": ["chair, corps", null],
+  "004463001003000": ["chair, être humain", "(sens figuré de « chair ») l'être humain dans sa condition corporelle et mortelle"],
+  "004463001010000": ["chair (la chair et le sang = l'homme)", null]
 },
 "σείω": {
   "004479001003000": ["trembler, frissoner, secouer", null]
@@ -1354,6 +1558,9 @@
   "004615001001000": ["rébellion", null],
   "004615001002000": ["dissension, dispute vive", "affrontement intense entre des opinions contraires"],
   "004615001003000": ["existence, maintien", "l'état d'exister, impliquant le fait de se trouver en un lieu ou une position"]
+},
+"στέγη": {
+  "004622001001000": ["toit", "la couverture d'une maison"]
 },
 "στεῖρα": {
   "004624001001000": ["stérile", null]
@@ -1425,6 +1632,9 @@
 "σωφρονέω": {
   "004897001002000": ["avoir un jugement sûr, être sensé, avoir du bon sens", null]
 },
+"ταπεινόω": {
+  "004919001006000": ["s'humilier, s'abaisser", "se mettre soi-même au-dessous des autres"]
+},
 "ταπείνωσις": {
   "004920001002000": ["humilité, basse condition, abaissement", "condition basse ou humble de quelqu'un"]
 },
@@ -1440,6 +1650,10 @@
 },
 "τελέω": {
   "004954001003000": ["faire advenir, réaliser, mener à bien, accomplir", null]
+},
+"τεσσεράκοντα": {
+  "004963001003000": ["quarante", null],
+  "004963001004000": ["quarante", null]
 },
 "τηρέω": {
   "004982001002000": ["garder, surveiller", null],
@@ -1460,6 +1674,9 @@
 "τρόμος": {
   "005045001001000": ["tremblement", "tremblement du corps, souvent de peur ou d'effroi"]
 },
+"τρυγών": {
+  "005057001001000": ["tourterelle", "oiseau semblable à la colombe, mais plus petit et sauvage (Streptopelia turtur) ; on l'offrait au Temple (Lc 2,24)"]
+},
 "τρυφή": {
   "005062001001000": ["luxe, vie de plaisirs", "vie de luxe, généralement avec des excès dans la nourriture et la boisson"]
 },
@@ -1471,6 +1688,9 @@
 },
 "ὑδρωπικός": {
   "005094001001000": ["hydropique", "qui a le corps enflé parce qu'il retient du liquide"]
+},
+"υἱός": {
+  "005098001005000": ["fils (de)", null]
 },
 "ὑπάγω": {
   "005104001004000": ["quitter ce monde, mourir", null]
@@ -1507,6 +1727,9 @@
 },
 "ὑψηλός": {
   "005199001005000": ["hautain, orgueilleux, arrogant", "qui se croit au-dessus des autres"]
+},
+"ὕψος": {
+  "005202001004000": ["le haut, le ciel (l'aurore venue d'en haut)", null]
 },
 "ὑψόω": {
   "005203001002000": ["exalter", null]
@@ -1551,7 +1774,9 @@
   "005348001002000": ["illuminer, éclairer, révéler", "donner la lumière à quelqu'un, pour qu'il connaisse la vérité"]
 },
 "χάρις": {
-  "005372001001000": ["grâce, faveur, bonté", "faveur donnée gratuitement ; bonté avec laquelle on traite quelqu'un"]
+  "005372001001000": ["grâce, faveur, bonté", "faveur donnée gratuitement ; bonté avec laquelle on traite quelqu'un"],
+  "005372001002000": ["grâce, don", null],
+  "005372001004000": ["grâce, faveur", null]
 },
 "χαριτόω": {
   "005374001001000": ["gratifier, combler de grâce, favoriser", "donner à quelqu'un grâce ou faveur ; en Lc 1,28, κεχαριτωμένη (participe parfait passif) est celle qui a reçu cette faveur et y demeure"]
@@ -1571,9 +1796,16 @@
 "χρίω": {
   "005432001001000": ["oindre, attribuer, désigner", null]
 },
+"χώρα": {
+  "005445001002000": ["région, territoire, pays, contrée", null]
+},
 "ψυχή": {
   "005475001001000": ["âme, for intérieur, cœur, être", "l'intérieur de la personne, par lequel elle pense, veut et ressent"],
-  "005475001002000": ["vie", null]
+  "005475001002000": ["vie", null],
+  "005475001011000": ["âme", null]
+},
+"ὦ": {
+  "005483001001000": ["ô", null]
 },
 "ὠδίν": {
   "005487001001000": ["douleurs de l'enfantement", "douleurs qui accompagnent l'accouchement"],
