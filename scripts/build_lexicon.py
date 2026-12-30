@@ -257,8 +257,6 @@ SLIPS = {
         ("'malo') κακός, κακῶς)", "'malo')"),
         ("en lengua griego", "en lengua griega"),
         ("Samαμάρεια", "Σαμάρεια"),
-        (" πορεύεσ θε οπν ἐπὶ τὰς διεξόδους τῶν ὁδῶν ir a donde las principales calles finalizan al salir de "
-         "la ciudad |sMAT.22 9|s*", ""),
     ],
     "fr": [
         ("comparerυἱός", "comparer υἱός"),
