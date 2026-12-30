@@ -174,10 +174,13 @@ MOVED = [
     ("ὀνομάζω", "luke 6:13", [1]),  # "whom also he named apostles", not "to pronounce a name"
     ("ἅπτω", "luke 8:16", [1]),  # "no man lighting a candle", not "to touch"
     ("λαμβάνω", "luke 9:39", [1]),  # "a spirit seizeth him", not "to take advantage of"
+    ("εἶδος", "luke 9:29", [1]),  # "the shape of his countenance was altered", and not "sight" as well
     ("παντελής", "luke 13:11", [2]),  # "she could not look upwards at all", and not "forever"
     ("νεκρός", "luke 15:24,32", [1]),  # "this my son was dead", not "useless"
     ("δικαιόω", "luke 18:14", [1]),  # "this man went down justified", not "proved right"
+    ("λείπω", "luke 18:22", [3]),  # "yet one thing is wanting to thee": to do, not to possess
     ("ἐξομολογέω", "luke 22:6", [1]),  # Judas "promised", and did not "praise"
+    ("ὁρίζω", "luke 22:22", [1]),  # "according to that which is determined", not "to assign a task"
     ("ὄνομα", "john 1:12; 2:23; 17:6,26", [1]),  # "his name", "thy name", not "person" or "reputation"
     ("ὁδός", "john 1:23", [1]),  # "make straight the way of the Lord", not "Christian way of life"
     ("μαρτυρέω", "john 5:32", [1]),  # "the witness which he witnesseth of me", not "to speak well of"

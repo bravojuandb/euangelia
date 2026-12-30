@@ -382,6 +382,9 @@
 "γογγυσμός": {
   "001125001001000": ["murmure, plainte", "expression du mécontentement, souvent à voix basse"]
 },
+"γράμμα": {
+  "001134001005000": [null, "(pl) la masse d'information acquise à l'école ou par l'étude d'écrits"]
+},
 "γράφω": {
   "001138001002000": ["être écrit (dans l'Écriture)", "(au passif : γέγραπται \"il est écrit\") formule par laquelle on cite l'Écriture"]
 },
@@ -471,7 +474,8 @@
 },
 "δικαιόω": {
   "001360001001000": ["justifier, rendre juste", "rendre quelqu'un juste : lui pardonner ses péchés et le mettre dans la relation qui convient avec Dieu"],
-  "001360001003000": ["justifier, acquitter", "déclarer quelqu'un libre de sa faute"]
+  "001360001003000": ["justifier, acquitter", "déclarer quelqu'un libre de sa faute"],
+  "001360001005000": [null, "reconnaître que Dieu est juste et accepter ce qu'il commande"]
 },
 "δικαίωμα": {
   "001361001003000": ["acquittement", null]
@@ -941,6 +945,9 @@
 "μετάνοια": {
   "003257001001000": ["conversion, repentir", "changement de la manière de penser et de vivre, en se détournant du péché"]
 },
+"μεταξύ": {
+  "003258001003000": [null, "le temps qui passe entre deux moments"]
+},
 "μή": {
   "003278001002000": ["est-ce que par hasard… ?", "ouvre une question qui attend un « non »"]
 },
@@ -1131,6 +1138,9 @@
   "003854001001000": ["présence", null],
   "003854001002000": ["venue, avènement, arrivée", "arrivée de quelqu'un qui se rend présent en un lieu"]
 },
+"πᾶς": {
+  "003858001006000": [null, "(locution, littéralement : à travers tout) en tout temps, constamment"]
+},
 "πάσχω": {
   "003860001001000": ["souffrir, éprouver une douleur", null]
 },
@@ -1259,6 +1269,9 @@
 "προσεύχομαι": {
   "004239001001000": ["prier, parler à Dieu, demander à Dieu", null]
 },
+"προσκαρτερέω": {
+  "004245001003000": [null, "être toujours prêt à servir quelqu'un"]
+},
 "πρόσωπον": {
   "004288001005000": ["présence", null]
 },
@@ -1377,6 +1390,9 @@
 },
 "συμφωνέω": {
   "004761001001000": ["être en accord avec", null]
+},
+"συναντάω": {
+  "004782001001000": [null, "rencontrer quelqu'un ; en parlant d'un événement, arriver"]
 },
 "συναυξάνομαι": {
   "004790001001000": ["grandir ensemble, croître avec", null]
