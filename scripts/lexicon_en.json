@@ -345,6 +345,9 @@
 "γογγυσμός": {
   "001125001001000": ["murmuring, grumbling, complaint", "expression of discontent, often in a low voice"]
 },
+"γράμμα": {
+  "001134001005000": [null, "(pl) the body of information acquired in school or from the study of writings"]
+},
 "γράφω": {
   "001138001002000": ["to be written (in Scripture)", "(passive: γέγραπται ‘it is written’) formula by which Scripture is quoted"]
 },
@@ -430,7 +433,8 @@
 },
 "δικαιόω": {
   "001360001001000": ["to justify, to make righteous", "to make someone righteous: to forgive his sins and put him in the right relationship with God"],
-  "001360001003000": ["to justify, to acquit", "to clear someone of guilt"]
+  "001360001003000": ["to justify, to acquit", "to clear someone of guilt"],
+  "001360001005000": [null, "to acknowledge that God is just, and to accept what he commands"]
 },
 "δικαίωμα": {
   "001361001003000": ["acquittal", null]
@@ -882,6 +886,9 @@
 "μετάνοια": {
   "003257001001000": ["repentance, conversion", "a change in one's way of thinking and living, turning away from sin"]
 },
+"μεταξύ": {
+  "003258001003000": [null, "the time between two moments"]
+},
 "μή": {
   "003278001002000": ["surely not…?, can it be…?", "opens a question that expects a “no”"]
 },
@@ -1050,6 +1057,9 @@
   "003854001001000": ["presence, being at hand", null],
   "003854001002000": ["coming, arrival", "the arrival of someone who comes to be present in a place"]
 },
+"πᾶς": {
+  "003858001006000": [null, "(an idiom, literally: through all) at all times, constantly"]
+},
 "πάσχω": {
   "003860001001000": ["to suffer, to be in pain", null]
 },
@@ -1159,6 +1169,9 @@
 "προσεύχομαι": {
   "004239001001000": ["to pray, to speak to God, to ask God for", null]
 },
+"προσκαρτερέω": {
+  "004245001003000": [null, "to be always ready to serve someone"]
+},
 "πρόφασις": {
   "004295001001000": ["pretense, pretext", "the appearance of doing one thing while seeking another"]
 },
@@ -1256,6 +1269,9 @@
 },
 "συμφωνέω": {
   "004761001001000": ["to agree with", null]
+},
+"συναντάω": {
+  "004782001001000": [null, "to meet someone; of an event, to happen"]
 },
 "συνείδησις": {
   "004798001001000": ["conscience, awareness", "the fact of knowing something or of being aware of it"]
