@@ -740,8 +740,16 @@ function App() {
           the source code, and the sources and licenses folded away under a
           summary that opens them. */}
       <footer className="credits">
-        {/* Laus Deo Virginique Matri: praise to God and to the Virgin Mother. */}
-        <img className="emblem" src={ldvm} alt="L.D.V.M." lang={LANG.latin} width="150" height="20" />
+        {/* A click on the emblem unfolds the words its letters stand for. */}
+        <details className="emblem">
+          <summary>
+            <img src={ldvm} alt="L.D.V.M." lang={LANG.latin} width="150" height="20" />
+          </summary>
+          <p className="emblem-latin" lang={LANG.latin}>
+            Laus Deo, Virginique Matri.
+          </p>
+          <p>{ui.laus}</p>
+        </details>
         <img className="colophon" src={sello} alt="JB" width="64" height="64" />
         <p className="maker-name">{AUTHOR}</p>
         {/* The address in full, so a reader without a mail program can copy it. */}
