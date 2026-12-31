@@ -96,10 +96,6 @@ export function lexiconLanguage(lang) {
   return LEXICON_LANGUAGES.includes(lang) ? lang : "en";
 }
 
-// The languages with Catholic notes on some Greek words, beside the
-// dictionary: public/data/lexicon/notes.<lang>.json.
-export const WORD_NOTE_LANGUAGES = ["es"];
-
 export const CHAPTER_LABELS = {
   greek: "Κεφάλαιον",
   latin: "Caput",

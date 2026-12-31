@@ -1980,18 +1980,6 @@
   color: var(--muted);
 }
 
-/* How the Church reads the word here, set apart from what the Greek means. */
-.word-note {
-  margin-top: 14px;
-  padding: 1px 12px 10px;
-  border-left: 2px solid var(--rubric);
-  background: rgba(233, 218, 186, 0.45);
-}
-
-.word-note .word-label {
-  margin-top: 8px;
-}
-
 .word-others,
 .word-lsj {
   margin-top: 10px;

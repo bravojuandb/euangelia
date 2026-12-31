@@ -11,12 +11,6 @@ written here are under that license too:
       words.json, in the same order in every language. A third item tells
       where a text is not the dictionary's: 1, a sense written for this site;
       2, one of the dictionary reworded here
-  public/data/lexicon/notes.es.json
-      the Catholic notes, in Spanish, kept apart from the definitions:
-      {catechism: {number: link}, notes: [text, …], places: {gospel:
-      {"chapter:verse": {headword: index in notes}}}}. In a text, {500} is a
-      number of the Catechism, and *…* is in italics. These notes do not come
-      from the dictionary, and are not under its license
   public/data/lexicon/examples.json
       {headword: ["matthew/1/20", …]}: a verse of the Gospels that has each
       sense, in the order of the files above, or null where none has it
@@ -32,8 +26,8 @@ the dictionary gives to the same headword elsewhere in the verse, when no
 other word has taken it and there is only one. MOVED has the last word.
 
 The texts reworded here are in scripts/lexicon_<language>.json, as {headword:
-{sense: [glosses, definition]}}, where null keeps the dictionary's; the notes
-are in scripts/lexicon_notes_es.json. --check writes nothing.
+{sense: [glosses, definition]}}, where null keeps the dictionary's.
+--check writes nothing.
 """
 
 import argparse
@@ -583,29 +577,6 @@ def examples_of(gospels, senses, lexicon):
     return examples
 
 
-def read_notes(path, gospels):
-    """The Catholic notes, by verse and headword."""
-    source = json.loads(path.read_text(encoding="utf-8"))
-    present = {(place[:3], lemma) for verses in gospels.values() for verse in verses for lemma, place in verse}
-    by_place = {gospel: {} for gospel in BOOKS}
-    for index, note in enumerate(source["notes"]):
-        unknown = set(re.findall(r"\{(\d+)\}", note["text"])) - set(source["catechism"])
-        if unknown:
-            raise SystemExit(f"notes: no link to the Catechism, {unknown}")
-        for lemma, verses in note["places"].items():
-            for gospel, chapter, verse in verses_in(verses):
-                if ((BOOK_NUMBERS[gospel], chapter, verse), lemma) not in present:
-                    raise SystemExit(f"notes: no {lemma} in {gospel} {chapter}:{verse}")
-                by_place[gospel].setdefault((chapter, verse), {})[lemma] = index
-    return {
-        "catechism": source["catechism"],
-        "notes": [note["text"] for note in source["notes"]],
-        "places": {
-            gospel: {f"{c}:{v}": found[c, v] for c, v in sorted(found)} for gospel, found in by_place.items()
-        },
-    }
-
-
 def keep_used(senses, lemma, uses):
     return [sense for sense in senses if sense[1] & uses[lemma]] if lemma in ONLY_USED else senses
 
@@ -663,7 +634,6 @@ def main():
     }
     move_senses(gospels, senses, lexicon)
     examples = examples_of(gospels, senses, lexicon)
-    notes = read_notes(here / "lexicon_notes_es.json", gospels)
     total = sum(tally.values())
     for rule, count in tally.most_common():
         print(f"{rule}: {count} words ({count / total:.1%})")
@@ -695,14 +665,11 @@ def main():
             path.parent.mkdir(exist_ok=True)
             lines = ",\n".join(f"{dump(lemma)}:{dump(listed)}" for lemma, listed in texts.items())
             path.write_text(f"{{\n{lines}\n}}\n", encoding="utf-8")
-    print(f"{len(notes['notes'])} notes")
     listed = [verse for verses in examples.values() for verse in verses]
     print(f"{len(listed) - listed.count(None)} senses with a verse of the Gospels, of {len(listed)}")
     if not args.check:
         lines = ",\n".join(f"{dump(lemma)}:{dump(verses)}" for lemma, verses in examples.items())
         (args.out / "lexicon" / "examples.json").write_text(f"{{\n{lines}\n}}\n", encoding="utf-8")
-        lines = ",\n".join(f"{dump(key)}:{dump(value)}" for key, value in notes.items())
-        (args.out / "lexicon" / "notes.es.json").write_text(f"{{\n{lines}\n}}\n", encoding="utf-8")
         for gospel, verses in senses.items():
             lines = ",\n".join(dump(verse) for verse in verses)
             (args.out / gospel / "senses.json").write_text(f"[\n{lines}\n]\n", encoding="utf-8")

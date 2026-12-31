@@ -203,7 +203,6 @@ test("no text has a replacement or control character", () => {
   for (const lang of LEXICON_LANGUAGES) {
     assertCleanText(lexicon[lang], `lexicon/${lang}.json`);
   }
-  assertCleanText(readJSON("lexicon/notes.es.json"), "lexicon/notes.es.json");
 });
 
 // The analysis of the Greek, word by word (scripts/build_words.py).
@@ -402,27 +401,6 @@ test("known words have the right sense", () => {
   // the dictionary's edition lacks.
   assert.deepEqual(sense("john", 2, 15, 25), ["to overturn, to overthrow"]);
   assert.deepEqual(sense("john", 8, 9, 6), ["conscience, moral sensitivity"]);
-});
-
-test("each Catholic note belongs to a word of its verse, and its links exist", () => {
-  const { catechism, notes, places } = readJSON("lexicon/notes.es.json");
-  const cited = new Set(notes.flatMap((text) => [...text.matchAll(/\{(\d+)\}/g)].map(([, number]) => number)));
-  assert.deepEqual(new Set(Object.keys(catechism)), cited);
-  for (const link of Object.values(catechism)) {
-    assert.match(link, /^https:\/\/www\.vatican\.va\/archive\/catechism_sp\/\w+_sp\.html$/);
-  }
-  const used = new Set();
-  for (const [gospel, byVerse] of Object.entries(places)) {
-    for (const [key, byHeadword] of Object.entries(byVerse)) {
-      const headwords = wordsOf(gospel, ...key.split(":").map(Number)).map(([, headword]) => headword);
-      for (const [headword, note] of Object.entries(byHeadword)) {
-        assert.ok(headwords.includes(headword), `${gospel} ${key}: no ${headword}`);
-        assert.ok(notes[note], `${gospel} ${key}: no note ${note}`);
-        used.add(note);
-      }
-    }
-  }
-  assert.equal(used.size, notes.length, "a note no verse has");
 });
 
 test("the commentary names its Fathers and points only to verses that exist", () => {

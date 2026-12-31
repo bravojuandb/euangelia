@@ -39,7 +39,6 @@ Click or tap a word of the Greek text, and a card opens beside it, or at the foo
 
 - its dictionary form and its parsing, in the six languages of the interface;
 - what it means in that verse, where the dictionary tells, and its other senses in the Gospels, each with a link to a verse that has it;
-- on some words that matter to the faith, a note on how the Church reads them, with links to the Catechism (in Spanish only for now);
 - a link to the word in the great dictionaries of ancient Greek, at [Logeion](https://logeion.uchicago.edu/).
 
 The definitions are in Spanish, English and French; the other languages show the English ones. From the keyboard, Tab enters the Greek text, the arrows go from word to word and Enter opens the card. The parsing comes from MACULA Greek, and the definitions from the UBS Dictionary of the Greek New Testament, partly reworded for this site. [docs/data.md](docs/data.md#the-greek-words) lists every change.
@@ -70,7 +69,6 @@ The *Catena Aurea* of Saint Thomas Aquinas: for each verse, a chain of passages 
 | Commentary | *Catena Aurea*, Spanish version from Newman's English, 2026 | Made for this site; see [docs/catena.md](docs/catena.md#the-spanish-version) | — |
 | Dictionary | *UBS Dictionary of the Greek New Testament*, © 2023 United Bible Societies, in English, Spanish and French, adapted here | [ubsicap/ubs-open-license](https://github.com/ubsicap/ubs-open-license/tree/HEAD/dictionaries/greek) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Parsing | MACULA Greek Linguistic Datasets, © 2022–2024 Biblica, Inc., with corrections made here | [Clear-Bible/macula-greek](https://github.com/Clear-Bible/macula-greek/) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| Catholic notes | 22 notes on words of the Gospels, in Spanish, 2026 | Made for this site; see [docs/data.md](docs/data.md#the-dictionary) | — |
 | Title | Thomas à Kempis, *De imitatione Christi*, Latin: 50 sentences, one shown under the title, with translations made for this site | [Wikisource](https://la.wikisource.org/wiki/De_imitatione_Christi) | Public domain |
 
 The SBLGNT is © 2010 Society of Biblical Literature and Logos Bible Software. The [notes on each text](docs/data.md#changes-to-each-text), on [the Greek words](docs/data.md#the-greek-words) and on [the dictionary](docs/data.md#the-dictionary) list every change made here to the sources. The [source manifest](scripts/sources.lock.json) records a fingerprint of each downloaded file and the Wikisource revision used.
