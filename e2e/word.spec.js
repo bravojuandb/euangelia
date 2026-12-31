@@ -22,7 +22,6 @@ test("a Greek word opens its card, and the rest of the verse still marks it", as
   await expect(card(page)).toContainText("λόγος · Jn 1, 14");
   await expect(card(page)).toContainText("sustantivo · nominativo singular masculino");
   await expect(card(page)).toContainText("Verbo, Palabra");
-  await expect(card(page).getByRole("link", { name: "241" })).toHaveAttribute("href", /vatican\.va/);
   // The verse stays marked: the click was for the word.
   await expect(page.locator("#verse-1-14.is-target")).toBeVisible();
 
@@ -154,8 +153,6 @@ test("a language without a dictionary reads the English one, and says so", async
   await expect(card(page)).toContainText("verbo · participio perfetto passivo, vocativo singolare femminile");
   await expect(card(page)).toContainText("to grace, to fill with grace, to favor");
   await expect(card(page)).toContainText("Il dizionario è in inglese.");
-  // The Catholic notes are in Spanish only.
-  await expect(card(page).locator(".word-note")).toHaveCount(0);
 });
 
 test("on a phone the card rises from the foot and leaves the word in sight", async ({ page }) => {

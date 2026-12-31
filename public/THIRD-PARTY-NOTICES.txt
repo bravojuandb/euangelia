@@ -23,8 +23,7 @@ Euangelia keeps the headwords of the Gospels in English, Spanish and French,
 leaves out the notes and the domains, rewords some senses, adds a few and
 corrects misprints. The adapted files, data/lexicon/en.json, es.json, fr.json
 and examples.json and data/<gospel>/senses.json, are under the same license,
-CC BY-SA 4.0. The Catholic notes, in data/lexicon/notes.es.json, are not part
-of the dictionary: they were written for Euangelia.
+CC BY-SA 4.0.
 Every change: https://github.com/bravojuandb/euangelia/blob/main/docs/data.md
 
 Bibbia Martini Open Data, Parola Viva

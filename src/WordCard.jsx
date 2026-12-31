@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useEffectEvent, useLayoutEffect, useRef } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef } from "react";
 import { LANG } from "./config.js";
 import { describeParsing } from "./parsing.js";
 import { wordAt } from "./wordAt.js";
@@ -71,21 +71,6 @@ function Sense({ sense: [glosses, definition, source], words, example }) {
   );
 }
 
-// A note's text: {500} is a number of the Catechism, *…* is in italics.
-function NoteText({ text, catechism }) {
-  return text.split(/(\{\d+\}|\*[^*]+\*)/).map((part, i) => {
-    if (part.startsWith("{")) {
-      const number = part.slice(1, -1);
-      return (
-        <External key={i} href={catechism[number]}>
-          {number}
-        </External>
-      );
-    }
-    return part.startsWith("*") ? <em key={i}>{part.slice(1, -1)}</em> : <Fragment key={i}>{part}</Fragment>;
-  });
-}
-
 // `example`: a verse as in its address, "matthew/1/20".
 function Example({ example, lang, referenceTo }) {
   const [gospel, chapter, verse] = example.split("/");
@@ -107,7 +92,6 @@ function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
   const others = senses
     .map((sense, i) => ({ sense, example: examples[i], n: i + 1 }))
     .filter(({ example, n }) => example && !here.includes(n));
-  const note = data.notes?.places[row.gospel]?.[`${row.chapter}:${row.verse}`]?.[lemma];
   const list = (
     <ol className="word-senses">
       {others.map(({ sense, example, n }) => (
@@ -147,15 +131,6 @@ function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
             {words.unknownHere}
           </p>
           {list}
-        </section>
-      )}
-
-      {note !== undefined && (
-        <section className="word-note">
-          <h3 className="word-label">{words.note}</h3>
-          <p>
-            <NoteText text={data.notes.notes[note]} catechism={data.notes.catechism} />
-          </p>
         </section>
       )}
 
