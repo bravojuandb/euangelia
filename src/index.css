@@ -14,11 +14,14 @@
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   color: var(--text);
+  /* The plain colour is that of the paper inside the frame. The gradients
+     cover it, but a browser shows it, in place of white, where a fast scroll
+     leaves it behind with the drawing. */
   background:
     radial-gradient(circle at top, rgba(255, 255, 255, 0.28), transparent 28%),
     radial-gradient(circle at 18% 20%, rgba(170, 132, 74, 0.08), transparent 18%),
     radial-gradient(circle at 84% 32%, rgba(170, 132, 74, 0.06), transparent 22%),
-    linear-gradient(180deg, #f3e8c5 0%, #ead8aa 100%);
+    linear-gradient(180deg, #f3e8c5 0%, #ead8aa 100%) #f6edd6;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
