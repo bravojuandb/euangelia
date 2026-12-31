@@ -141,3 +141,18 @@ test("the emblem at the foot unfolds its words, in the language of the reader", 
   await emblem.click();
   await expect(latin).toBeHidden();
 });
+
+test("the bands fade out beyond the frame, but within the window", async ({ page }) => {
+  for (const width of [1920, 1280, 760]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const address of ["/#es/john/3", "/juan/3/"]) {
+      await page.goto(address);
+      await expect(page.locator(".parallel-verse-row").first()).toBeAttached();
+      const band = await page.locator(".reader-nav").boundingBox();
+      const title = await page.locator(".masthead").boundingBox();
+      expect(band.x, `${address} at ${width}`).toBeGreaterThanOrEqual(0);
+      expect(band.x + band.width, `${address} at ${width}`).toBeLessThanOrEqual(width);
+      expect(band.x, `${address} at ${width}`).toBeLessThan(title.x);
+    }
+  }
+});

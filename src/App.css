@@ -27,6 +27,17 @@
   color: var(--ink);
 }
 
+/* Wider screens: the bands are whole as far as the frame, in line with the
+   title, and fade out beyond it, over the paper on each side. The fade is
+   as long as the window leaves room beside the page (wider than its
+   1720 px), and within the page's 26 px of padding where it does not:
+   18 px, not 26, in the sum, as 100vw counts the scrollbar too. */
+@media (min-width: 721px) {
+  .app-shell {
+    --edge-fade: clamp(24px, (100vw - 1720px) / 2 + 18px, 48px);
+  }
+}
+
 /* EB Garamond's Latin localized forms turn "u" into "v" (Verbvm); keep the
    edition's spelling. */
 :lang(la) {
@@ -232,8 +243,11 @@
     text-align: right;
   }
 
+  /* The padding keeps the choices where the frame is. */
   .settings {
     grid-column: 1 / -1;
+    margin-inline: calc(-1 * var(--edge-fade));
+    padding-inline: var(--edge-fade);
   }
 }
 
@@ -243,7 +257,7 @@
   .settings {
     justify-content: flex-start;
     margin-top: 14px;
-    padding: 8px 14px;
+    padding: 8px calc(14px + var(--edge-fade));
     background: linear-gradient(
       90deg,
       transparent,
@@ -567,7 +581,10 @@
   box-shadow: 0 8px 20px rgba(92, 65, 30, 0.06);
 }
 
-/* At rest the panel fades out at its sides, its rules with it. */
+/* The panel fades out at its sides, its rules with it, beyond the frame:
+   the frame and the text that scroll under it once it is stuck to the top
+   stay hidden under its solid middle. The padding keeps its contents over
+   the text. */
 @media (min-width: 721px) {
   .reader-nav {
     --fade-rule: linear-gradient(
@@ -577,7 +594,10 @@
       var(--rule) calc(100% - var(--edge-fade)),
       transparent
     );
+    --reach: calc(14px + var(--edge-fade));
 
+    margin-inline: calc(-1 * var(--edge-fade));
+    padding-inline: var(--reach);
     border-image: var(--fade-rule) 1;
     background: linear-gradient(
       90deg,
@@ -589,39 +609,14 @@
     box-shadow: none;
   }
 
+  /* The rule between the rows, as long as those of the panel. */
   .reader-tools {
+    margin-inline: calc(-1 * var(--reach));
+    padding-inline: var(--reach);
     border-image: var(--fade-rule) 1;
   }
 
-  /* Stuck to the top over the text, it fades out as at rest, but beyond
-     the frame: it reaches out over the paper on each side (the padding
-     keeps its contents where they were) and fades there, so the frame and
-     the text scrolling under it stay hidden under its solid middle. Its
-     shadow fades with it. The fade is as long as at rest where the window
-     leaves room beside the page (wider than its 1720 px), and within the
-     page's 26 px of padding where it does not: 18 px, not 26, in the sum,
-     as 100vw counts the scrollbar too. */
-  .reader-nav[data-stuck] {
-    --stuck-fade: clamp(24px, (100vw - 1720px) / 2 + 18px, var(--edge-fade));
-    --fade-rule: linear-gradient(
-      90deg,
-      transparent,
-      var(--rule) var(--stuck-fade),
-      var(--rule) calc(100% - var(--stuck-fade)),
-      transparent
-    );
-
-    margin-inline: calc(-1 * var(--stuck-fade));
-    padding-inline: calc(14px + var(--stuck-fade));
-    background: linear-gradient(
-      90deg,
-      transparent,
-      #f4ead0 var(--stuck-fade),
-      #f4ead0 calc(100% - var(--stuck-fade)),
-      transparent
-    );
-  }
-
+  /* Stuck, it casts a shadow, which fades with it. */
   .reader-nav[data-stuck]::after {
     content: "";
     position: absolute;
@@ -633,8 +628,8 @@
     mask-image: linear-gradient(
       90deg,
       transparent,
-      #000 var(--stuck-fade),
-      #000 calc(100% - var(--stuck-fade)),
+      #000 var(--edge-fade),
+      #000 calc(100% - var(--edge-fade)),
       transparent
     );
     pointer-events: none;
@@ -1774,9 +1769,7 @@
 
 /* Under the guide's point on the Catena: what it is, folded. */
 .guide-fold summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-block;
   margin-top: 4px;
   list-style: none;
   cursor: pointer;
@@ -1790,8 +1783,12 @@
   display: none;
 }
 
+/* An inline block, so that the underline does not reach the arrow, and turn
+   with it. */
 .guide-fold summary::after {
   content: "›";
+  display: inline-block;
+  margin-left: 6px;
   color: var(--faint);
   transform: rotate(90deg);
   transition: transform 0.2s ease;

@@ -75,6 +75,14 @@
   position: static;
 }
 
+/* These pages are as wide as the window, so their bands have only the
+   page's padding to fade out in (--edge-fade in App.css). */
+@media (min-width: 721px) {
+  .chapter-page {
+    --edge-fade: 24px;
+  }
+}
+
 .chapter-page .open-reader {
   margin: 0 auto 22px;
   text-align: center;

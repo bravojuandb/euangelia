@@ -59,9 +59,8 @@ export function useReaderNav(chapters) {
   }, []);
 
   // The nav is marked with `data-stuck` while it sticks to the top of the
-  // screen: App.css then makes it solid, so what scrolls under its faded
-  // ends (the top of the frame) stays hidden. With the root's top edge a
-  // pixel lower, the stuck nav is no longer wholly inside it.
+  // screen: App.css then gives it a shadow over the text. With the root's
+  // top edge a pixel lower, the stuck nav is no longer wholly inside it.
   useEffect(() => {
     const nav = navRef.current;
     const observer = new IntersectionObserver(
