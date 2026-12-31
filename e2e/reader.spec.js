@@ -104,6 +104,23 @@ test("a verse link on a chapter page clears the column headings", async ({ page 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("a chapter chosen is there at once, without gliding over the text between", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#en/matthew/1");
+  await expect(page.locator("#chapter-1")).toBeInViewport();
+  for (const chapter of [28, 2]) {
+    const [atOnce, inTheEnd] = await page.evaluate(async (chapter) => {
+      const top = () => Math.round(document.getElementById(`chapter-${chapter}`).getBoundingClientRect().top);
+      document.querySelector(`.chapter-chip:nth-child(${chapter})`).click();
+      const atOnce = top();
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      return [atOnce, top()];
+    }, chapter);
+    await expect(page.locator(`#chapter-${chapter}`)).toBeInViewport();
+    expect(Math.abs(atOnce - inTheEnd)).toBeLessThanOrEqual(2);
+  }
+});
+
 test("the reader recovers from invalid settings and keeps a new choice of columns", async ({ page }) => {
   await page.goto("/juan/3/");
   await page.evaluate(() => {
