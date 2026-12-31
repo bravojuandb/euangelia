@@ -808,6 +808,22 @@
     inset 0 0 80px rgba(153, 119, 60, 0.06);
 }
 
+/* A whole Gospel is so tall that the four gradients of its paper are four
+   vertical ones, and a browser without a graphics card takes three times as
+   long to draw them, at each jump to a chapter. Here they are added up in
+   one, of the same colours to the eye (at most 4 levels of 255 apart). */
+.reader.is-gospel .parallel-reader {
+  background: linear-gradient(
+    180deg,
+    rgba(247, 240, 221, 0.989) 0%,
+    rgba(244, 236, 214, 0.982) 12%,
+    rgba(246, 238, 216, 0.975) 20%,
+    rgba(247, 238, 215, 0.969) 28%,
+    rgba(248, 240, 218, 0.966) 35%,
+    rgba(244, 235, 209, 0.94) 100%
+  );
+}
+
 .parallel-reader,
 .parallel-verse-row,
 .chapter-divider {

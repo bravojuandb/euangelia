@@ -5,15 +5,17 @@ function scrollBehavior() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 }
 
-// Scrolls to a chapter heading or a verse row; false if it is not on the page.
-function scrollToPlace(chapter, verse, behavior = scrollBehavior()) {
+// Jumps to a chapter heading or a verse row; false if it is not on the page.
+// At once: a smooth scroll takes the browser a second and a half, to the next
+// chapter as to the last, over text it has no time to draw.
+function scrollToPlace(chapter, verse) {
   const element = document.getElementById(
     verse ? `verse-${chapter}-${verse}` : `chapter-${chapter}`,
   );
   if (!element) {
     return false;
   }
-  element.scrollIntoView({ behavior, block: verse ? "center" : "start" });
+  element.scrollIntoView({ behavior: "instant", block: verse ? "center" : "start" });
   return true;
 }
 
@@ -113,7 +115,7 @@ function keepAnchor({ block, line, gap, into }) {
 }
 
 // How long after the page last moved it is taken to be still moving: in a
-// smooth scroll to a chapter, or carried on by a finger.
+// smooth scroll to the head of the text, or carried on by a finger.
 const STILL_AFTER = 150;
 
 // Keeps the reader's place when the text is laid out anew: at another size
@@ -230,7 +232,7 @@ export function useReadingPosition({ navRef, initial, gospel, isDaily, allTextsS
     if (place.resume) {
       resumeAt(place, navRef.current);
     } else {
-      scrollToPlace(place.chapter, place.verse, "auto");
+      scrollToPlace(place.chapter, place.verse);
     }
     // The Gospel and the view are dependencies too: a Gospel already loaded
     // is ready at once.
@@ -292,7 +294,7 @@ export function useReadingPosition({ navRef, initial, gospel, isDaily, allTextsS
     }
     const { top, bottom } = marker.getBoundingClientRect();
     if (top < coveredTop(navRef.current) || bottom > window.innerHeight) {
-      scrollToPlace(row.chapter, row.verse, "auto");
+      scrollToPlace(row.chapter, row.verse);
     }
     marker.focus({ preventScroll: true });
   }

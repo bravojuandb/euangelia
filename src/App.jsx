@@ -664,7 +664,7 @@ function App() {
       <main
         ref={readerRef}
         data-catena={showCatena ? "" : undefined}
-        className={`reader ${visibleColumns.length > 1 ? "is-multi" : "is-single"}${stacked ? " is-stacked" : ""}`}
+        className={`reader ${visibleColumns.length > 1 ? "is-multi" : "is-single"}${stacked ? " is-stacked" : ""}${isDaily ? "" : " is-gospel"}`}
       >
         {loadError ? (
           <p className="status-message">{ui.loadError}</p>
