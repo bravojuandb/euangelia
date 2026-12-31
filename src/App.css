@@ -2076,7 +2076,7 @@
 
 .scroll-arrows {
   position: fixed;
-  right: max(14px, env(safe-area-inset-right));
+  right: calc(var(--scrollbar-room, 0px) + max(14px, env(safe-area-inset-right)));
   bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 15;
   display: flex;

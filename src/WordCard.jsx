@@ -32,7 +32,9 @@ function placeCard(card, word, coveredTop) {
     card.removeAttribute("style");
     return;
   }
-  const { clientWidth, clientHeight } = document.documentElement;
+  const { clientHeight } = document.documentElement;
+  // Without the page's scrollbar (PageScrollbar.jsx).
+  const { clientWidth } = document.getElementById("root");
   // The first line of a word broken in two.
   const box = word.getClientRects()[0] ?? word.getBoundingClientRect();
   const below = clientHeight - box.bottom - GAP - MARGIN;

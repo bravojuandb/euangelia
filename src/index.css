@@ -39,7 +39,9 @@ body {
 /* The scrollbar of the page, in its colours: a brown thumb on the paper's
    edge, without the system's arrows nor white track. Chrome would leave these
    rules aside for the standard ones, which keep the arrows on Windows: those
-   are for Firefox. Touch screens keep their own, which takes no room. */
+   are for Firefox. Touch screens keep their own, which takes no room. The
+   reader soon puts its own in its place, with the same look (.page-scrollbar);
+   this one is for the pages of each chapter, and for want of a script. */
 @media (hover: hover) and (pointer: fine) {
   html::-webkit-scrollbar {
     width: 14px;
@@ -75,6 +77,60 @@ body {
     html {
       scrollbar-color: #a8936c #e8d8ae;
     }
+  }
+}
+
+/* The reader's own scrollbar (PageScrollbar.jsx), over the room the
+   browser's took, so that nothing moves when one takes the other's place. */
+.page-scrollbar {
+  display: none;
+}
+
+@media screen and (hover: hover) and (pointer: fine) {
+  html[data-own-scrollbar] {
+    --scrollbar-room: 14px;
+
+    scrollbar-width: none;
+  }
+
+  html[data-own-scrollbar]::-webkit-scrollbar {
+    display: none;
+  }
+
+  html[data-own-scrollbar] body {
+    padding-right: var(--scrollbar-room);
+  }
+
+  .page-scrollbar {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    box-sizing: border-box;
+    width: var(--scrollbar-room);
+    border-left: 1px solid rgba(84, 65, 38, 0.16);
+    background: #e8d8ae;
+    touch-action: none;
+    forced-color-adjust: none;
+  }
+
+  .page-scrollbar-thumb {
+    box-sizing: border-box;
+    /* As wide as the bar, over its rule too, as the browser's. */
+    margin-left: -1px;
+    border: 3px solid transparent;
+    border-radius: 7px;
+    background: #a8936c content-box;
+  }
+
+  .page-scrollbar-thumb:hover {
+    background-color: #8a7658;
+  }
+
+  .page-scrollbar-thumb:active {
+    background-color: #b53520;
   }
 }
 

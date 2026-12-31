@@ -20,6 +20,7 @@ import { CommentaryPanel } from "./Commentary.jsx";
 import { DailyHeading, DailyNav } from "./DailyGospel.jsx";
 import { useCatena, useGospelData, useLectionary, useWordData } from "./data.js";
 import { GospelNav } from "./GospelNav.jsx";
+import { PageScrollbar } from "./PageScrollbar.jsx";
 import ParallelReader from "./ParallelReader.jsx";
 import { ReaderHeader, ReadingToggles } from "./ReaderControls.jsx";
 import { ScrollArrows } from "./ScrollArrows.jsx";
@@ -735,6 +736,7 @@ function App() {
       )}
 
       <ScrollArrows words={ui.scroll} />
+      <PageScrollbar />
 
       {/* The maker's mark and name first, then the version, which links to
           the source code, and the sources and licenses folded away under a

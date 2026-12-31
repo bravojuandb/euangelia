@@ -121,3 +121,41 @@ test.describe("with a finger", () => {
     await expect(page.locator(".date-button")).toBeHidden();
   });
 });
+
+test("the reader's own scrollbar moves the page, and leaves a word's card open", async ({ page }) => {
+  await page.goto("/#en/john/3/16");
+  await expect(page.locator("#verse-3-16")).toBeInViewport();
+  await page.locator("#verse-3-16 .greek-text").hover();
+  await page.locator('#verse-3-16 [data-word="2"]').click();
+  const card = page.getByRole("dialog");
+  await expect(card).toBeVisible();
+
+  const scrollY = () => page.evaluate(() => window.scrollY);
+  const foot = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+  const thumb = page.locator(".page-scrollbar-thumb");
+  const box = await thumb.boundingBox();
+  const x = box.x + box.width / 2;
+  const y = box.y + box.height / 2;
+  const { width, height } = page.viewportSize();
+  expect(box.x + box.width).toBe(width);
+
+  // Dragged past the foot, with the pointer off the bar, and past the head.
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 200, height + 80, { steps: 5 });
+  await expect.poll(async () => Math.abs((await scrollY()) - foot)).toBeLessThan(2);
+  await page.mouse.move(x, -80, { steps: 5 });
+  await expect.poll(scrollY).toBe(0);
+  await page.mouse.up();
+  await page.mouse.move(x, y);
+  await expect(card).toBeVisible();
+  expect(await scrollY()).toBe(0);
+
+  // A press under the thumb turns a page, and the wheel still scrolls.
+  await page.mouse.click(x, height - 20);
+  await expect.poll(scrollY).toBeGreaterThan(height / 2);
+  expect(await scrollY()).toBeLessThan(height);
+  const turned = await scrollY();
+  await page.mouse.wheel(0, 300);
+  await expect.poll(scrollY).toBe(turned + 300);
+});
