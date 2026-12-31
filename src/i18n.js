@@ -123,7 +123,7 @@ export const UI = {
       parsing: "Análisis",
       parsingNote: "con algunas correcciones",
       dictionary: "Diccionario",
-      dictionaryNote: "adaptado por Euangelia, autora también de las notas católicas",
+      dictionaryNote: "adaptado por Euangelia",
       // In the colophon only: the one place that says how the Spanish Catena was made.
       catenaSpanish: "versión española a partir de la inglesa, traducida con la API de Claude (modelo Claude Opus 5.5, de Anthropic), 2026",
       notices: "Licencias de terceros",
