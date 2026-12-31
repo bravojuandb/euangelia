@@ -1578,12 +1578,43 @@
 }
 
 /* L.D.V.M in rubric red, between the text and its colophon, as old books
-   closed with it. */
-.credits .emblem {
+   closed with it. Its words are folded under it. */
+.emblem {
+  margin: -8px 0 14px;
+  font-size: 0.95rem;
+}
+
+/* The padding gives a finger room to touch it. */
+.emblem summary {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 12px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.emblem summary::-webkit-details-marker {
+  display: none;
+}
+
+.emblem summary:focus-visible {
+  outline: var(--focus-ring);
+}
+
+.emblem img {
   display: block;
   width: 150px;
   height: auto;
-  margin: 4px auto 26px;
+}
+
+.emblem[open] {
+  margin-bottom: 26px;
+}
+
+.emblem .emblem-latin {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--ink-strong);
 }
 
 /* The maker's mark, as a printer's device closed a book, with the maker's

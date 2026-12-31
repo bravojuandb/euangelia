@@ -14,6 +14,8 @@ export const UI = {
     },
     gospelGroup: "Evangelio",
     imitatio: "Imitación de Cristo",
+    // What the emblem at the foot says, “Laus Deo, Virginique Matri”.
+    laus: "Alabanza a Dios y a la Virgen Madre.",
     languageGroup: "Traducción",
     columnsGroup: "Columnas",
     columns: {
@@ -144,6 +146,7 @@ export const UI = {
     },
     gospelGroup: "Ewangelia",
     imitatio: "O naśladowaniu Chrystusa",
+    laus: "Chwała Bogu i Dziewicy Matce.",
     languageGroup: "Przekład",
     columnsGroup: "Kolumny",
     columns: {
@@ -261,6 +264,7 @@ export const UI = {
     },
     gospelGroup: "Gospel",
     imitatio: "The Imitation of Christ",
+    laus: "Praise be to God and to the Virgin Mother.",
     languageGroup: "Translation",
     columnsGroup: "Columns",
     columns: {
@@ -377,6 +381,7 @@ export const UI = {
     },
     gospelGroup: "Évangile",
     imitatio: "L’Imitation de Jésus-Christ",
+    laus: "Louange à Dieu et à la Vierge Mère.",
     languageGroup: "Traduction",
     columnsGroup: "Colonnes",
     columns: {
@@ -491,6 +496,7 @@ export const UI = {
     },
     gospelGroup: "Vangelo",
     imitatio: "Imitazione di Cristo",
+    laus: "Lode a Dio e alla Vergine Madre.",
     languageGroup: "Traduzione",
     columnsGroup: "Colonne",
     columns: {
@@ -606,6 +612,7 @@ export const UI = {
     },
     gospelGroup: "Evangelium",
     imitatio: "Die Nachfolge Christi",
+    laus: "Lob sei Gott und der jungfräulichen Mutter.",
     languageGroup: "Übersetzung",
     columnsGroup: "Spalten",
     columns: {

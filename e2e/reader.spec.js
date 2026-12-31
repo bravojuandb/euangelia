@@ -125,3 +125,19 @@ test("the reader recovers from invalid settings and keeps a new choice of column
   await expect(verse.locator("article")).toHaveCount(2);
   await expect(verse.locator(".greek-text")).toHaveCount(0);
 });
+
+test("the emblem at the foot unfolds its words, in the language of the reader", async ({ page }) => {
+  await page.goto("/#es/john/3");
+  const emblem = page.getByAltText("L.D.V.M.");
+  const latin = page.getByText("Laus Deo, Virginique Matri.");
+  await expect(emblem).toBeVisible();
+  await expect(latin).toBeHidden();
+  await emblem.click();
+  await expect(latin).toBeVisible();
+  await expect(page.getByText("Alabanza a Dios y a la Virgen Madre.")).toBeVisible();
+
+  await page.getByRole("button", { name: "Deutsch", exact: true }).click();
+  await expect(page.getByText("Lob sei Gott und der jungfräulichen Mutter.")).toBeVisible();
+  await emblem.click();
+  await expect(latin).toBeHidden();
+});
