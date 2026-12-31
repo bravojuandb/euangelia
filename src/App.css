@@ -1044,10 +1044,190 @@
   font-size: 1.3rem;
 }
 
+.date-field {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
 .reference-input.date-input {
   width: auto;
   padding: 0 6px;
   text-align: center;
+}
+
+/* The button of the calendar and the calendar itself (DatePicker.jsx) take
+   the place of the browser's, whose colours cannot be changed; but not under
+   a finger, where the system's is better. */
+.date-button {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reference-input.date-input {
+    padding-right: 34px;
+  }
+
+  .date-input::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+
+  .date-button {
+    position: absolute;
+    right: 0;
+    bottom: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    background: #f4ead0;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .date-button:hover,
+  .date-button[aria-expanded="true"] {
+    color: var(--rubric);
+  }
+
+  .date-button:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: -2px;
+  }
+
+  /* Firefox keeps its own button at the end of the field, which cannot be
+     hidden: this one lies over it. */
+  @supports (-moz-appearance: none) {
+    .reference-input.date-input {
+      padding-right: 6px;
+    }
+  }
+}
+
+.calendar {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 300px;
+  padding: 10px 14px 14px;
+  border: 1px solid var(--control-border);
+  border-top: 3px solid var(--rubric);
+  background: #faf3de;
+  color: var(--ink);
+  box-shadow: 0 16px 40px rgba(60, 40, 15, 0.28);
+  transform: translateX(-50%);
+}
+
+.calendar:focus {
+  outline: none;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+}
+
+.calendar-title {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--ink-strong);
+  text-align: center;
+}
+
+.calendar-title::first-letter {
+  text-transform: uppercase;
+}
+
+.calendar-turn {
+  width: 30px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.calendar-turn:hover {
+  color: var(--rubric);
+}
+
+.calendar-turn:disabled {
+  color: var(--control-border);
+  cursor: default;
+}
+
+.calendar table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.calendar th {
+  padding: 4px 0 6px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.calendar td {
+  padding: 1px;
+}
+
+.calendar tr:first-child td {
+  padding-top: 5px;
+}
+
+.calendar-day {
+  display: block;
+  width: 100%;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-strong);
+  font: inherit;
+  font-size: 0.95rem;
+  font-variant-numeric: lining-nums;
+  cursor: pointer;
+}
+
+.calendar-day.is-sunday {
+  color: var(--rubric);
+}
+
+.calendar-day.is-outside {
+  opacity: 0.5;
+}
+
+.calendar-day:hover {
+  background: var(--control-hover);
+}
+
+.calendar-day[aria-current="date"] {
+  border-color: var(--rubric);
+}
+
+.calendar td[aria-selected="true"] .calendar-day {
+  background: var(--rubric);
+  color: #faf3de;
+  opacity: 1;
+}
+
+.calendar-turn:focus-visible,
+.calendar-day:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
 }
 
 .daily-nav .reference-submit {
@@ -1270,7 +1450,8 @@
   width: min(100% - 28px, var(--commentary-size) * 26 + 44px);
   margin: 2px auto 16px;
   padding: 14px 22px 16px;
-  border-top: 2px solid var(--rubric);
+  /* As thick as over the card of a Greek word. */
+  border-top: 3px solid var(--rubric);
   border-bottom: 1px solid var(--rule);
   background: rgba(233, 218, 186, 0.35);
   text-align: left;
@@ -1715,29 +1896,28 @@
   outline: none;
 }
 
-/* Its scrollbar, a slim line in the ink of the page, without the system's
-   arrows nor white track. Chrome would leave these rules aside for the
-   standard ones, which keep the arrows on Windows: those are for Firefox. */
-.word-card::-webkit-scrollbar {
+/* Its scrollbar, and the guide's, as the page's (index.css), but slimmer and
+   with no track. */
+:is(.word-card, .guide)::-webkit-scrollbar {
   width: 12px;
 }
 
-.word-card::-webkit-scrollbar-track {
+:is(.word-card, .guide)::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.word-card::-webkit-scrollbar-thumb {
+:is(.word-card, .guide)::-webkit-scrollbar-thumb {
   border: 3px solid transparent;
   border-radius: 6px;
   background: rgba(138, 118, 88, 0.55) content-box;
 }
 
-.word-card::-webkit-scrollbar-thumb:hover {
+:is(.word-card, .guide)::-webkit-scrollbar-thumb:hover {
   background-color: var(--faint);
 }
 
 @supports not selector(::-webkit-scrollbar) {
-  .word-card {
+  :is(.word-card, .guide) {
     scrollbar-width: thin;
     scrollbar-color: rgba(138, 118, 88, 0.55) transparent;
   }

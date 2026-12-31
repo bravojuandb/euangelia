@@ -1,6 +1,7 @@
+import { DatePicker } from "./DatePicker.jsx";
 import { addDays } from "./liturgy.js";
 import { dayTitle, LITURGY, longDate } from "./liturgyText.js";
-import { FIRST_DAILY_DATE, isDailyDate, LAST_DAILY_DATE } from "./settings.js";
+import { FIRST_DAILY_DATE, LAST_DAILY_DATE } from "./settings.js";
 
 const capitalize = (text) => text.charAt(0).toLocaleUpperCase() + text.slice(1);
 
@@ -22,19 +23,7 @@ export function DailyNav({ lang, date, today, onGoTo }) {
       >
         ‹
       </button>
-      <input
-        className="reference-input date-input"
-        type="date"
-        min={FIRST_DAILY_DATE}
-        max={LAST_DAILY_DATE}
-        aria-label={words.date}
-        value={date}
-        onChange={(event) => {
-          if (isDailyDate(event.target.value)) {
-            onGoTo(event.target.value);
-          }
-        }}
-      />
+      <DatePicker lang={lang} date={date} today={today} onGoTo={onGoTo} />
       <button
         type="button"
         className="chapter-chip"
