@@ -143,6 +143,22 @@ test("the reader recovers from invalid settings and keeps a new choice of column
   await expect(verse.locator(".greek-text")).toHaveCount(0);
 });
 
+test("the languages at the foot unfold the links to each Gospel, without script too", async ({ browser }) => {
+  for (const javaScriptEnabled of [true, false]) {
+    const context = await browser.newContext({ javaScriptEnabled });
+    const page = await context.newPage();
+    await page.goto("/#es/john/3");
+    const link = page.getByRole("link", { name: "Łukasz" });
+    const languages = page.getByText("Español · Deutsch · English · Français · Italiano · Polski");
+    await expect(languages).toBeVisible();
+    await expect(link).toBeHidden();
+    await languages.click();
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", "/pl/lukasz/");
+    await context.close();
+  }
+});
+
 test("the emblem at the foot unfolds its words, in the language of the reader", async ({ page }) => {
   await page.goto("/#es/john/3");
   const emblem = page.getByAltText("L.D.V.M.");

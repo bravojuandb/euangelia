@@ -738,9 +738,9 @@ function App() {
       <ScrollArrows words={ui.scroll} />
       <PageScrollbar />
 
-      {/* The maker's mark and name first, then the version, which links to
-          the source code, and the sources and licenses folded away under a
-          summary that opens them. */}
+      {/* The maker's mark and name first, then the sources and licenses
+          folded away under a summary that opens them, and last the version,
+          which links to the source code, with the day of its last revision. */}
       <footer className="credits">
         {/* A click on the emblem unfolds the words its letters stand for. */}
         <details className="emblem">
@@ -759,17 +759,13 @@ function App() {
           <a href={`mailto:${CONTACT_EMAIL}`} title={ui.credits.contact}>
             {CONTACT_EMAIL}
           </a>
-        </p>
-        <p className="social">
-          <ExternalLink href="https://www.instagram.com/euangelia_org/">Instagram · @euangelia_org</ExternalLink>
+          {"\u00a0· "}
+          <ExternalLink href="https://www.instagram.com/euangelia_org/">Instagram</ExternalLink>
         </p>
         {/* The static page of the Gospel being read, in the language of the
             interface: its chapters, readable without script. */}
         <p className="chapter-pages">
           <a href={gospelPagePath(currentVernacular.lang, currentGospel.id)}>{ui.credits.chapterIndex}</a>
-        </p>
-        <p className="version">
-          <ExternalLink href="https://github.com/bravojuandb/euangelia">Euangelia {version}</ExternalLink>
         </p>
         <details className="sources-fold">
           <summary>{ui.credits.sources}</summary>
@@ -903,7 +899,9 @@ function App() {
             </ExternalLink>
           </p>
         </details>
-        <p className="revision">
+        <p className="version">
+          <ExternalLink href="https://github.com/bravojuandb/euangelia">Euangelia {version}</ExternalLink>
+          {"\u00a0· "}
           {ui.credits.lastRevision}{" "}
           <time dateTime={__LAST_REVISION__}>
             {longDate(currentVernacular.lang, __LAST_REVISION__, "long")}

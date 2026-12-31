@@ -108,6 +108,9 @@ test("the home page links to the page of each Gospel, in every language", () => 
   assert.match(html, /<p lang="fr">Les Évangiles en grec, latin et français\u00a0: <a href="\/fr\/matthieu\/">/);
   assert.match(html, /<a href="\/pl\/lukasz\/">Łukasz<\/a>/);
   assert.match(html, /<nav class="site-index" aria-label="[^"]+">/);
+  // Folded, but never hidden: search engines take links hidden by style for a trick.
+  const summary = html.match(/<details>\s*<summary>(.*)<\/summary>/)[1].replace(/<[^>]+>/g, "");
+  assert.equal(summary, "Español · Deutsch · English · Français · Italiano · Polski".replaceAll(" ·", "\u00a0·"));
   // The Content-Security-Policy allows no inline style.
   assert.doesNotMatch(html, /style=/);
   const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");

@@ -683,8 +683,9 @@ export function chapterPage(locale, site, gospel, chapters, chapter, texts) {
 // The links to the page of each Gospel, in every language, that index.html
 // carries under the reader (vite.config.js puts them there). React fills
 // #root and leaves them be, so search engines and readers without script
-// find the pages from the home page. A sentence that says what the site is,
-// then one row per language, in the order of LOCALES:
+// find the pages from the home page. They are folded under the names of the
+// languages, which every reader understands, and which need no script to
+// open; one row per language, in the order of LOCALES:
 // "Los Evangelios en griego, latín y español: Mateo · Marcos · Lucas · Juan".
 export function siteIndex() {
   const rows = LOCALES.map((locale) => {
@@ -695,9 +696,13 @@ export function siteIndex() {
     // A no-break space binds each "·" to the name before it.
     return `<p lang="${locale.lang}">${escapeHtml(locale.words.siteIndex)}${colon}${links.join("\u00a0· ")}</p>`;
   });
+  const languages = LOCALES.map(({ lang, words }) => `<span lang="${lang}">${words.languageName}</span>`);
+  // The names in one span: the summary sets them apart from its arrow.
   return `<nav class="site-index" aria-label="The Gospels in each language">
-      <p class="site-index-lead" lang="es">Euangelia: los cuatro Evangelios en griego, latín y lengua moderna, versículo a versículo.</p>
-      ${rows.join("\n      ")}
+      <details>
+        <summary><span>${languages.join("\u00a0· ")}</span></summary>
+        ${rows.join("\n        ")}
+      </details>
     </nav>`;
 }
 
