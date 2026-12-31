@@ -22,6 +22,10 @@ test("a Greek word opens its card, and the rest of the verse still marks it", as
   await expect(card(page)).toContainText("λόγος · Jn 1, 14");
   await expect(card(page)).toContainText("sustantivo · nominativo singular masculino");
   await expect(card(page)).toContainText("Verbo, Palabra");
+  // Whose the dictionary is, and that it was changed, said once.
+  await expect(card(page).getByText(/Euangelia/)).toHaveText(
+    "Diccionario: UBS, adaptado por Euangelia, CC BY-SA 4.0 · Análisis: MACULA Greek, CC BY 4.0",
+  );
   // The verse stays marked: the click was for the word.
   await expect(page.locator("#verse-1-14.is-target")).toBeVisible();
 

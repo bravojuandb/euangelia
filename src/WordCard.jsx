@@ -54,7 +54,7 @@ function bare(word) {
 }
 
 // `example` (optional): the link to a verse that has the sense.
-function Sense({ sense: [glosses, definition, source], words, example }) {
+function Sense({ sense: [glosses, definition], example }) {
   return (
     <>
       {(glosses || example) && (
@@ -65,8 +65,6 @@ function Sense({ sense: [glosses, definition, source], words, example }) {
         </p>
       )}
       {definition && <p className="word-definition">{definition}</p>}
-      {/* Those of the dictionary as it is need no mark: the foot of the card names it. */}
-      {source && <p className="word-source">{source === 1 ? words.own : words.adapted}</p>}
     </>
   );
 }
@@ -96,11 +94,7 @@ function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
     <ol className="word-senses">
       {others.map(({ sense, example, n }) => (
         <li key={n}>
-          <Sense
-            sense={sense}
-            words={words}
-            example={<Example example={example} lang={lang} referenceTo={referenceTo} />}
-          />
+          <Sense sense={sense} example={<Example example={example} lang={lang} referenceTo={referenceTo} />} />
         </li>
       ))}
     </ol>
@@ -119,7 +113,7 @@ function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
             {here.length > 1 ? words.severalHere : words.here}
           </h3>
           {here.map((n) => (
-            <Sense key={n} sense={senses[n - 1]} words={words} />
+            <Sense key={n} sense={senses[n - 1]} />
           ))}
         </section>
       ) : (
@@ -127,7 +121,7 @@ function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
           <h3 className="word-label" lang={lang}>
             {words.senses}
           </h3>
-          <p className="word-source" lang={lang}>
+          <p className="word-unknown" lang={lang}>
             {words.unknownHere}
           </p>
           {list}
@@ -150,9 +144,11 @@ function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
         </p>
       )}
 
+      {/* The license of the dictionary asks to say that it was changed: here, once for every sense. */}
       <p className="word-credits">
         {data.lexiconLang !== lang && <>{words.inEnglish} </>}
-        {words.dictionary} <External href={DICTIONARY_URL}>UBS</External>, CC BY-SA 4.0 · {words.analysis}{" "}
+        {words.dictionary} <External href={DICTIONARY_URL}>UBS</External>, {words.adapted}, CC BY-SA 4.0 ·{" "}
+        {words.analysis}{" "}
         <External href={ANALYSIS_URL}>MACULA Greek</External>, CC BY 4.0
       </p>
     </>

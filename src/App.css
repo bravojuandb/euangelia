@@ -2001,11 +2001,11 @@
 }
 
 .word-definition + .word-glosses,
-.word-source + .word-glosses {
+.word-glosses + .word-glosses {
   margin-top: 8px;
 }
 
-.word-source,
+.word-unknown,
 .word-credits {
   font-size: 0.8rem;
   color: var(--muted);
