@@ -139,6 +139,11 @@ export const LITURGY = {
     title: "Evangelio del día",
     previous: "Día anterior",
     next: "Día siguiente",
+    calendar: "Abrir el calendario",
+    previousMonth: "Mes anterior",
+    nextMonth: "Mes siguiente",
+    previousYear: "Año anterior",
+    nextYear: "Año siguiente",
     date: "Fecha",
     options: "Evangelios de este día",
     inContext: "Leer en su contexto",
@@ -242,6 +247,11 @@ export const LITURGY = {
     title: "Gospel of the Day",
     previous: "Previous day",
     next: "Next day",
+    calendar: "Open the calendar",
+    previousMonth: "Previous month",
+    nextMonth: "Next month",
+    previousYear: "Previous year",
+    nextYear: "Next year",
     date: "Date",
     options: "Gospels of this day",
     inContext: "Read it in context",
@@ -351,6 +361,11 @@ export const LITURGY = {
     title: "Évangile du jour",
     previous: "Jour précédent",
     next: "Jour suivant",
+    calendar: "Ouvrir le calendrier",
+    previousMonth: "Mois précédent",
+    nextMonth: "Mois suivant",
+    previousYear: "Année précédente",
+    nextYear: "Année suivante",
     date: "Date",
     options: "Évangiles de ce jour",
     inContext: "Lire dans son contexte",
@@ -456,6 +471,11 @@ export const LITURGY = {
     title: "Vangelo del giorno",
     previous: "Giorno precedente",
     next: "Giorno seguente",
+    calendar: "Apri il calendario",
+    previousMonth: "Mese precedente",
+    nextMonth: "Mese seguente",
+    previousYear: "Anno precedente",
+    nextYear: "Anno seguente",
     date: "Data",
     options: "Vangeli di questo giorno",
     inContext: "Leggi nel suo contesto",
@@ -561,6 +581,11 @@ export const LITURGY = {
     title: "Ewangelia dnia",
     previous: "Poprzedni dzień",
     next: "Następny dzień",
+    calendar: "Otwórz kalendarz",
+    previousMonth: "Poprzedni miesiąc",
+    nextMonth: "Następny miesiąc",
+    previousYear: "Poprzedni rok",
+    nextYear: "Następny rok",
     date: "Data",
     options: "Ewangelie tego dnia",
     inContext: "Czytaj w kontekście",
@@ -666,6 +691,11 @@ export const LITURGY = {
     title: "Tagesevangelium",
     previous: "Vorheriger Tag",
     next: "Nächster Tag",
+    calendar: "Kalender öffnen",
+    previousMonth: "Vorheriger Monat",
+    nextMonth: "Nächster Monat",
+    previousYear: "Vorheriges Jahr",
+    nextYear: "Nächstes Jahr",
     date: "Datum",
     options: "Evangelien dieses Tages",
     inContext: "Im Zusammenhang lesen",
@@ -801,5 +831,26 @@ export function longDate(lang, iso, dateStyle = "full") {
   const [year, month, day] = iso.split("-").map(Number);
   return formatDate(lang, Math.round(Date.UTC(year, month - 1, day) / 86400000), {
     dateStyle,
+  });
+}
+
+// "diciembre de 2026", the month of a date.
+export function monthTitle(lang, iso) {
+  const [year, month] = iso.split("-").map(Number);
+  return formatDate(lang, Math.round(Date.UTC(year, month - 1, 1) / 86400000), {
+    month: "long",
+    year: "numeric",
+  });
+}
+
+// The heads of a calendar's columns, "L" and "lunes", from the first day of
+// the week (0, Sunday).
+export function weekdayLabels(lang, firstWeekday) {
+  return Array.from({ length: 7 }, (_, i) => {
+    const day = 3 + ((firstWeekday + i) % 7); // 1970-01-04 was a Sunday.
+    return {
+      short: formatDate(lang, day, { weekday: "narrow" }),
+      long: formatDate(lang, day, { weekday: "long" }),
+    };
   });
 }

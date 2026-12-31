@@ -65,3 +65,59 @@ test("the phone menus share the reader's settings and close before the guide ope
   await expect(nav.getByRole("button", { name: "English" })).toBeDisabled();
   await expect(nav.getByRole("button", { name: "Catena Aurea" })).toHaveAttribute("aria-pressed", "true");
 });
+
+test("the calendar goes to the day chosen", async ({ page }) => {
+  await page.goto("/#es/2026-12-28");
+  const button = page.getByRole("button", { name: "Abrir el calendario" });
+  await button.click();
+  const calendar = page.getByRole("dialog", { name: "Abrir el calendario" });
+  await expect(calendar).toContainText("diciembre de 2026");
+  await expect(calendar.locator('[aria-selected="true"]')).toHaveText("28");
+
+  await calendar.getByRole("button", { name: "Mes siguiente" }).click();
+  await expect(calendar).toContainText("enero de 2027");
+  await calendar.getByRole("button", { name: "miércoles, 6 de enero de 2027" }).click();
+  await expect(calendar).toHaveCount(0);
+  await expect(button).toBeFocused();
+  await expect(page.locator(".daily-date")).toHaveText(/6 de enero de 2027/i);
+  await expect(page).toHaveURL(/#2027-01-06$/);
+
+  // A click away closes it, and so does typing in the field.
+  await button.click();
+  await expect(calendar).toBeVisible();
+  await page.locator(".parallel-header").first().click();
+  await expect(calendar).toHaveCount(0);
+  await button.click();
+  await page.getByLabel("Fecha", { exact: true }).focus();
+  await expect(calendar).toHaveCount(0);
+});
+
+test("the keyboard walks the calendar", async ({ page }) => {
+  await page.goto("/#es/2026-12-28");
+  const calendar = page.getByRole("dialog", { name: "Abrir el calendario" });
+  const day = (name) => calendar.getByRole("button", { name });
+  await page.getByLabel("Fecha", { exact: true }).focus();
+  await page.keyboard.press("Alt+ArrowDown");
+  await expect(day("lunes, 28 de diciembre de 2026")).toBeFocused();
+  await page.keyboard.press("End");
+  await expect(day("domingo, 3 de enero de 2027")).toBeFocused();
+  await page.keyboard.press("ArrowUp");
+  await page.keyboard.press("ArrowLeft");
+  await expect(day("sábado, 26 de diciembre de 2026")).toBeFocused();
+  await page.keyboard.press("Shift+PageUp");
+  await expect(day("viernes, 26 de diciembre de 2025")).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(calendar).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Abrir el calendario" })).toBeFocused();
+  await expect(page.locator(".daily-date")).toHaveText(/28 de diciembre de 2026/i);
+});
+
+test.describe("with a finger", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 375, height: 700 } });
+
+  test("the date opens the system's calendar", async ({ page }) => {
+    await page.goto("/#es/2026-12-28");
+    await expect(page.getByLabel("Fecha", { exact: true })).toBeVisible();
+    await expect(page.locator(".date-button")).toBeHidden();
+  });
+});
