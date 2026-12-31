@@ -156,3 +156,10 @@ test("the bands fade out beyond the frame, but within the window", async ({ page
     }
   }
 });
+
+test("under its gradients the page has the colour of the paper, for a fast scroll to show", async ({ page }) => {
+  for (const address of ["/#es/john/3", "/juan/3/"]) {
+    await page.goto(address);
+    await expect(page.locator("html")).toHaveCSS("background-color", "rgb(246, 237, 214)");
+  }
+});
