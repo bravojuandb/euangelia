@@ -94,6 +94,7 @@ const gospels = Object.fromEntries(
       editions: Object.fromEntries(EDITIONS.map((edition) => [edition, readJSON(`${gospel}/${edition}.json`)])),
       words: readJSON(`${gospel}/words.json`),
       senses: readJSON(`${gospel}/senses.json`),
+      variants: readJSON(`${gospel}/variants.json`),
       catena: readJSON(`${gospel}/catena.json`),
       catenaVersions: Object.fromEntries(
         CATENA_LANGUAGES.map((lang) => [lang, readJSON(`${gospel}/catena.${lang}.json`)]),
@@ -366,6 +367,26 @@ test("two words of a phrase are not given the same Spanish translation", () => {
       }
     }
   }
+});
+
+test("the words that other manuscripts change are those of the Greek, and are told in every language", () => {
+  const places = [];
+  for (const gospel of GOSPEL_IDS) {
+    const { variants } = gospels[gospel];
+    assertCleanText(variants, `${gospel}/variants.json`);
+    for (const [place, { words, here, reading, ...meanings }] of Object.entries(variants)) {
+      const where = `${gospel}/variants.json: ${place}`;
+      const verse = wordsOf(gospel, ...place.split(":").map(Number));
+      assert.equal(words.map((w) => verse[w][0].replace(/[^\p{L}\p{M}]+$/u, "")).join(" "), here, `${where}: words`);
+      assert.notEqual(reading, here, where);
+      // With nothing in their place, there is nothing to translate.
+      assert.deepEqual(new Set(Object.keys(meanings)), new Set(reading ? VERNACULARS.map(({ lang }) => lang) : []), where);
+      assert.ok(Object.values(meanings).every((meaning) => meaning.trim() === meaning && meaning), where);
+      assert.match(reading ?? here, /^[\p{Script=Greek}\p{M} ]+$/u, where);
+      places.push(`${gospel} ${place}`);
+    }
+  }
+  assert.equal(places.length, 29);
 });
 
 test("the senses of the Gospels have a verse to show them", () => {

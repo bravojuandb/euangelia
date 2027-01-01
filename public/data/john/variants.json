@@ -1,0 +1,10 @@
+{
+  "1:18": {"words": [5], "here": "θεὸς", "reading": "υἱός", "es": "Hijo", "en": "Son", "fr": "Fils", "it": "Figlio", "de": "Sohn", "pl": "Syn"},
+  "1:34": {"words": [8], "here": "ἐκλεκτὸς", "reading": "υἱός", "es": "Hijo", "en": "Son", "fr": "Fils", "it": "Figlio", "de": "Sohn", "pl": "Syn"},
+  "6:69": {"words": [9], "here": "ἅγιος", "reading": "χριστὸς ὁ υἱός", "es": "el Cristo, el Hijo", "en": "the Christ, the Son", "fr": "le Christ, le Fils", "it": "il Cristo, il Figlio", "de": "der Christus, der Sohn", "pl": "Chrystus, Syn"},
+  "7:50": {"words": [8], "here": "πρότερον", "reading": "νυκτός", "es": "de noche", "en": "by night", "fr": "de nuit", "it": "di notte", "de": "bei Nacht", "pl": "w nocy"},
+  "8:38": {"words": [11], "here": "ἠκούσατε", "reading": "ἑωράκατε", "es": "habéis visto", "en": "you have seen", "fr": "vous avez vu", "it": "avete visto", "de": "ihr habt gesehen", "pl": "widzieliście"},
+  "9:4": {"words": [0], "here": "ἡμᾶς", "reading": "ἐμέ", "es": "yo", "en": "I", "fr": "moi", "it": "io", "de": "ich", "pl": "mnie"},
+  "9:35": {"words": [16], "here": "ἀνθρώπου", "reading": "τὸν υἱὸν τοῦ θεοῦ", "es": "el Hijo de Dios", "en": "the Son of God", "fr": "le Fils de Dieu", "it": "il Figlio di Dio", "de": "den Sohn Gottes", "pl": "Syna Bożego"},
+  "11:31": {"words": [23], "here": "δόξαντες", "reading": "λέγοντες", "es": "diciendo", "en": "saying", "fr": "en disant", "it": "dicendo", "de": "indem sie sagten", "pl": "mówiąc"}
+}
