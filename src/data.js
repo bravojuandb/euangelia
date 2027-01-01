@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { lexiconLanguage } from "./config.js";
+import { lettersReady } from "./fonts.js";
 
 // public/data/<gospel>/verses.json lists [chapter, verse] in reading order;
 // <gospel>/<text>.json holds one string per verse in the same order.
@@ -25,7 +26,8 @@ function request(gospel, name) {
 
 // Loads a Gospel's verse list and the given texts, and keeps every text
 // already loaded, so a column can show its previous text until a new one
-// arrives. A batch is applied at once: the page never shows half of it.
+// arrives. A batch is applied at once, with its letters: the page never shows
+// half of it, nor in another typeface.
 // With no Gospel yet (the day's is still being looked up), nothing loads.
 export function useGospelData(gospel, textNames) {
   const [loaded, setLoaded] = useState({});
@@ -39,6 +41,11 @@ export function useGospelData(gospel, textNames) {
     let cancelled = false;
     const names = wanted.split(",");
     Promise.all(names.map((name) => request(gospel, name)))
+      // The first verse of every text has letters of each file of the font it
+      // needs: polytonic Greek, or those of Polish.
+      .then((results) =>
+        lettersReady({ 400: results.slice(1).map((text) => text[0]).join(" ") }).then(() => results),
+      )
       .then((results) => {
         const [verses, ...texts] = results;
         if (texts.some((text) => text.length !== verses.length)) {

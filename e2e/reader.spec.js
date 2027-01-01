@@ -26,6 +26,50 @@ test("the last verse asked for wins while the Gospel loads", async ({ page }) =>
   await expect(page.locator("#reference")).toHaveValue("");
 });
 
+for (const [lang, letters, text] of [
+  ["es", "a", "αἀ"],
+  ["pl", "ał", "αἀł"],
+]) {
+  test(`a verse's address opens at the verse, in its typeface, with nothing else shown before (${lang})`, async ({
+    page,
+  }) => {
+    // The fonts arrive later than the script and the texts.
+    await page.route("**/*.woff2", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      await route.continue();
+    });
+    // Looked at each time the page changes, before it can be painted.
+    await page.addInitScript(([letters, text]) => {
+      window.faults = [];
+      const ready = (face, sample) => document.fonts.check(`${face} 16px "EB Garamond"`, sample);
+      new MutationObserver(() => {
+        if (document.querySelector(".masthead") && !(ready("400", letters) && ready("italic 400", letters))) {
+          window.faults.push("the head in another typeface");
+        }
+        const verse = document.querySelector("#verse-1-20");
+        if (verse) {
+          const { top, bottom } = verse.getBoundingClientRect();
+          if (!ready("400", text)) {
+            window.faults.push("the text in another typeface");
+          }
+          if (top < 0 || bottom > window.innerHeight) {
+            window.faults.push(`the verse at ${Math.round(top)}`);
+          }
+        }
+      }).observe(document, { childList: true, subtree: true });
+    }, [letters, text]);
+    await page.goto(`/#${lang}/matthew/1/20`);
+    await expect(page.locator("#verse-1-20.is-target")).toBeInViewport();
+    expect(await page.evaluate(() => window.faults)).toEqual([]);
+  });
+}
+
+test("the text shows all the same when its typeface does not arrive", async ({ page }) => {
+  await page.route("**/*.woff2", () => {});
+  await page.goto("/#es/matthew/1/20", { waitUntil: "commit" });
+  await expect(page.locator("#verse-1-20.is-target")).toBeInViewport();
+});
+
 test("the commentary leaves the verse in place on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 780 });
   await page.addInitScript(() => {
