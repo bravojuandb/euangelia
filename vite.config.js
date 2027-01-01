@@ -128,8 +128,7 @@ function contentSecurityPolicy() {
 // The links to the page of each Gospel in every language (siteIndex in
 // seo/pages.js), in place of the comment that marks their place in
 // index.html, under #root: the home page's own HTML links to the pages, for
-// search engines and for readers without script. In development too, though
-// there the pages do not exist until the build writes them.
+// search engines and for readers without script.
 const SITE_INDEX = '<!-- site-index -->'
 
 function siteIndexLinks() {
@@ -142,6 +141,11 @@ function siteIndexLinks() {
       return html.replace(SITE_INDEX, siteIndex())
     },
   }
+}
+
+// Reads a text of a Gospel from public/data/, for the pages below.
+function textReader(publicDir) {
+  return (gospel, name) => JSON.parse(readFileSync(path.join(publicDir, 'data', gospel, `${name}.json`), 'utf8'))
 }
 
 // The pages search engines read (see seo/pages.js): one for each Gospel and
@@ -170,11 +174,9 @@ function searchPages() {
         stylesheets: files.filter((file) => file.endsWith('.css')).map((file) => `${config.base}${file}`),
         fonts: files.filter((file) => PRELOADED_FONTS.test(`/${file}`)).map((file) => `${config.base}${file}`),
       }
-      const readText = (gospel, name) =>
-        JSON.parse(readFileSync(path.join(config.publicDir, 'data', gospel, `${name}.json`), 'utf8'))
       const outDir = path.resolve(config.root, config.build.outDir)
 
-      const pages = sitePages(site, readText)
+      const pages = sitePages(site, textReader(config.publicDir))
       for (const page of pages) {
         const dir = path.join(outDir, page.path)
         await mkdir(dir, { recursive: true })
@@ -193,9 +195,44 @@ function searchPages() {
   }
 }
 
+// In development the same pages, written as they are asked for. Otherwise
+// Vite answers their addresses with the reader, and the links to them seem
+// broken until the site is built.
+function searchPagesInDevelopment() {
+  return {
+    name: 'euangelia-search-pages-in-development',
+    apply: 'serve',
+    configureServer({ config, middlewares }) {
+      const fonts = '/node_modules/@fontsource/eb-garamond'
+      const site = {
+        url: config.env.VITE_SITE_URL,
+        stylesheets: [
+          ...['400', '500', '400-italic'].map((face) => `${fonts}/${face}.css`),
+          '/src/index.css',
+          '/src/App.css',
+        ],
+        fonts: [],
+      }
+      middlewares.use((request, response, next) => {
+        const { pathname } = new URL(request.url, 'http://localhost')
+        const page =
+          pathname !== '/' && pathname.endsWith('/')
+            ? sitePages(site, textReader(config.publicDir)).find(({ path }) => path === pathname)
+            : undefined
+        if (!page) {
+          next()
+          return
+        }
+        response.setHeader('Content-Type', 'text/html; charset=utf-8')
+        response.end(page.html)
+      })
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), siteIndexLinks(), preloadFonts(), contentSecurityPolicy(), searchPages()],
+  plugins: [react(), siteIndexLinks(), preloadFonts(), contentSecurityPolicy(), searchPages(), searchPagesInDevelopment()],
   define: {
     __LAST_REVISION__: JSON.stringify(lastRevision()),
   },
