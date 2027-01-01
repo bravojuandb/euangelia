@@ -148,13 +148,31 @@ function textReader(publicDir) {
   return (gospel, name) => JSON.parse(readFileSync(path.join(publicDir, 'data', gospel, `${name}.json`), 'utf8'))
 }
 
+// The date of a page for the sitemap: the last commit that changed one of its
+// texts (`sources`, in public/data/), the style of the pages or the code that
+// writes them. The dictionary and the Catena are not in the pages, so they do
+// not count. The chapters of a Gospel in one language share their texts, so
+// git is asked once for them all.
+function pageRevisions() {
+  const dates = new Map()
+  return ({ sources }) => {
+    const files = sources.map((file) => `public/data/${file}`)
+    const key = files.join(' ')
+    if (!dates.has(key)) {
+      dates.set(key, lastRevision(...files, 'public/chapter.css', 'seo/pages.js'))
+    }
+    return dates.get(key)
+  }
+}
+
 // The pages search engines read (see seo/pages.js): one for each Gospel and
 // each chapter, in each language of seo/pages.js, written to dist/ after the bundle
 // so that they can name its stylesheet and fonts, and the sitemap that lists
 // them with the reader. A page's date in the sitemap is the last commit that
-// changed the texts or the pages; the reader's, the last commit. Beside each
-// page, its Markdown twin, and /llms.txt, which lists those. The sitemap
-// leaves them out: search engines are given the pages.
+// changed its own texts or how the pages are written (pageRevisions); the
+// reader's, the last commit. Beside each page, its Markdown twin, and
+// /llms.txt, which lists those. The sitemap leaves them out: search engines
+// are given the pages.
 function searchPages() {
   let config
   return {
@@ -185,10 +203,10 @@ function searchPages() {
       }
       await writeFile(path.join(outDir, 'llms.txt'), llmsTxt(url, pages))
 
-      const textRevision = lastRevision('public/data', 'public/chapter.css', 'seo')
+      const pageRevision = pageRevisions()
       const entries = [
         { path: '/', lastmod: lastRevision() },
-        ...pages.map((page) => ({ path: page.path, lastmod: textRevision })),
+        ...pages.map((page) => ({ path: page.path, lastmod: pageRevision(page) })),
       ]
       await writeFile(path.join(outDir, 'sitemap.xml'), sitemap(url, entries))
     },
