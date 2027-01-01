@@ -302,8 +302,13 @@ test("the dictionary has every headword, with the same senses in each language",
       for (const [i, [glosses, definition, ...own]] of senses.entries()) {
         const where = `${file}: ${headword} ${i + 1}`;
         assert.ok(glosses || definition, `${where} is empty`);
-        // 1, written for this site; 2, reworded here.
-        assert.ok(own.length === 0 || (own.length === 1 && [1, 2].includes(own[0])), where);
+        // 1, written for this site; 2, reworded here; then 1, in an idiom.
+        assert.match(own.join(), /^([12]?|[012],1)$/, where);
+        assert.equal(own[1], lexicon.en[headword][i][3], `${where}: an idiom in one language only`);
+        // The card says that it is an idiom, and the definition does not.
+        if (own[1]) {
+          assert.doesNotMatch(definition, /, (literally|literalmente|littéralement)/, where);
+        }
         for (const text of [glosses, definition]) {
           assert.equal(typeof text, "string", where);
           // What is left of the source's own markup, or of a bracket, and
@@ -339,6 +344,28 @@ test("each Greek word points to senses of its headword", () => {
   // 95.6% of the words have their sense: far fewer would mean that the
   // dictionary and the text no longer match.
   assert.ok(known / total > 0.95, `${known} of ${total} words have a sense`);
+});
+
+test("two words of a phrase are not given the same Spanish translation", () => {
+  // In πρὸ προσώπου (Mark 1:2) the noun is "faz", and not "delante de" as well.
+  for (const gospel of GOSPEL_IDS) {
+    const { verses, words, senses } = gospels[gospel];
+    for (const [i, verse] of senses.entries()) {
+      const told = verse.map((entry, w) => {
+        const headword = words.lemmas[words.verses[i][2 * w]];
+        const [kind] = words.parsings[words.verses[i][2 * w + 1]].split(" ");
+        return { headword, kind, glosses: [entry].flat().filter(Boolean).map((n) => lexicon.es[headword][n - 1][0]) };
+      });
+      for (const [w, one] of told.entries()) {
+        for (const other of told.slice(w + 1, w + 4)) {
+          const apart = one.headword !== other.headword && one.kind !== other.kind;
+          const shared = apart && one.glosses.find((text) => text && other.glosses.includes(text));
+          // "And" is right for both καί and δέ.
+          assert.ok(!shared || shared === "y", `${gospel} ${verses[i].join(":")}: ${one.headword}, ${other.headword}: ${shared}`);
+        }
+      }
+    }
+  }
 });
 
 test("the senses of the Gospels have a verse to show them", () => {

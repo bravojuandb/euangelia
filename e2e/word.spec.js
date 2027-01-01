@@ -50,6 +50,25 @@ test("a Greek word opens its card, and the rest of the verse still marks it", as
   await expect(page.locator("#verse-1-13.is-target")).toBeVisible();
 });
 
+test("the card says when a word has its sense within an expression", async ({ page }) => {
+  await page.goto("/#es/matthew/1/18");
+  const label = card(page).locator(".word-label").first();
+  const womb = page.locator("#verse-1-18 .word", { hasText: "γαστρὶ" });
+  await word(page, 1, 18, 0).click();
+  await expect(label).toHaveText("Aquí");
+  await page.keyboard.press("Escape");
+  await womb.click();
+  await expect(label).toHaveText("Aquí, en una expresión");
+  await expect(card(page)).toContainText("vientre, seno (tener en el vientre = estar encinta)");
+  await expect(card(page)).not.toContainText("idiomática");
+
+  // Where the translation lacks the phrase, the definition opens with it.
+  await page.goto("/#en/john/10/24");
+  await page.locator("#verse-10-24 .word", { hasText: "αἴρεις" }).click();
+  await expect(label).toHaveText("Here, in an expression");
+  await expect(card(page)).toContainText("Literally, “to lift up the soul of someone”: to keep someone in suspense");
+});
+
 test("each of the other senses has a verse of the Gospels, and its link opens it in a new tab", async ({ page }) => {
   await page.goto("/#es/john/2/4");
   await word(page, 2, 4, 9).click();

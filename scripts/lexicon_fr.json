@@ -205,6 +205,7 @@
   "000447001006000": ["homme (le vieil homme)", null]
 },
 "ἀνίστημι": {
+  "000451001003000": [null, "(locution, littéralement : susciter une descendance) le rôle de l'homme dans la procréation d'enfants"],
   "000451001007000": ["revenir à la vie, revivre, être ressuscité", null],
   "000451001008000": ["se rebeller contre, se révolter, entrer en insurrection", null]
 },
@@ -648,7 +649,8 @@
 },
 "διατίθεμαι": {
   "001317001001000": [null, "prendre des dispositions pour ses biens par testament"],
-  "001317001002000": ["faire alliance, s'engager ensemble", null]
+  "001317001002000": ["faire alliance, s'engager ensemble", null],
+  "001317001003000": [null, "(locution, littéralement : disposer d'un royaume en faveur de quelqu'un) désigner quelqu'un de façon assez officielle ou formelle pour la fonction de dirigeant"]
 },
 "διδασκαλία": {
   "001334001001000": ["enseignement, doctrine", "action d'instruire les autres, de façon formelle ou informelle"]
@@ -661,7 +663,8 @@
 },
 "δίδωμι": {
   "001340001001000": ["donner", null],
-  "001340001009000": [null, "faire que des gens aient à vivre une certaine expérience, impliquant que c'est en représailles de ce qui a été fait"]
+  "001340001009000": [null, "faire que des gens aient à vivre une certaine expérience, impliquant que c'est en représailles de ce qui a été fait"],
+  "001340001014000": [null, "(locution, littéralement : donner une bouche) faire que quelqu'un dise quelque chose"]
 },
 "διερμηνεύω": {
   "001345001002000": [null, "expliquer à un niveau plus large et formel la signification de quelque chose qui était particulièrement obscure ou difficile à comprendre"]
@@ -1721,6 +1724,9 @@
 "νομή": {
   "003445001002000": ["extension", "(extension figurative de la signification de νομή \"pâturage\") fait de s'étendre ; ici, comme une gangrène"]
 },
+"νόμος": {
+  "003454001005000": ["Loi (la Loi et les Prophètes = les Écritures)", null]
+},
 "νόσος": {
   "003457001001000": ["maladie", "état de maladie"]
 },
@@ -2192,7 +2198,8 @@
 },
 "πληρόω": {
   "004040001004000": ["pourvoir complètement aux besoins, fournir pleinement", null],
-  "004040001006000": ["accomplir, donner le vrai sens à", null]
+  "004040001006000": ["accomplir, donner le vrai sens à", null],
+  "004040001008000": [null, "(locution, littéralement : remplir le cœur) faire qu'une personne pense d'une certaine manière, souvent comme moyen pour inciter à une conduite particulière"]
 },
 "πλησίον": {
   "004042001002000": ["prochain", "l'autre personne, qui est proche et que l'on doit aimer (Lc 10,29-37)"]
@@ -2304,7 +2311,8 @@
 },
 "πρό": {
   "004153001002000": [null, "un moment dans le temps antérieur à un autre moment dans le temps"],
-  "004153001004000": ["devant (à la porte = très bientôt)", null]
+  "004153001004000": ["devant (à la porte = très bientôt)", null],
+  "004153001006000": ["devant (devant la face de = en avant de)", "(locution, littéralement : devant la face) position en avant de quelqu'un, que l'on précède"]
 },
 "προάγω": {
   "004154001004000": ["arriver précédemment, se produire avant", "arriver ou se produire avant un certain moment"]
@@ -2366,6 +2374,7 @@
   "004288001005000": ["présence", null],
   "004288001007000": ["visage, face (face à face)", null],
   "004288001008000": ["visage, apparence (regarder au visage = juger sur les apparences)", null],
+  "004288001009000": ["face (devant la face de = en avant de)", "(locution, littéralement : devant la face) le visage de quelqu'un, qui représente toute la personne"],
   "004288001010000": ["visage (affermir son visage = prendre une ferme résolution)", null],
   "004288001012000": ["visage, personne (faire acception de personnes)", null],
   "004288001013000": ["visage, personne (admirer le visage = flatter)", null]
@@ -2379,6 +2388,9 @@
 "προφητεία": {
   "004297001001000": ["déclaration inspirée, prophétie", null],
   "004297001002000": ["prophétie, don de prophétie", null]
+},
+"προφήτης": {
+  "004299001003000": ["prophète (la Loi et les Prophètes = les Écritures)", null]
 },
 "πρωτότοκος": {
   "004317001001000": [null, "le premier enfant né, qu'il ait ensuite des frères ou non"]
@@ -2554,6 +2566,9 @@
 },
 "στενάζω": {
   "004628001001000": ["gémir, soupirer", null]
+},
+"στηρίζω": {
+  "004642001003000": [null, "(une expression sémitique, littéralement: affermir son visage) prendre une décision, avec une emphase sur la finalité"]
 },
 "στίλβω": {
   "004646001001000": ["luire, éblouir, briller, étinceler", null]

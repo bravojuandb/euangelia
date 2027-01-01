@@ -82,6 +82,7 @@ export const UI = {
     // The card of a Greek word (WordCard.jsx).
     word: {
       here: "Aquí",
+      hereIdiom: "Aquí, en una expresión",
       severalHere: "Aquí puede tener más de un sentido",
       senses: "Sentidos",
       unknownHere: "El diccionario no dice cuál corresponde a este versículo.",
@@ -207,6 +208,7 @@ export const UI = {
     },
     word: {
       here: "Tutaj",
+      hereIdiom: "Tutaj, w wyrażeniu",
       severalHere: "Tutaj może mieć więcej niż jedno znaczenie",
       senses: "Znaczenia",
       unknownHere: "Słownik nie podaje, które odpowiada temu wersetowi.",
@@ -325,6 +327,7 @@ export const UI = {
     },
     word: {
       here: "Here",
+      hereIdiom: "Here, in an expression",
       severalHere: "Here it can have more than one sense",
       senses: "Senses",
       unknownHere: "The dictionary does not say which one belongs to this verse.",
@@ -440,6 +443,7 @@ export const UI = {
     },
     word: {
       here: "Ici",
+      hereIdiom: "Ici, dans une expression",
       severalHere: "Ici, il peut avoir plus d’un sens",
       senses: "Sens",
       unknownHere: "Le dictionnaire ne dit pas lequel convient à ce verset.",
@@ -555,6 +559,7 @@ export const UI = {
     },
     word: {
       here: "Qui",
+      hereIdiom: "Qui, in un’espressione",
       severalHere: "Qui può avere più di un senso",
       senses: "Significati",
       unknownHere: "Il dizionario non dice quale corrisponda a questo versetto.",
@@ -673,6 +678,7 @@ export const UI = {
     },
     word: {
       here: "Hier",
+      hereIdiom: "Hier, in einer Redewendung",
       severalHere: "Hier ist mehr als eine Bedeutung möglich",
       senses: "Bedeutungen",
       unknownHere: "Das Wörterbuch sagt nicht, welche zu diesem Vers gehört.",

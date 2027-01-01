@@ -89,6 +89,7 @@ function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
   const senses = data.lexicon[lemma];
   // Its senses here: one, several, or none where the dictionary is silent.
   const here = [data.senses[row.index][word]].flat().filter(Boolean);
+  const [, , , isIdiom] = here.length === 1 ? senses[here[0] - 1] : [];
   // The others the Gospels have, each with a verse.
   const examples = data.examples[lemma];
   const others = senses
@@ -114,7 +115,7 @@ function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
       {here.length > 0 ? (
         <section lang={data.lexiconLang}>
           <h3 className="word-label" lang={lang}>
-            {here.length > 1 ? words.severalHere : words.here}
+            {here.length > 1 ? words.severalHere : isIdiom ? words.hereIdiom : words.here}
           </h3>
           {here.map((n) => (
             <Sense key={n} sense={senses[n - 1]} />

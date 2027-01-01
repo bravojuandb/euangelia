@@ -10,7 +10,8 @@ written here are under that license too:
       {headword: [[glosses, definition], …]}: the senses of each headword of
       words.json, in the same order in every language. A third item tells
       where a text is not the dictionary's: 1, a sense written for this site;
-      2, one of the dictionary reworded here
+      2, one of the dictionary reworded here; 0, neither, before a fourth. A
+      fourth, 1, tells that the word has the sense in an idiom
   public/data/lexicon/examples.json
       {headword: ["matthew/1/20", …]}: a verse of the Gospels that has each
       sense, in the order of the files above, or null where none has it
@@ -205,6 +206,9 @@ MOVED = [
     ("κρίνω", "john 8:15,16", [6]),  # "you judge according to the flesh", not "to make up one's mind"
     ("υἱός", "john 19:26", [1]),  # "behold thy son", not "my dear friend"
     ("καλῶς", "mark 16:18", [7]),  # "and they shall recover", and not "well" in general as well
+    # "Before thy face", said as in Matthew 11:10.
+    ("πρό", "mark 1:2; luke 10:1", [6]),
+    ("πρόσωπον", "mark 1:2; luke 10:1", [9]),
     ("ἀναστρέφω", "john 2:15", [ADDED]),
     ("συνείδησις", "john 8:9", [2]),  # "convicted by their conscience", which the dictionary's edition lacks
     ("καρδία", "john 12:40", [5], 0),  # "he hath hardened their heart"; then "nor understand with their heart", 1
@@ -266,6 +270,10 @@ SLIPS = {
     "en": [
         ("(shortened form of [c] literally, forty days)", "(literally: forty days)"),
         ("37 A.D.; compare", "37 A.D."),
+        ("‘in truth’ ‘upon truth’ and ‘according to truth’", "in truth, upon truth, and: according to truth"),
+        ("forty days and forty nights, forty days, respectively", "forty days and forty nights, or: forty days"),
+        ("night and day, day and night, day and day, respectively", "night and day, or: day and night"),
+        ("night and day, day and night, respectively", "night and day, or: day and night"),
         ("φίλος and φίλη, φίλος and φίλος", "φίλος and φίλη"),
         ("βρέχω in βρέχω, βροχή, ὑετός", "βρέχω"),
     ],
@@ -286,6 +294,10 @@ SLIPS = {
     ],
     "fr": [
         ("comparerυἱός", "comparer υἱός"),
+        ("\"en vérité\", \"sur la vérité\" et \"selon la vérité\"",
+         "en vérité, sur la vérité, et : selon la vérité"),
+        ("quarante jours et quarante nuits, quarante jours", "quarante jours et quarante nuits, ou : quarante jours"),
+        ("nuit et jour, jour et nuit, jour et jour", "nuit et jour, ou : jour et nuit"),
         ("le NTconcerne", "le NT concerne"),
         ("(dérivé de Μαγδαλά, femme de Magdala", "(dérivé de Μαγδαλά) femme de Magdala"),
         ("\"salaire d’un soldat\" le résultat", "\"salaire d’un soldat\") le résultat"),
@@ -316,6 +328,19 @@ WORDING = {
         (r"^marcador relativamente débil de ", "indica, sin mucha fuerza, "),
     ],
     "fr": [],
+}
+
+# An idiom by its English definition: "(an idiom, literally: to have in the
+# womb) to be in a state of pregnancy". The card says that it is one.
+IDIOM = re.compile(r"[^:(]*\b(?:idioms?|idiomatic \w+|expressions?)\b(?:,[^:]*)?(?:,? ?literally|:)")
+# Where its literal words begin, what is said after them, what joins two of
+# them, and how a definition opens with them.
+LITERAL = {
+    "en": (r"literally|idiom(?=:)", r",? respectively$|, a Latinism$|, (?:equivalent in|and closely related) .*$",
+           r",? (or possibly|or|and): ", "“{}”", "Literally, {}"),
+    "fr": (r"littéralement(?: veut dire)?|idiome(?= :)",
+           r"^et respectivement : |,? latinisme$|, (?:équivalent|en lien étroit) .*$",
+           r",? (ou probablement|ou|et) ?: ", "« {} »", "Littéralement, {}"),
 }
 
 # References inside the definitions: the books they name, and how each
@@ -443,6 +468,34 @@ def text_of(meaning, language, given=None):
     for pattern, replacement in WORDING[language]:
         definition = re.sub(pattern, replacement, definition)
     return [", ".join(filter(None, glosses)), definition, *([2] if any(given) else [])]
+
+
+def opening(definition):
+    """The bracket that opens a definition, or all of it if none does, and the rest."""
+    depth = 0
+    for i, char in enumerate(definition):
+        depth += (char == "(") - (char == ")")
+        if depth == 0 and definition[0] == "(":
+            return definition[1:i], definition[i + 1:].strip()
+    return definition, ""
+
+
+def without_label(glosses, definition, language):
+    """The definition of an idiom, without "(an idiom, literally: …)".
+
+    The literal words stay where the glosses do not have them, between
+    brackets: "womb (to have in the womb = to be with child)". All the Spanish
+    glosses of the Gospels have them, or do not need them.
+    """
+    label, rest = opening(definition)
+    if language not in LITERAL or "(" in glosses:
+        return rest
+    start, after, joined, quoted, opened = LITERAL[language]
+    words = re.sub(after, "", re.split(start, label, maxsplit=1)[1].strip(" ,;:"))
+    parts = re.split(joined, words)
+    parts[::2] = [quoted.format(part.strip("'‘’“”\"«» ")) for part in parts[::2]]
+    literal = opened.format(" ".join(parts))
+    return f"{literal}{' :' if language == 'fr' else ':'} {rest}" if rest else literal
 
 
 def verses_in(text):
@@ -653,13 +706,23 @@ def main():
             ]
             for lemma in lemmas
         }
+        if language == "en":
+            idioms = {
+                (lemma, i)
+                for lemma, listed in texts.items()
+                for i, (_, definition, *_) in enumerate(listed)
+                if IDIOM.match(opening(definition)[0])
+            }
+        for lemma, i in idioms:
+            glosses, definition, *mark = texts[lemma][i]
+            texts[lemma][i] = [glosses, without_label(glosses, definition, language), *(mark or [0]), 1]
         empty = [lemma for lemma, listed in texts.items() if not all(any(text[:2]) for text in listed)]
         if empty:
             raise SystemExit(f"{language}: senses with no text: {empty}")
         unused = [wrong for wrong, _ in SLIPS[language] if (language, wrong) not in used_slips]
         if unused:
             raise SystemExit(f"{language}: slips to correct not found: {unused}")
-        print(f"{language}: {len(texts)} headwords, {sum(map(len, texts.values()))} senses")
+        print(f"{language}: {len(texts)} headwords, {sum(map(len, texts.values()))} senses, {len(idioms)} in idioms")
         if not args.check:
             path = args.out / "lexicon" / f"{language}.json"
             path.parent.mkdir(exist_ok=True)
