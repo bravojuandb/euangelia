@@ -3,7 +3,8 @@
 // interface.
 
 // `classes`: the part of speech, with its kind or degree. `verb`: the order
-// in which the language names what a verb form is. `person(number, count)`:
+// in which the language names what a verb form is. `deponent`: said after it
+// where a passive form has an active sense. `person(number, count)`:
 // "third person singular", or "first person" alone for a pronoun. `join`:
 // what goes between the terms of a group.
 const TERMS = {
@@ -50,6 +51,7 @@ const TERMS = {
     active: "activo",
     middle: "medio",
     passive: "pasivo",
+    deponent: "(con sentido activo)",
     nominative: "nominativo",
     genitive: "genitivo",
     dative: "dativo",
@@ -106,6 +108,7 @@ const TERMS = {
     active: "active",
     middle: "middle",
     passive: "passive",
+    deponent: "(active in meaning)",
     nominative: "nominative",
     genitive: "genitive",
     dative: "dative",
@@ -162,6 +165,7 @@ const TERMS = {
     active: "actif",
     middle: "moyen",
     passive: "passif",
+    deponent: "(de sens actif)",
     nominative: "nominatif",
     genitive: "génitif",
     dative: "datif",
@@ -217,6 +221,7 @@ const TERMS = {
     active: "attivo",
     middle: "medio",
     passive: "passivo",
+    deponent: "(con significato attivo)",
     nominative: "nominativo",
     genitive: "genitivo",
     dative: "dativo",
@@ -272,6 +277,7 @@ const TERMS = {
     active: "Aktiv",
     middle: "Medium",
     passive: "Passiv",
+    deponent: "(mit aktiver Bedeutung)",
     nominative: "Nominativ",
     genitive: "Genitiv",
     dative: "Dativ",
@@ -329,6 +335,7 @@ const TERMS = {
     active: "strona czynna",
     middle: "strona medialna",
     passive: "strona bierna",
+    deponent: "(w znaczeniu czynnym)",
     nominative: "mianownik",
     genitive: "dopełniacz",
     dative: "celownik",
@@ -347,6 +354,7 @@ const FEATURES = {
   tense: ["present", "imperfect", "future", "aorist", "perfect", "pluperfect"],
   mood: ["indicative", "subjunctive", "optative", "imperative", "infinitive", "participle"],
   voice: ["active", "middle", "passive"],
+  deponent: ["deponent"],
   person: ["first", "second", "third"],
   case: ["nominative", "genitive", "dative", "accusative", "vocative"],
   number: ["singular", "plural"],
@@ -383,7 +391,7 @@ export function describeParsing(parsing, lang) {
   // A verb's number goes with its person; a pronoun's, with its case.
   const withPerson = found.person && !found.case;
   const groups = [
-    named(terms.verb),
+    [named(terms.verb), named(["deponent"])].filter(Boolean).join(" "),
     found.person &&
       terms.person(FEATURES.person.indexOf(found.person) + 1, withPerson ? terms[found.number] : null),
     named(withPerson ? ["case", "gender"] : ["case", "number", "gender"]),

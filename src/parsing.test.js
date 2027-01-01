@@ -15,6 +15,15 @@ test("a parsing reads as a grammar would put it in each language", () => {
     describeParsing(finite, "pl"),
     "czasownik · tryb oznajmujący, aoryst, strona bierna, 3. osoba liczby pojedynczej",
   );
+  const deponent = "verb aorist participle passive deponent nominative singular masculine";
+  assert.equal(
+    describeParsing(deponent, "es"),
+    "verbo · participio aoristo pasivo (con sentido activo), nominativo singular masculino",
+  );
+  assert.equal(
+    describeParsing(deponent, "en"),
+    "verb · aorist passive participle (active in meaning), nominative singular masculine",
+  );
   assert.equal(
     describeParsing("pronoun personal first genitive plural", "de"),
     "Personalpronomen · 1. Person, Genitiv Plural",

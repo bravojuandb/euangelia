@@ -243,7 +243,7 @@ test("each Greek word has its headword and its parsing", () => {
 test("each parsing is complete, in a fixed order", () => {
   const declined = "(nominative|genitive|dative|accusative|vocative) (singular|plural) (masculine|feminine|neuter|masculine or neuter)";
   const tense = "(present|imperfect|future|aorist|perfect|pluperfect)";
-  const voice = "(active|middle|passive)";
+  const voice = "(active|middle|passive|passive deponent)";
   const person = "(first|second|third)";
   const shapes = [
     `(noun|noun proper|article|adjective|adjective possessive) ${declined}`,
@@ -276,6 +276,12 @@ test("known words have the right headword and parsing", () => {
   // Corrected in build_words.py: MACULA files these under other words.
   assert.deepEqual(wordsOf("matthew", 1, 19)[10].slice(1), ["αὐτός", "pronoun personal accusative singular feminine"]);
   assert.deepEqual(wordsOf("matthew", 5, 21)[2].slice(1), ["λέγω", "verb aorist indicative passive third singular"]);
+  // Passive in form, but "he answered"; and "fiat", left as it is.
+  assert.deepEqual(wordsOf("john", 1, 50)[0].slice(1), [
+    "ἀποκρίνομαι",
+    "verb aorist indicative passive deponent third singular",
+  ]);
+  assert.deepEqual(wordsOf("matthew", 6, 10)[4].slice(1), ["γίνομαι", "verb aorist imperative passive third singular"]);
   assert.equal(wordsOf("john", 3, 7)[5][1], "δεῖ");
   assert.equal(wordsOf("john", 13, 1)[6][1], "οἶδα");
   // The woman taken in adultery, which other analyses of the SBLGNT leave out.
