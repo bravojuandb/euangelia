@@ -1630,71 +1630,92 @@
   color: var(--ink-strong);
 }
 
-/* The maker's mark, as a printer's device closed a book, with the maker's
-   name and the version under it. */
+/* The maker's mark, as a printer's device closed a book. */
 .colophon {
   display: block;
   width: 64px;
   height: 64px;
-  margin: 0 auto 14px;
-}
-
-.credits .maker-name {
-  margin: 0;
-  font-size: 1.05rem;
-  color: var(--ink);
-}
-
-.credits .contact,
-.credits .chapter-pages {
-  margin: 2px 0 0;
-  font-size: 0.88rem;
-}
-
-.credits .contact a,
-.credits .chapter-pages a {
-  color: var(--ink);
-}
-
-/* The sources, folded under a summary. */
-.sources-fold {
-  margin-top: 18px;
-}
-
-.sources-fold summary {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
   margin: 0 auto;
-  padding: 8px;
-  list-style: none;
-  cursor: pointer;
+}
+
+/* With the words under it that say it opens the credits. */
+.seal-button {
+  display: block;
+  margin: 0 auto;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  font: inherit;
   font-size: 0.88rem;
+  letter-spacing: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.seal-button span {
+  display: block;
+  margin-top: 10px;
+}
+
+.seal-button:hover span {
+  color: var(--rubric);
+}
+
+.seal-button:focus-visible {
+  outline: var(--focus-ring);
+}
+
+/* The window the seal opens, in the frame of the guide (.guide). */
+.guide.credits-window {
+  width: min(760px, calc(100vw - 32px));
+}
+
+.credits-window .credits {
+  margin: 0;
+  padding: 22px 32px 18px;
+}
+
+/* No height of its own: the seal stands beside it. */
+.credits-close {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 0;
+  text-align: right;
+}
+
+.credits-close .commentary-close {
+  margin: 8px 8px 0 0;
+}
+
+.credits-window .colophon {
+  width: 76px;
+  height: 76px;
+}
+
+.credits-window .maker-name {
+  margin: 12px 0 4px;
+  font-size: 1.25rem;
   color: var(--ink);
 }
 
-.sources-fold summary::-webkit-details-marker {
-  display: none;
+.credits-window .contact {
+  margin: 0;
+  font-size: 0.88rem;
 }
 
-.sources-fold summary::after {
-  content: "›";
-  font-size: 1.2rem;
-  line-height: 1;
-  color: var(--faint);
-  transform: rotate(90deg);
-  transition: transform 0.2s ease;
+.credits-window .contact a {
+  color: var(--ink);
 }
 
-.sources-fold[open] summary::after {
-  transform: rotate(-90deg);
-}
-
-.sources-fold summary:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: 2px;
+.credits-window h2 {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--rubric);
 }
 
 /* The sources, as a colophon lists them: the text in small spaced capitals
@@ -1729,13 +1750,13 @@
 }
 
 /* The third-party notices close the sources. */
-.sources-fold .notices {
+.credits-window .notices {
   margin-top: 14px;
 }
 
-/* The version and the day of its last revision close the page. */
-.credits .version {
-  margin-top: 12px;
+/* The version and the day of its last revision close the window. */
+.credits-window .version {
+  margin-top: 8px;
   font-size: 0.78rem;
   color: var(--faint);
 }
@@ -2277,6 +2298,10 @@
     text-align: center;
   }
 
+  .credits-window .credits {
+    padding: 22px 18px 16px;
+  }
+
   .masthead {
     margin-bottom: 6px;
   }
@@ -2588,7 +2613,6 @@
   .motto-latin,
   .motto-translation,
   .reader-nav,
-  .sources-fold summary::after,
   .guide-fold summary::after {
     transition: none;
   }

@@ -203,6 +203,57 @@ test("the languages at the foot unfold the links to each Gospel, without script 
   }
 });
 
+for (const viewport of [
+  { width: 1280, height: 800 },
+  { width: 375, height: 667 },
+]) {
+  test(`the seal opens the credits over the page, which stays still (${viewport.width})`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto("/#es/luke/24");
+    await expect(page.locator("#verse-24-53")).toBeVisible();
+    const seal = page.getByRole("button", { name: "Créditos y contacto" });
+    const credits = page.getByRole("dialog", { name: "Créditos y contacto" });
+    await expect(credits).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "contacto@euangelia.org" })).toHaveCount(0);
+
+    await seal.click();
+    const scrolled = await page.evaluate(() => window.scrollY);
+    await expect(credits).toBeVisible();
+    await expect(credits.getByRole("link", { name: "contacto@euangelia.org" })).toBeInViewport();
+    await expect(credits.getByRole("link", { name: "Instagram" })).toBeVisible();
+    await expect(credits.getByRole("link", { name: "Índice de capítulos" })).toHaveAttribute("href", "/lucas/");
+    await expect(credits.getByRole("heading", { name: "Fuentes y licencias" })).toBeVisible();
+    await expect(credits.locator(".sources dt")).toHaveCount(12);
+
+    // The way out stays in view down to the last line.
+    const version = credits.locator(".version");
+    await expect(version).toHaveText(/^Euangelia \d+\.\d+\.\d+\s· Última revisión: \d/);
+    await version.scrollIntoViewIfNeeded();
+    await expect(version).toBeInViewport();
+    await expect(credits.getByRole("button", { name: "Cerrar" })).toBeInViewport();
+    await credits.getByRole("button", { name: "Cerrar" }).click();
+    await expect(credits).toHaveCount(0);
+    await expect(seal).toBeFocused();
+
+    // Escape closes it too, and a click outside it.
+    await seal.press("Enter");
+    await expect(credits).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(credits).toHaveCount(0);
+    await seal.click();
+    await expect(credits).toBeVisible();
+    await page.mouse.click(4, 4);
+    await expect(credits).toHaveCount(0);
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrolled);
+
+    // The index lists the chapters of the Gospel being read.
+    await seal.click();
+    await credits.getByRole("link", { name: "Índice de capítulos" }).click();
+    await expect(page).toHaveURL(/\/lucas\/$/);
+    await expect(page.locator(".chapter-index a")).toHaveCount(24);
+  });
+}
+
 test("the emblem unfolds and folds at the foot of the page without moving what is over it", async ({ page }) => {
   await page.goto("/#es/john/21");
   await expect(page.locator("#verse-21-25")).toBeVisible();
