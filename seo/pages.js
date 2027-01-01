@@ -854,11 +854,13 @@ export function chapterMarkdown(locale, site, gospel, chapters, chapter, texts) 
   );
 }
 
-// Every page, as { path, html, markdownPath, markdown, lang, name, note }:
-// `path` is its address, which ends in "/" and is written as
-// <path>index.html; `markdownPath` its Markdown twin. `lang`, `name` and
-// `note` are for /llms.txt. `readText(gospel, name)` returns a file of
-// public/data/<gospel>/ ("verses", "greek", "latin" or a translation's id).
+// Every page, as { path, html, markdownPath, markdown, sources, lang, name,
+// note }: `path` is its address, which ends in "/" and is written as
+// <path>index.html; `markdownPath` its Markdown twin. `sources` are the files
+// of public/data/ it is made from, for its date in the sitemap. `lang`,
+// `name` and `note` are for /llms.txt. `readText(gospel, name)` returns a
+// file of public/data/<gospel>/ ("verses", "greek", "latin" or a
+// translation's id).
 // `site`: { url, stylesheets, fonts }.
 export function sitePages(site, readText) {
   const pages = [];
@@ -875,6 +877,7 @@ export function sitePages(site, readText) {
         }
       }
       const texts = { greek, latin, vernacular };
+      const sources = ["verses", "greek", "latin", locale.vernacular].map((name) => `${gospel}/${name}.json`);
       const { short, full } = UI[locale.lang].gospels[gospel];
       const path = gospelPath(locale, gospel);
       pages.push({
@@ -882,6 +885,7 @@ export function sitePages(site, readText) {
         html: gospelPage(locale, site, gospel, chapters, texts),
         markdownPath: markdownPath(path),
         markdown: gospelMarkdown(locale, site, gospel, chapters, texts),
+        sources,
         lang: locale.lang,
         name: full,
         note: locale.words.gospelDescription(full, chapters.size),
@@ -893,6 +897,7 @@ export function sitePages(site, readText) {
           html: chapterPage(locale, site, gospel, chapters, chapter, texts),
           markdownPath: markdownPath(chapterAddress),
           markdown: chapterMarkdown(locale, site, gospel, chapters, chapter, texts),
+          sources,
           lang: locale.lang,
           name: `${short} ${chapter}`,
           note: null,

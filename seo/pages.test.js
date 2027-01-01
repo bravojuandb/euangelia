@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { GOSPEL_IDS, gospelPagePath, VERNACULARS } from "../src/config.js";
 import {
@@ -374,6 +374,20 @@ test("llms.txt links to the Markdown of every page", () => {
   }
   for (const page of pages) {
     assert.ok(text.includes(`(https://euangelia.org${page.markdownPath})`), page.markdownPath);
+  }
+});
+
+test("each page names the texts it is made from, and no other, for its date in the sitemap", () => {
+  const sources = new Map(pages.map((page) => [page.path, page.sources]));
+  const john = (translation) => ["verses", "greek", "latin", translation].map((name) => `john/${name}.json`);
+  assert.deepEqual(sources.get("/juan/"), john("torres-amat"));
+  assert.deepEqual(sources.get("/juan/3/"), john("torres-amat"));
+  assert.deepEqual(sources.get("/it/giovanni/3/"), john("martini"));
+  for (const [path, files] of sources) {
+    assert.equal(files.length, 4, path);
+    for (const file of files) {
+      assert.ok(existsSync(new URL(`../public/data/${file}`, import.meta.url)), `${path}: ${file}`);
+    }
   }
 });
 
