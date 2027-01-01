@@ -2,6 +2,33 @@
 
 The versions of Euangelia, newest first. The numbers follow [Semantic Versioning](https://semver.org/): a new major number for changes that break addresses or settings, a minor one for new features, a patch for fixes.
 
+## 1.12.0 — 2027-01-01
+
+### The Greek words
+
+- The card says "Here, in an expression" when a word has its sense only within a phrase, as _γαστήρ_ in "to have in the womb". 225 senses found in the Gospels are of this kind.
+- The parsing says "active in meaning" of the 328 passive forms that are not passive in sense, as _ἀπεκρίθη_, "he answered".
+- In 29 verses the card tells that other manuscripts have another word, and that the Vulgate goes with them. In Mark 1:41 the Greek has _ὀργισθείς_, "angry", and the Latin _misertus_, "having compassion".
+- The verses of a word's other senses open in a new tab, so the card stays open.
+- The foot of the card says once that the dictionary is adapted, instead of under each sense.
+- The Catholic notes, which were only in Spanish, are removed.
+
+### The dictionary
+
+- _Ἀποκρίνομαι_ is now "to answer" also where nobody has asked. 32 senses found in the Gospels have a new translation in Spanish, and five in English and in French. Four more words are under the sense that fits their verse, and one parsing is corrected, in Luke 9:33.
+
+### The reader
+
+- A chapter or a verse opens at once, without gliding over the text between.
+- A link to a verse opens at that verse and in the site's own typeface, with nothing else shown before.
+- On a computer, the page has its own scrollbar, in the colours of the site, which keeps the text in sight in a fast drag. The Gospel of the day has its own calendar; touch screens keep the system's.
+- The foot of the page is simpler. The seal opens a window with the credits, the sources and the contact, the L.D.V.M. emblem unfolds its words with their translation, and the links to the Gospels in each language are folded.
+- The red line beside an open commentary is thicker, and the bands at the top fade out beyond the frame.
+
+### The site
+
+- The sitemap gives each page the date of the last change to its own texts, style or code. Until now every page took the date of the last publication.
+
 ## 1.11.0 — 2026-12-30
 
 ### The Greek words
