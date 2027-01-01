@@ -1224,6 +1224,9 @@
 "νομή": {
   "003445001002000": ["spreading, extension", "(a figurative extension of meaning of νομή ‘pasture’) the spreading of something; here, like gangrene"]
 },
+"νόμος": {
+  "003454001005000": ["Law (the Law and the Prophets = the Scriptures)", null]
+},
 "νόσος": {
   "003457001001000": ["disease, sickness", null]
 },
@@ -1577,7 +1580,8 @@
   "004146001002000": ["ancient, ancestor, elder", "a person of past times, normally respected"]
 },
 "πρό": {
-  "004153001004000": ["before (at the door = very soon)", null]
+  "004153001004000": ["before (at the door = very soon)", null],
+  "004153001006000": ["before (before the face of = ahead of)", "(an idiom, literally: before the face) a position ahead of someone, going before that person"]
 },
 "πρόβατον": {
   "004163001001000": [null, "herbivorous domestic mammal with four legs; Ovis laticaudata - fat-tailed sheep; used for sacrifice, source of meat, milk, hides, wool, and horns"]
@@ -1605,6 +1609,7 @@
 "πρόσωπον": {
   "004288001007000": ["face (face to face)", null],
   "004288001008000": ["face, appearance (to look at the face = to judge by appearances)", null],
+  "004288001009000": ["face (before the face of = ahead of)", "(an idiom, literally: before the face) someone’s face, standing for the whole person"],
   "004288001010000": ["face (to set one’s face = to resolve firmly)", null],
   "004288001012000": ["face, person (to respect persons = to show partiality)", null],
   "004288001013000": ["face, person (to admire the face = to flatter)", null]
@@ -1614,6 +1619,9 @@
 },
 "προφητεία": {
   "004297001002000": ["prophecy, gift of prophecy", null]
+},
+"προφήτης": {
+  "004299001003000": ["prophet (the Law and the Prophets = the Scriptures)", null]
 },
 "πρωτότοκος": {
   "004317001001000": [null, "the first child born, whether or not others follow"]
