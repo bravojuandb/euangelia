@@ -69,6 +69,31 @@ test("the card says when a word has its sense within an expression", async ({ pa
   await expect(card(page)).toContainText("Literally, “to lift up the soul of someone”: to keep someone in suspense");
 });
 
+test("the card says where other manuscripts have another word, as the Latin does", async ({ page }) => {
+  const note = card(page).locator(".word-variant");
+  await page.goto("/#es/mark/1/41");
+  await word(page, 1, 41, 0).click();
+  await expect(card(page)).toContainText("καί");
+  await expect(note).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await word(page, 1, 41, 1).click();
+  await expect(note).toHaveText("Otros manuscritos dicen σπλαγχνισθείς, «compadecido», como la Vulgata.");
+
+  // In the reader's language, where the dictionary is in English too.
+  await page.goto("/#de/john/1/34");
+  await word(page, 1, 34, 8).click();
+  await expect(note).toHaveText("Andere Handschriften haben υἱός, „Sohn“, wie die Vulgata.");
+
+  // "Jesus Barabbas": only the first of the two is not in the others.
+  await page.goto("/#es/matthew/27/17");
+  await word(page, 27, 17, 11).click();
+  await expect(note).toHaveText("Falta en otros manuscritos y en la Vulgata.");
+  await page.keyboard.press("Escape");
+  await word(page, 27, 17, 15).click();
+  await expect(card(page)).toContainText("Ἰησοῦς");
+  await expect(note).toHaveCount(0);
+});
+
 test("each of the other senses has a verse of the Gospels, and its link opens it in a new tab", async ({ page }) => {
   await page.goto("/#es/john/2/4");
   await word(page, 2, 4, 9).click();

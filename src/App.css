@@ -2042,8 +2042,15 @@
 }
 
 .word-others,
-.word-lsj {
+.word-lsj,
+.word-variant {
   margin-top: 10px;
+}
+
+.word-variant {
+  padding-left: 10px;
+  border-left: 2px solid var(--rubric);
+  font-size: 0.9rem;
 }
 
 .word-senses {

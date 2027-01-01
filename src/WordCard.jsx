@@ -83,6 +83,22 @@ function Example({ example, lang, referenceTo }) {
   );
 }
 
+// Where other manuscripts, and the Latin with them, have another word, or none:
+// the translations beside the Greek then say something else.
+function Variant({ variant, lang, words }) {
+  if (!variant.reading) {
+    return <p className="word-variant">{words.missing}</p>;
+  }
+  const [before, after] = words.variant(variant[lang]);
+  return (
+    <p className="word-variant">
+      {before}
+      <span lang={LANG.greekText}>{variant.reading}</span>
+      {after}
+    </p>
+  );
+}
+
 function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
   const lemma = data.words.lemmas[data.words.verses[row.index][2 * word]];
   const parsing = data.words.parsings[data.words.verses[row.index][2 * word + 1]];
@@ -90,6 +106,7 @@ function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
   // Its senses here: one, several, or none where the dictionary is silent.
   const here = [data.senses[row.index][word]].flat().filter(Boolean);
   const [, , , isIdiom] = here.length === 1 ? senses[here[0] - 1] : [];
+  const variant = data.variants[`${row.chapter}:${row.verse}`];
   // The others the Gospels have, each with a verse.
   const examples = data.examples[lemma];
   const others = senses
@@ -132,6 +149,8 @@ function Entry({ data, row, word, lang, words, referenceTo, onUnfold }) {
           {list}
         </section>
       )}
+
+      {variant?.words.includes(word) && <Variant variant={variant} lang={lang} words={words} />}
 
       {here.length > 0 && others.length > 0 && (
         <details className="guide-fold word-others" onToggle={onUnfold}>

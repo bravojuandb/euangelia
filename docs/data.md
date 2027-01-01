@@ -10,6 +10,7 @@ The texts live in `public/data/<gospel>/`, one file per text, so the reader down
 - `greek.json`, `latin.json`, and one file per translation, named by its id in [src/config.js](../src/config.js) (`torres-amat.json`, `arndt.json`, `wujek.json`, `crampon.json`, `martini.json`, `douay-rheims.json`): one string per verse, in the same order; `""` where that text lacks the verse
 - `words.json`: the headword and the parsing of each Greek word (see [The Greek words](#the-greek-words))
 - `senses.json`: the sense of each Greek word in its verse, as a number in the dictionary. The reader downloads it, with `words.json` and the dictionary, when the card of a word is first opened ([src/WordCard.jsx](../src/WordCard.jsx))
+- `variants.json`: the words that other manuscripts change as the Latin does, for the card to say so (see [Where the Greek and the Latin follow different manuscripts](#where-the-greek-and-the-latin-follow-different-manuscripts)). Written by hand, and downloaded with the card
 - `catena.json`: the Catena Aurea on that Gospel (see [catena.md](catena.md)), downloaded only when the commentary is switched on
 - `catena.es.json`: the same in a Spanish version from Newman's English (see [catena.md](catena.md#the-spanish-version)), which the reader loads instead with the Spanish translation: the same excerpts in the same order, with the Fathers' names in Spanish
 - `public/data/lexicon/<language>.json`: the dictionary of the Greek words, in English, Spanish and French (see [The dictionary](#the-dictionary))
@@ -108,6 +109,25 @@ The dictionary also lists the words of the New Testament that have each sense, b
 The card of a word ([src/WordCard.jsx](../src/WordCard.jsx)) shows the sense its verse has first, and folds the others that the Gospels have, each with a link to a verse that has it. Where the file has none for the word, the card lists those of the Gospels and says that the dictionary does not tell. It does not tell which senses are marked with a 1 or a 2: its foot says once that the dictionary is adapted by Euangelia, as the license asks. The names of the parsings in the six languages are in [src/parsing.js](../src/parsing.js), and a test checks that each one is translated. The languages with a dictionary are listed in [src/config.js](../src/config.js) (`LEXICON_LANGUAGES`); the others read the English dictionary, and the card says so.
 
 The verse of each sense is in `public/data/lexicon/examples.json`, for 4,660 of the 6,087 senses: the first verse where the word has that sense, but rather one where it has no other and is said only once. The other 1,427 senses are of the Acts, the Epistles and the Apocalypse. They stay in the files, with no verse, and the card leaves them out, since a reader of the Gospels has no text to see them in. The verses of *εἰμί*, which the dictionary does not place either, were chosen by hand (`OWN_EXAMPLES` in the script).
+
+## Where the Greek and the Latin follow different manuscripts
+
+In some verses the SBLGNT has a word that other Greek manuscripts do not, and the Vulgate, with the translations made from it, goes with the others: in Mark 1:41 Jesus is *ὀργισθείς*, "angry", and beside it *misertus*, "having compassion", for *σπλαγχνισθείς*. Whoever opened the card would take it for a mistake, so the card says it under the sense: "Other manuscripts read *σπλαγχνισθείς*, “moved with compassion”, as the Vulgate does."
+
+It does so in 29 verses, in `public/data/<gospel>/variants.json`: the numbers of the words in the verse, from 0, the same words as the text has them (`here`, which a test compares with `greek.json`), the other reading (`reading`, or `null` where the others have nothing in their place) and what it means in the six languages.
+
+- **Matthew** 11:19, 14:24, 24:36, 24:42, 27:16 and 27:17
+- **Mark** 1:41, 6:20, 9:31, 9:40, 10:34 and 11:8
+- **Luke** 4:44, 5:39, 9:10, 9:35, 10:42, 11:53, 21:36, 23:15 and 24:17
+- **John** 1:18, 1:34, 6:69, 7:50, 8:38, 9:4, 9:35 and 11:31
+
+They were found by comparing the SBLGNT, word by word, with the Byzantine text of Robinson and Pierpont and with the Clementine Vulgate, and each of the other readings is in the SBLGNT's own apparatus, from the repository of the [text](https://github.com/Faithlife/SBLGNT). A rare word may have escaped the comparison. Left without a notice:
+
+- **Small differences**, as names of places (*Gadarenes*, *Gerasenes*) and shades of meaning.
+- **Places where the Vulgate stands apart** and those sources show no Greek for it: Luke 2:38 (*Israël*), 11:13 (*spiritum bonum*) and 14:5 (*asinus*); John 10:16 (*ovile*), 12:32 (*omnia*), 21:16 (*agnos*) and 21:22 (*Sic*).
+- **Words that the Latin has and the Greek lacks**, which have no card.
+
+The wordings in Spanish, English, French, Italian, German and Polish were drafted with the help of Claude (Anthropic); no native speaker has checked those that are not Spanish.
 
 ## The Imitation of Christ
 

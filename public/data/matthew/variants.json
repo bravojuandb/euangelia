@@ -1,0 +1,8 @@
+{
+  "11:19": {"words": [25], "here": "ἔργων", "reading": "τέκνων", "es": "hijos", "en": "children", "fr": "enfants", "it": "figli", "de": "Kinder", "pl": "dzieci"},
+  "14:24": {"words": [4, 5, 6, 7, 8, 9], "here": "σταδίους πολλοὺς ἀπὸ τῆς γῆς ἀπεῖχεν", "reading": "μέσον τῆς θαλάσσης ἦν", "es": "estaba en medio del mar", "en": "was in the midst of the sea", "fr": "était au milieu de la mer", "it": "era in mezzo al mare", "de": "war mitten auf dem Meer", "pl": "była na środku morza"},
+  "24:36": {"words": [14, 15, 16], "here": "οὐδὲ ὁ υἱός", "reading": null},
+  "24:42": {"words": [6], "here": "ἡμέρᾳ", "reading": "ὥρᾳ", "es": "hora", "en": "hour", "fr": "heure", "it": "ora", "de": "Stunde", "pl": "godzina"},
+  "27:16": {"words": [6], "here": "Ἰησοῦν", "reading": null},
+  "27:17": {"words": [11], "here": "Ἰησοῦν", "reading": null}
+}

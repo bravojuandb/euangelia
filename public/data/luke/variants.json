@@ -1,0 +1,11 @@
+{
+  "4:44": {"words": [7], "here": "Ἰουδαίας", "reading": "Γαλιλαίας", "es": "Galilea", "en": "Galilee", "fr": "Galilée", "it": "Galilea", "de": "Galiläa", "pl": "Galilea"},
+  "5:39": {"words": [10], "here": "χρηστός", "reading": "χρηστότερος", "es": "mejor", "en": "better", "fr": "meilleur", "it": "migliore", "de": "besser", "pl": "lepsze"},
+  "9:10": {"words": [15], "here": "πόλιν", "reading": "τόπον ἔρημον", "es": "un lugar desierto", "en": "a desert place", "fr": "un lieu désert", "it": "un luogo deserto", "de": "ein einsamer Ort", "pl": "miejsce puste"},
+  "9:35": {"words": [13], "here": "ἐκλελεγμένος", "reading": "ἀγαπητός", "es": "amado", "en": "beloved", "fr": "bien-aimé", "it": "diletto", "de": "geliebt", "pl": "umiłowany"},
+  "10:42": {"words": [0], "here": "ὀλίγων", "reading": "ἑνὸς δέ ἐστιν χρεία", "es": "una sola cosa es necesaria", "en": "one thing is necessary", "fr": "une seule chose est nécessaire", "it": "una sola cosa è necessaria", "de": "nur eines ist notwendig", "pl": "jednego potrzeba"},
+  "11:53": {"words": [0, 1], "here": "Κἀκεῖθεν ἐξελθόντος", "reading": "λέγοντος δὲ αὐτοῦ ταῦτα πρὸς αὐτούς", "es": "mientras les decía esto", "en": "as he was saying these things to them", "fr": "comme il leur disait ces choses", "it": "mentre diceva loro queste cose", "de": "als er dies zu ihnen sagte", "pl": "gdy to do nich mówił"},
+  "21:36": {"words": [7], "here": "κατισχύσητε", "reading": "καταξιωθῆτε", "es": "seáis tenidos por dignos", "en": "you may be accounted worthy", "fr": "vous soyez trouvés dignes", "it": "siate ritenuti degni", "de": "ihr für würdig befunden werdet", "pl": "zostali uznani za godnych"},
+  "23:15": {"words": [3, 5, 7], "here": "ἀνέπεμψεν αὐτὸν ἡμᾶς", "reading": "ἀνέπεμψα γὰρ ὑμᾶς πρὸς αὐτόν", "es": "pues os remití a él", "en": "for I sent you to him", "fr": "car je vous ai renvoyés à lui", "it": "perché vi ho mandati da lui", "de": "denn ich habe euch zu ihm gesandt", "pl": "bo odesłałem was do niego"},
+  "24:17": {"words": [14], "here": "ἐστάθησαν", "reading": "ἐστέ", "es": "estáis", "en": "you are", "fr": "vous êtes", "it": "siete", "de": "ihr seid", "pl": "jesteście"}
+}
