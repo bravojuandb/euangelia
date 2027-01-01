@@ -178,8 +178,9 @@ function useKeepPlace(navRef, layout, text) {
 function useSavePlace(navRef, gospel) {
   // Where the reader is in the Gospel, kept as they read: a moment after
   // the page stops scrolling, and when it is left. Only in the reader:
-  // the Gospel of the day is read from its start.
-  useEffect(() => {
+  // the Gospel of the day is read from its start. It listens before the page
+  // is painted, so as to hear the jump to the place it opens at.
+  useLayoutEffect(() => {
     if (!gospel) {
       return undefined;
     }
@@ -222,8 +223,9 @@ export function useReadingPosition({ navRef, initial, gospel, isDaily, allTextsS
   );
 
   // Jump to the place named in the address, or back to where the reader
-  // left off, once its text is on the page.
-  useEffect(() => {
+  // left off, once its text is on the page, and before it is painted: the
+  // head of the Gospel does not show first.
+  useLayoutEffect(() => {
     const place = pendingPlaceRef.current;
     if (!allTextsShown || !place) {
       return;

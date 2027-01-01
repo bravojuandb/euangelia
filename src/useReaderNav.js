@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTuckingNav } from "./useTuckingNav.js";
 
 // The chapter whose divider has scrolled past the bottom of the sticky nav.
@@ -48,15 +48,19 @@ export function useReaderNav(chapters) {
   const navRef = useRef(null);
   const chipsRef = useRef(null);
 
-  // Sticky column headers and scroll targets sit below the sticky nav.
-  useEffect(() => {
+  // Sticky column headers and scroll targets sit below the sticky nav. It
+  // grows with the chapters' numbers: measured at once, before the page goes
+  // to the place it opens at (useReadingPosition.js).
+  useLayoutEffect(() => {
     const nav = navRef.current;
-    const observer = new ResizeObserver(() => {
+    const measure = () => {
       document.documentElement.style.setProperty("--nav-height", `${nav.offsetHeight}px`);
-    });
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
     observer.observe(nav);
     return () => observer.disconnect();
-  }, []);
+  }, [chapters]);
 
   // The nav is marked with `data-stuck` while it sticks to the top of the
   // screen: App.css then gives it a shadow over the text. With the root's
