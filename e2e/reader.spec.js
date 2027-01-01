@@ -203,6 +203,41 @@ test("the languages at the foot unfold the links to each Gospel, without script 
   }
 });
 
+test("the emblem unfolds and folds at the foot of the page without moving what is over it", async ({ page }) => {
+  await page.goto("/#es/john/21");
+  await expect(page.locator("#verse-21-25")).toBeVisible();
+  const summary = page.locator(".emblem summary");
+  const at = () =>
+    page.evaluate(() => {
+      const top = (selector) => Math.round(document.querySelector(selector).getBoundingClientRect().top);
+      return { verse: top("#verse-21-25"), emblem: top(".emblem summary"), seal: top(".colophon") };
+    });
+  const toFoot = () => page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await toFoot();
+  const closed = await at();
+  await summary.click();
+  await expect(page.getByText("Laus Deo, Virginique Matri.")).toBeInViewport();
+  const open = await at();
+  expect(open).toMatchObject({ verse: closed.verse, emblem: closed.emblem });
+  expect(open.seal).toBeGreaterThan(closed.seal);
+
+  // Folded at the very foot, the page is no shorter.
+  await toFoot();
+  await summary.click();
+  await expect(page.getByText("Laus Deo, Virginique Matri.")).toBeHidden();
+  expect(await at()).toEqual(closed);
+
+  // A browser that scrolls the page as it unfolds is set right.
+  await page.evaluate(() => {
+    const emblem = document.querySelector(".emblem");
+    window.scrollBy(0, -200);
+    new MutationObserver(() => window.scrollBy(0, 75)).observe(emblem, { attributeFilter: ["open"] });
+  });
+  const before = await at();
+  await summary.click();
+  await expect.poll(at).toMatchObject({ verse: before.verse, emblem: before.emblem });
+});
+
 test("the emblem at the foot unfolds its words, in the language of the reader", async ({ page }) => {
   await page.goto("/#es/john/3");
   const emblem = page.getByAltText("L.D.V.M.");

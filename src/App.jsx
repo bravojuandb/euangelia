@@ -104,6 +104,18 @@ function wordElement(row, word) {
   return document.querySelector(`#verse-${row.chapter}-${row.verse} [data-word="${word}"]`);
 }
 
+// A summary stays where it was clicked, whatever the browser does with the
+// page as it unfolds or folds: what is under it moves, and nothing over it.
+function keepInPlace({ currentTarget }) {
+  const { top } = currentTarget.getBoundingClientRect();
+  requestAnimationFrame(() => {
+    const moved = currentTarget.getBoundingClientRect().top - top;
+    if (Math.abs(moved) >= 1) {
+      window.scrollBy({ top: moved, behavior: "instant" });
+    }
+  });
+}
+
 // A link to another site, opened in a new tab so the reader keeps their place.
 function ExternalLink({ href, children }) {
   return (
@@ -744,13 +756,15 @@ function App() {
       <footer className="credits">
         {/* A click on the emblem unfolds the words its letters stand for. */}
         <details className="emblem">
-          <summary>
+          <summary onClick={keepInPlace}>
             <img src={ldvm} alt="L.D.V.M." lang={LANG.latin} width="150" height="20" />
           </summary>
-          <p className="emblem-latin" lang={LANG.latin}>
-            Laus Deo, Virginique Matri.
-          </p>
-          <p>{ui.laus}</p>
+          <div className="emblem-words">
+            <p className="emblem-latin" lang={LANG.latin}>
+              Laus Deo, Virginique Matri.
+            </p>
+            <p>{ui.laus}</p>
+          </div>
         </details>
         <img className="colophon" src={sello} alt="JB" width="64" height="64" />
         <p className="maker-name">{AUTHOR}</p>
