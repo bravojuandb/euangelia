@@ -1618,8 +1618,10 @@
   height: auto;
 }
 
-.emblem[open] {
-  margin-bottom: 26px;
+/* As tall as the room kept for them at the foot of the page (index.css). */
+.emblem-words {
+  display: flow-root;
+  min-height: var(--emblem-room);
 }
 
 .emblem .emblem-latin {

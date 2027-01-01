@@ -199,11 +199,22 @@ p {
 .site-index {
   max-width: 760px;
   margin: 0 auto;
-  padding: 0 26px 40px;
+  padding: 0 26px calc(24px + var(--emblem-room));
   text-align: center;
   font-size: 0.8rem;
   line-height: 1.5;
   color: #6b5435;
+}
+
+/* The words of the emblem (.emblem in App.css) unfold into the room kept for
+   them here: the page is as tall with them as without them. Were it to grow
+   shorter as they fold, at its foot, the browser would move all of it down. */
+:root {
+  --emblem-room: 4.25rem;
+}
+
+:root:has(.emblem[open]) .site-index {
+  padding-bottom: 24px;
 }
 
 .site-index p {
