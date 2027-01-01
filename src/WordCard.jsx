@@ -16,6 +16,7 @@ const ENOUGH = 340;
 // (.word-card in App.css).
 const PHONE = "(max-width: 720px)";
 
+// A link that opens in a new tab, so the reader keeps their place.
 function External({ href, children, ...rest }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>
@@ -71,13 +72,14 @@ function Sense({ sense: [glosses, definition], example }) {
   );
 }
 
-// `example`: a verse as in its address, "matthew/1/20".
+// `example`: a verse as in its address, "matthew/1/20". It opens in a new tab:
+// the card, with its other senses, stays as it was.
 function Example({ example, lang, referenceTo }) {
   const [gospel, chapter, verse] = example.split("/");
   return (
-    <a className="word-example" href={`#${example}`} lang={lang}>
+    <External className="word-example" href={`#${example}`} lang={lang}>
       {referenceTo(gospel, Number(chapter), Number(verse))}
-    </a>
+    </External>
   );
 }
 

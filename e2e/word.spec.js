@@ -50,7 +50,7 @@ test("a Greek word opens its card, and the rest of the verse still marks it", as
   await expect(page.locator("#verse-1-13.is-target")).toBeVisible();
 });
 
-test("each of the other senses has a verse of the Gospels, and its link goes there", async ({ page }) => {
+test("each of the other senses has a verse of the Gospels, and its link opens it in a new tab", async ({ page }) => {
   await page.goto("/#es/john/2/4");
   await word(page, 2, 4, 9).click();
   await expect(card(page)).toContainText("γυνή");
@@ -62,10 +62,22 @@ test("each of the other senses has a verse of the Gospels, and its link goes the
   await expect(card(page)).not.toContainText("tocar mujer");
   await expect(senses.first()).toContainText("esposa · Mt 1, 20");
 
-  // Another Gospel opens at the verse, and the card closes.
+  // The verse opens in a new tab, in the same language, and the card stays.
+  const opened = page.waitForEvent("popup");
   await senses.first().getByRole("link", { name: "Mt 1, 20" }).click();
+  const tab = await opened;
+  await expect(tab.locator("#verse-1-20.is-target")).toBeInViewport();
+  await expect(tab.locator("#verse-1-20 .greek-text")).toContainText("Μαρίαν τὴν γυναῖκά σου");
+  await expect(tab.locator("html")).toHaveAttribute("lang", "es");
+  await expect(tab.getByRole("dialog")).toHaveCount(0);
+  await tab.close();
+  await expect(page).toHaveURL(/#john\/2\/4$/);
+  await expect(senses.first()).toBeVisible();
+  await expect(page.locator("#verse-2-4.is-target")).toBeInViewport();
+
+  // Another address in this tab closes the card.
+  await page.goto("/#matthew/1/20");
   await expect(page.locator("#verse-1-20.is-target")).toBeInViewport();
-  await expect(page.locator("#verse-1-20 .greek-text")).toContainText("Μαρίαν τὴν γυναῖκά σου");
   await expect(card(page)).toHaveCount(0);
   await page.goBack();
   await expect(page.locator("#verse-2-4.is-target")).toBeInViewport();
