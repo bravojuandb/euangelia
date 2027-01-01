@@ -222,8 +222,8 @@ p {
   text-wrap: balance;
 }
 
-/* Folded under the names of the languages, with the arrow of the sources
-   over them (.sources-fold in App.css). */
+/* Folded under the names of the languages, with the arrow of the guide's fold
+   (.guide-fold in App.css). */
 .site-index summary {
   display: flex;
   justify-content: center;
