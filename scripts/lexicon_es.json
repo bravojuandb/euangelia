@@ -549,7 +549,7 @@
   "000602001001000": ["estar guardado, estar reservado", null]
 },
 "ἀποκρίνομαι": {
-  "000607001001000": ["responder, contestar", null],
+  "000607001001000": ["responder, contestar", "responder a una pregunta"],
   "000607001002000": ["responder, replicar; tomar la palabra", null]
 },
 "ἀπόκρυφος": {

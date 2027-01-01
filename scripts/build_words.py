@@ -11,7 +11,8 @@ Each file holds:
   lemmas    the headwords of the Gospel, in Greek alphabetical order
   parsings  the parsings, each as words in a fixed order (see PARTS below):
             "noun nominative singular masculine",
-            "verb aorist indicative active third singular"
+            "verb aorist indicative active third singular"; "passive
+            deponent" is passive in form and active in sense (DEPONENTS)
   verses    one list per verse, in the order of verses.json, with two numbers
             per word: its place in `lemmas`, then its place in `parsings`
 
@@ -114,6 +115,7 @@ PARSING_FIXES = {
     ("MRK 1:5!7", "Ἰουδαία"): {"type": "proper"},
     ("LUK 3:1!28", "Τραχωνίτιδος"): {"type": "proper"},
     ("LUK 3:33!4", "Ἀδμὶν"): {"type": "proper"},
+    ("LUK 9:33!5", "διαχωρίζεσθαι"): {"voice": "middle"},  # like the other presents in -μαι
     ("LUK 10:32!4", "Λευίτης"): {"type": "common"},
     ("LUK 10:39!14", "Ἰησοῦ"): {"type": "proper"},
     ("LUK 10:42!1", "ὀλίγων"): {"number": "plural"},
@@ -126,6 +128,18 @@ PARSING_FIXES = {
     ("MAT 6:13!12", "πονηροῦ"): {"gender": "masculine or neuter"},
     ("JHN 17:15!14", "τοῦ"): {"gender": "masculine or neuter"},
     ("JHN 17:15!15", "πονηροῦ"): {"gender": "masculine or neuter"},
+}
+
+# Verbs whose passive forms have an active sense: ἀπεκρίθη is "he answered".
+# They come from MACULA's codes, which miss a few places; each place was read
+# beside the Vulgate. Two that the codes have are left out, γίνομαι (γενηθήτω,
+# "fiat", "be it done") and δαιμονίζομαι ("vexed by a devil"), and μιμνῄσκομαι,
+# "to remember", is added, as ἀναμιμνῄσκω is there.
+DEPONENTS = {
+    "ἀγαλλιάω", "ἀναμιμνῄσκω", "ἀνταποκρίνομαι", "ἀποκρίνομαι", "ἀπολογέομαι", "αὐλίζομαι", "βούλομαι",
+    "δέομαι", "διαλέγομαι", "δύναμαι", "ἐμβριμάομαι", "ἐνθυμέομαι", "ἐπαισχύνομαι", "ἐπιμελέομαι",
+    "μεταμέλομαι", "μιμνῄσκομαι", "παρακαθέζομαι", "πορεύομαι", "σπλαγχνίζομαι", "συγχαίρω", "φοβέομαι",
+    "χαίρω",
 }
 
 # Words the two texts spell differently: the reader's and MACULA's.
@@ -192,6 +206,8 @@ def parsing(row):
             features["gender"] = ""  # "I" and "you" have none
     if word_class == "verb":
         parts = MOODS.get(row["mood"], FINITE)
+        if row["voice"] == "passive" and row["lemma"] in DEPONENTS:
+            features["voice"] = "passive deponent"
     else:
         parts = PARTS.get(word_class, ())
     if kind in TYPES.get(word_class, ()) or kind in CODE_TYPES.values():
